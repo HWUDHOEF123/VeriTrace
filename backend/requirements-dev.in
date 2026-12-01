@@ -1,0 +1,6 @@
+# Test, lint, and fixture verification tools installed by worktree bootstrap.
+pytest
+pytest-asyncio
+ruff
+pillow
+reportlab

@@ -1,0 +1,9 @@
+芬兰国家燃气运营商 Gasgrid Finland 与爱沙尼亚 Elering 联合官方通报
+发布时间：2023-10-08T06:00:00Z
+信息来源：Gasgrid Finland / Elering 官方海事与能源基础设施应急通报（T1）
+
+一、Balticconnector 海底天然气管道压力骤降与紧急关停
+2023 年 10 月 8 日凌晨 01:20 UTC，连接芬兰因科（Inkoo）与爱沙尼亚帕尔迪斯基（Paldiski）的 Balticconnector 海底天然气管道监控系统记录到异常压力骤降。Gasgrid Finland 与爱沙尼亚系统运营商 Elering 立即启动应急响应，关闭了海底管道两端阀门，隔离泄漏区段。遥测数据显示管道在芬兰专属经济区海域发生机械性破损。
+
+二、芬兰—爱沙尼亚海底通信光缆同步受损
+同日凌晨，电信运营商 Elisa 通报称，连接芬兰与爱沙尼亚、与 Balticconnector 管道平行敷设的海底通信光缆（Elisa Submarine Telecom Cable）在同一时间窗口内发生数据传输中断。芬兰边境警卫队（Finnish Border Guard）与芬兰国家调查局（NBI，Keskusrikospoliisi）已派出一手勘验船前往事发海域展开海底现场勘验。

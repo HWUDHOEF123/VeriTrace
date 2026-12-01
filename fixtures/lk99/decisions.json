@@ -1,0 +1,311 @@
+[
+  {
+    "id": "ccd1e340ff0e44cd95d735394b0f611f",
+    "case_id": "scenario-b-lk99",
+    "object_type": "layout",
+    "object_id": "scenario-b-lk99",
+    "action": "relayout",
+    "actor": "analyst",
+    "inputs": {
+      "layout_version": 0,
+      "operation": "relayout",
+      "snapshot_version": 12
+    },
+    "before": {
+      "version": 0,
+      "positions": {
+        "0522e6c8-3838-4b3f-b696-dbf3f14dfb89": null,
+        "086e9248-ca96-4faa-8301-2bda88b90627": null,
+        "0d72e612-8ba2-44ef-8708-daf7534ea7c9": null,
+        "1326abe5-139d-413d-a6c0-8ea28f0b7f79": null,
+        "1596e666-7a2f-42d0-a109-c55dfe9863a8": null,
+        "1c6e1c25-9bd2-40e5-a445-534d9d99215b": null,
+        "1e76937e-d555-4b95-aa10-b1406f7095bc": null,
+        "27e31d2d-b55a-4e60-90eb-931cf87b2632": null,
+        "3240d54e-3e8d-4fcb-b4ca-a7118e166234": null,
+        "3796462f-eed9-441a-8e2f-f24c5a0e9e43": null,
+        "413c0026-1414-4c23-81e6-cb6c69f93305": null,
+        "5ee34a7e-414a-487e-a044-5ba21f4bcd66": null,
+        "67457a54-f8c8-40f3-8784-150b783081d4": null,
+        "88b88f14-63b2-4266-9932-ad725cfa5931": null,
+        "98e54a8a-8082-4540-a8d4-46c8f62f9644": null,
+        "9df273cb-7369-4afc-a17a-52457cbdaa24": null,
+        "ab75eba0-988a-4659-86ef-ada6078f4525": null,
+        "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3": null,
+        "c8fc7498-5c7c-461a-979c-799a55e8350a": null,
+        "e122ac7f-0c5a-4c6e-a921-2b893c94ecae": null,
+        "e3eb0ac5-1b60-4db5-8e34-cd8dc9719533": null,
+        "e719fee3-f679-4063-ab35-df32329df10b": null,
+        "efb60bdd-7c41-4596-9224-96a7b1bda3d6": null,
+        "f58661b4-ca9a-41e3-93f8-455f32ef6099": null,
+        "f9df5c38-214d-4f0a-81c2-fa9311101acf": null
+      }
+    },
+    "after": {
+      "version": 1,
+      "positions": {
+        "0522e6c8-3838-4b3f-b696-dbf3f14dfb89": {
+          "x": 398.86,
+          "y": 119.86
+        },
+        "086e9248-ca96-4faa-8301-2bda88b90627": {
+          "x": -97.87,
+          "y": 388.55
+        },
+        "0d72e612-8ba2-44ef-8708-daf7534ea7c9": {
+          "x": 374.36,
+          "y": 1.52
+        },
+        "1326abe5-139d-413d-a6c0-8ea28f0b7f79": {
+          "x": 189.7,
+          "y": -219.48
+        },
+        "1596e666-7a2f-42d0-a109-c55dfe9863a8": {
+          "x": 157.48,
+          "y": 128.66
+        },
+        "1c6e1c25-9bd2-40e5-a445-534d9d99215b": {
+          "x": -190.42,
+          "y": 61.89
+        },
+        "1e76937e-d555-4b95-aa10-b1406f7095bc": {
+          "x": 39.43,
+          "y": -147.6
+        },
+        "27e31d2d-b55a-4e60-90eb-931cf87b2632": {
+          "x": -294.81,
+          "y": 193.71
+        },
+        "3240d54e-3e8d-4fcb-b4ca-a7118e166234": {
+          "x": 34.82,
+          "y": -374.05
+        },
+        "3796462f-eed9-441a-8e2f-f24c5a0e9e43": {
+          "x": -230.71,
+          "y": -66.26
+        },
+        "413c0026-1414-4c23-81e6-cb6c69f93305": {
+          "x": 287.58,
+          "y": -105.82
+        },
+        "5ee34a7e-414a-487e-a044-5ba21f4bcd66": {
+          "x": 21.14,
+          "y": 249.89
+        },
+        "67457a54-f8c8-40f3-8784-150b783081d4": {
+          "x": -96.07,
+          "y": 150.2
+        },
+        "88b88f14-63b2-4266-9932-ad725cfa5931": {
+          "x": -178.27,
+          "y": -407.35
+        },
+        "98e54a8a-8082-4540-a8d4-46c8f62f9644": {
+          "x": 282.94,
+          "y": -311.13
+        },
+        "9df273cb-7369-4afc-a17a-52457cbdaa24": {
+          "x": -353.97,
+          "y": 73.92
+        },
+        "ab75eba0-988a-4659-86ef-ada6078f4525": {
+          "x": -176.59,
+          "y": -179.06
+        },
+        "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3": {
+          "x": 14.21,
+          "y": 63.26
+        },
+        "c8fc7498-5c7c-461a-979c-799a55e8350a": {
+          "x": -27.08,
+          "y": -52.14
+        },
+        "e122ac7f-0c5a-4c6e-a921-2b893c94ecae": {
+          "x": 256.66,
+          "y": 325.16
+        },
+        "e3eb0ac5-1b60-4db5-8e34-cd8dc9719533": {
+          "x": 65.94,
+          "y": 376.27
+        },
+        "e719fee3-f679-4063-ab35-df32329df10b": {
+          "x": 207.16,
+          "y": -18.44
+        },
+        "efb60bdd-7c41-4596-9224-96a7b1bda3d6": {
+          "x": -123.18,
+          "y": -293.46
+        },
+        "f58661b4-ca9a-41e3-93f8-455f32ef6099": {
+          "x": -163.78,
+          "y": 279.86
+        },
+        "f9df5c38-214d-4f0a-81c2-fa9311101acf": {
+          "x": -397.46,
+          "y": -237.91
+        }
+      }
+    },
+    "note": null,
+    "caused_by_decision_id": null,
+    "undone": false,
+    "undone_by_decision_id": null,
+    "created_at_ts": 1796131327573,
+    "undo": {
+      "eligible": false,
+      "reason": "irreversible"
+    }
+  },
+  {
+    "id": "42b8fa0f98194009954969dd11cea1b2",
+    "case_id": "scenario-b-lk99",
+    "object_type": "relation",
+    "object_id": "d519dc96-1956-5e3a-a0db-b8f2c10cea2e",
+    "action": "patch_relation",
+    "actor": "analyst",
+    "inputs": {
+      "target_revisions": [
+        {
+          "label": "VT_Relation",
+          "id": "d519dc96-1956-5e3a-a0db-b8f2c10cea2e",
+          "version": 2
+        },
+        {
+          "label": "VT_Relation",
+          "id": "7d16539e-3d2f-57f0-b2e8-dfb06a668721",
+          "version": 2
+        }
+      ]
+    },
+    "before": {
+      "relations": {
+        "d519dc96-1956-5e3a-a0db-b8f2c10cea2e": {
+          "verification_origin": "auto",
+          "verification_state": "unverified"
+        },
+        "7d16539e-3d2f-57f0-b2e8-dfb06a668721": {
+          "verification_state": "unverified"
+        }
+      }
+    },
+    "after": {
+      "relations": {
+        "d519dc96-1956-5e3a-a0db-b8f2c10cea2e": {
+          "verification_origin": "manual",
+          "verification_state": "refuted"
+        },
+        "7d16539e-3d2f-57f0-b2e8-dfb06a668721": {
+          "verification_state": "verified"
+        }
+      }
+    },
+    "note": null,
+    "caused_by_decision_id": null,
+    "undone": false,
+    "undone_by_decision_id": null,
+    "created_at_ts": 1796131311997,
+    "undo": {
+      "eligible": true,
+      "reason": null
+    }
+  },
+  {
+    "id": "86578bbf16af405a873e66f769ecf44a",
+    "case_id": "scenario-b-lk99",
+    "object_type": "review",
+    "object_id": "2e31204a-c17d-561e-9abe-085a2ca43781",
+    "action": "adjudicate",
+    "actor": "analyst",
+    "inputs": {
+      "target_revisions": [
+        {
+          "label": "VT_ReviewItem",
+          "id": "2e31204a-c17d-561e-9abe-085a2ca43781",
+          "version": 2
+        },
+        {
+          "label": "VT_Relation",
+          "id": "7d16539e-3d2f-57f0-b2e8-dfb06a668721",
+          "version": 1
+        },
+        {
+          "label": "VT_Relation",
+          "id": "918de20b-2a0a-5ea6-a51a-a439a7c2758d",
+          "version": 2
+        }
+      ]
+    },
+    "before": {
+      "review_id": "2e31204a-c17d-561e-9abe-085a2ca43781",
+      "review": {
+        "status": "open",
+        "resolution_note": null,
+        "updated_at_ts": 1796130977405,
+        "resolved_at_ts": null
+      },
+      "relations": {
+        "918de20b-2a0a-5ea6-a51a-a439a7c2758d": {
+          "verification_state": "unverified",
+          "verification_origin": "auto"
+        }
+      }
+    },
+    "after": {
+      "review_id": "2e31204a-c17d-561e-9abe-085a2ca43781",
+      "review": {
+        "status": "resolved",
+        "resolution_note": "硫化亚铜含量对照与升降温迟滞测量支持残留硫化亚铜一级结构相变解释。截图中的否认缺少可复核的独立测量，裁定该否认已证伪。",
+        "updated_at_ts": 1796131311910,
+        "resolved_at_ts": 1796131311910
+      },
+      "relations": {
+        "918de20b-2a0a-5ea6-a51a-a439a7c2758d": {
+          "verification_state": "refuted",
+          "verification_origin": "manual"
+        }
+      }
+    },
+    "note": "硫化亚铜含量对照与升降温迟滞测量支持残留硫化亚铜一级结构相变解释。截图中的否认缺少可复核的独立测量，裁定该否认已证伪。",
+    "caused_by_decision_id": null,
+    "undone": false,
+    "undone_by_decision_id": null,
+    "created_at_ts": 1796131311938,
+    "undo": {
+      "eligible": false,
+      "reason": "target_changed"
+    }
+  },
+  {
+    "id": "0d10e45cbbac440183358ad6591aa761",
+    "case_id": "scenario-b-lk99",
+    "object_type": "source",
+    "object_id": "S4-superseded",
+    "action": "delete_source",
+    "actor": "analyst",
+    "inputs": {
+      "target_revisions": []
+    },
+    "before": {
+      "source_id": "S4-superseded"
+    },
+    "after": {
+      "version": 8,
+      "deleted_relation_ids": [
+        "98eb1b76-b44a-5356-8909-f8fb9e8d4833",
+        "bcf99770-ad02-5e75-8bc1-c30e2edaa740",
+        "c5a49cd3-d69b-5e3e-8dc0-71623e586ffc"
+      ],
+      "retained_relation_ids": [],
+      "affected_review_ids": []
+    },
+    "note": null,
+    "caused_by_decision_id": null,
+    "undone": false,
+    "undone_by_decision_id": null,
+    "created_at_ts": 1796131253189,
+    "undo": {
+      "eligible": false,
+      "reason": "irreversible"
+    }
+  }
+]

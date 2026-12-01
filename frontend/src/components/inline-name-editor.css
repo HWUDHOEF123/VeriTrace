@@ -1,0 +1,99 @@
+.vt-inline-name {
+  position: relative;
+  min-width: 0;
+}
+
+.vt-inline-name-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vt-inline-name-field {
+  position: relative;
+  min-width: 0;
+}
+
+.vt-inline-name-display[inert], [data-editing='true'] > .vt-inline-name-line > .vt-inline-name-pencil {
+  visibility: hidden;
+}
+
+.vt-inline-name-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--vt-accent);
+  border-radius: 5px;
+  padding: 0 5px;
+  background: var(--vt-surface-elevated);
+  color: inherit;
+  font: inherit;
+}
+
+.vt-inline-name-input[aria-invalid='true'] { border-color: var(--vt-danger-text); }
+
+.vt-inline-name-pencil {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  color: var(--vt-text-secondary);
+  cursor: pointer;
+}
+
+.vt-inline-name-pencil:hover,
+.vt-inline-name-restore:hover {
+  background: var(--vt-surface-hover);
+  color: var(--vt-text-primary);
+}
+
+.vt-inline-name-pencil:disabled { opacity: .55; cursor: default; }
+
+.vt-inline-name-entity .vt-inline-name-field { min-width: 2.5rem; }
+
+.vt-inline-name-original {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--vt-text-secondary);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  min-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.vt-inline-name-restore {
+  flex-shrink: 0;
+  padding: 1px 3px;
+  border-radius: 3px;
+  color: var(--vt-accent);
+  cursor: pointer;
+}
+
+.vt-inline-name-restore:disabled { opacity: .55; cursor: default; }
+.vt-inline-name-error { color: var(--vt-danger-text); font-size: 11px; font-weight: 400; }
+
+.vt-inline-name-case {
+  color: var(--vt-text-primary);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.vt-inline-name-case .vt-inline-name-field { max-width: 320px; }
+.vt-inline-name-case .vt-inline-name-input { border-radius: 7px; padding-inline: 9px; }
+.vt-inline-name-case .vt-inline-name-error {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + 3px);
+  inset-inline-start: 0;
+  width: max-content;
+  padding: 4px 6px;
+  border: 1px solid var(--vt-border);
+  border-radius: 5px;
+  background: var(--vt-surface-elevated);
+}

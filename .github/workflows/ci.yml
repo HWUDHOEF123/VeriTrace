@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      neo4j:
+        description: Run Neo4j integration tests
+        type: boolean
+        default: false
+      e2e:
+        description: Run fixture Playwright tests
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.0
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - working-directory: backend
+        run: |
+          python -m pip install -r requirements.txt -r requirements-dev.in
+          ruff check .
+          ruff format --check .
+          python -m pytest -m 'not neo4j and not live_llm'
+          python ../fixtures/verify_fixtures.py
+      - working-directory: frontend
+        run: |
+          pnpm typecheck
+          pnpm test
+          pnpm build
+
+  neo4j:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.neo4j)
+    runs-on: ubuntu-24.04
+    env:
+      NEO4J_URI: bolt://127.0.0.1:7687
+      NEO4J_PASSWORD: ${{ format('veritrace-ci-{0}', github.run_id) }}
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: ${{ format('neo4j/veritrace-ci-{0}', github.run_id) }}
+        ports:
+          - 127.0.0.1:7687:7687
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p veritrace-ci-${{ github.run_id }} 'RETURN 1'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - working-directory: backend
+        run: |
+          python -m pip install -r requirements.txt -r requirements-dev.in
+          python -m pytest -m 'neo4j and not live_llm'
+
+  e2e:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.e2e)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.0
+      - working-directory: backend
+        run: |
+          python -m venv venv
+          venv/bin/python -m pip install -r requirements.txt -r requirements-dev.in
+      - working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright test

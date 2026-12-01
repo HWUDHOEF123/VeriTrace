@@ -1,106 +1,84 @@
 # VeriTrace
 
-**VeriTrace** 是一款基于**时态知识图谱（Temporal Knowledge Graph）**与**图谱检索增强问答**的交互式 AI 情报调查工作台。产品打破传统线性对话框范式，通过 **「空间图谱画布 + 时间轴回放 + 可信度驱动的矛盾治理」**，帮助分析师从海量、碎片化且存在真伪冲突的跨时间材料中，快速还原事件脉络、锁定逻辑漏洞，并生成句句可溯源的研判结论。
+VeriTrace 是一款用时态知识图谱整理线索的中文调查工作台。把分散的文档、图片和笔记放进一个案件，就能沿时间轴查看人物、组织和事件之间的关系，或顺着证据回到原文。调查时既要知道关系何时成立或结束，也要知道谁在什么材料里作了怎样的陈述。
 
-> **本地优先**：服务仅监听 `127.0.0.1`，原图脱敏不出浏览器 · **状态**：积极开发中（M0 已完成）  
-> 📖 [中文需求文档](<docs/requirements(cn).md>) · [Requirements (EN)](docs/requirements/README.md) · [环境搭建](docs/requirements/13-setup.md) · [参与开发](#参与开发)
+[离线体验](#快速开始) · [界面预览](#界面预览) · [中文需求文档](<docs/requirements(cn).md>) · [参与开发](#参与开发)
 
----
+## 快速开始
 
-## 适用场景
+### 离线样例（两条命令）
 
-基于 6 类通用实体本体（人物、组织、地点、物品、事件、概念）与**纯配置模板**，无需改代码即可适配不同领域的跨时间多源证据分析：
+准备 Python 3.11、`uv`、Node.js 22.13+（22.x）和 pnpm 10.26+（10.x）。依赖安装需要网络或本地缓存。以下命令从仓库根目录分别在两个终端运行。启动后的 **离线演示** 可浏览只读官方示例（NVIDIA 与 LK-99 案件），无需数据库、账号或模型密钥。 [其他兼容版本](docs/requirements/13-setup.md#requirements)
 
-| 应用领域 | 典型信源（T1 → T3） | 核心分析任务 |
-| :--- | :--- | :--- |
-| **商业尽调与金融投研** | 财报/监管公告 · 权威报道/研报 · 传闻/爆料 | 股权与关联方穿透、高管变动追踪、传闻真伪核验 |
-| **法律诉讼与合规审计** | 合同/流水/裁判文书 · 邮件/纪要 · 单方证词 | 履约违约时间线还原、质证矛盾定位、反舞弊排查 |
-| **调查新闻与开源情报 (OSINT)** | 官方通报/一手影像 · 交叉报道 · 社媒/匿名信源 | 公共事件反转复盘、多方声明对照、关系网追踪 |
-| **安全溯源与故障复盘 (DFIR / RCA)** | 审计日志/监控/变更 · 告警/威胁情报 · 群聊猜测 | 分钟级还原入侵或故障传播链、排除错误假设 |
-| **学术研究与历史考据** | 一手档案/原始数据 · 专著/综述 · 轶事/假说 | 厘清多源史料与文献对同一事件的记载分歧与演进 |
-| **案情推演与长篇叙事 / 剧本杀** | 物证/主持人规则/旁白 · 线索卡 · 角色口供 | 不在场证明核验、复杂设定逻辑漏洞与“吃书”排查 |
+```bash
+(cd backend && uv venv venv --python 3.11 --allow-existing && uv pip install --python venv/bin/python -r requirements.txt && APP_MODE=fixture venv/bin/uvicorn app.main:app --host 127.0.0.1 --port "${API_PORT:-8000}" --workers 1 --no-proxy-headers --timeout-graceful-shutdown 10)
+(cd frontend && pnpm install --frozen-lockfile && pnpm dev)
+```
 
-> 当前优先内置「商业情报」（现实时间）与「剧本杀推演」（故事时间）两套端到端示例模板，其余领域按需配置扩展。
+打开 [http://127.0.0.1:5173/](http://127.0.0.1:5173/)，在「官方示例」中进入 **英伟达 CEO 离职与召回风波** 或 **LK-99 室温超导复现风波**。若端口被占用，在两个终端设置同一个 `API_PORT`，并在前端终端设置 `FRONTEND_PORT`，然后打开 Vite 输出的地址。
 
----
+### Live 模式
+
+要创建案件、导入自己的材料或使用 **AI 分析**，请搭建 Live 模式。安装 Neo4j Community 5.26 或更新版本，从 `backend/.env.example` 配置 `backend/.env`，确认 `APP_MODE=live`，填入数据库密码与模型服务密钥，再按文档启动并注册账号。Live 中的官方样例仍为只读，也可以提问。 [安装与自检](docs/requirements/13-setup.md#one-time-setup) · [环境变量](docs/requirements/13-setup.md#backendenv) · [启动命令](#本地启动)
+
+本地 API 绑定回环地址。Live 导入和分析会将相关材料（包括需转写的图片、抽取或检索使用的文本）及提问发送给相应的模型服务。调用按服务商规则计费，启动前的 `check_env.py` 也会发送测试请求。 [服务配置](docs/requirements/13-setup.md#requirements)
 
 ## 界面预览
 
-同一份案件数据支持切换**三种工作台风格**，共用底层图谱与证据引用（开发期设计概念，详见 [界面规范](docs/requirements/09-ui-ux.md)）：
+以下为 **v2.1.11 官方示例**的工作台实拍。
 
-<details open>
-<summary><strong>时态图谱</strong>（默认 · 深色情报风，聚焦关系演化、冲突警报与时间轴）</summary>
+![LK-99 官方示例的图谱画布与事件时间轴，展示 25 个实体、37 条关系以及从 2023 年 7 月到 12 月的时间轴分布](docs/assets/veritrace-lk99-timeline.webp)
 
-![时态图谱风格设计预览](docs/assets/intelgraph-workbench.jpeg)
+*LK-99 室温超导复现风波官方示例。左侧列出 7 份信源、25 个实体与 37 条关系，画布呈现实体分组布局与红色虚线冲突标记，底部事件时间轴展示 2023-07-22 至 2023-12-15 的关系演化与复核标记。*
 
-</details>
+![NVIDIA 官方示例的主张冲突复核，画布高亮 Jensen Huang 与 Nvidia 之间的冲突关系，右侧复核详情并列对比两份主张的口径、陈述方、信源等级与证据入口](docs/assets/veritrace-nvidia-review.webp)
 
-<details>
-<summary><strong>文档与证据画布</strong>（浅色空间白板，聚焦文档、实体卡片与原文摘录）</summary>
+*英伟达 CEO 离职与召回风波官方示例。打开「待复核」查看主张冲突，画布高亮 Jensen Huang 与 Nvidia 之间的冲突连线，右侧逐卡对照 T3 与 T2 信源的陈述方、主张口径、有效区间及可展开证据。*
 
-![文档与证据画布风格设计预览](docs/assets/intelgraph-document-canvas.jpeg)
+## 一次调查怎么做
 
-</details>
+1. **导入材料。** 添加文本、Markdown、有文字层的 PDF、图片或笔记，也可批量导入文件夹。抽取时用信源的参考时间定位「昨天」等相对日期。 [信源录入](docs/requirements/features/F1-source-intake.md)
+2. **按事件时间查看关系。** 拖动时间轴，查看关系在该时点的状态，或沿图寻找跨材料的连接。时间轴和 AI 的「时间切面」都依据主张指向的事件时间，事后写下的材料仍可用于回看较早的事件。 [画布](docs/requirements/features/F2-graph-canvas.md) · [时间轴](docs/requirements/features/F3-timeline.md) · [寻路](docs/requirements/features/F5-path-discovery.md)
+3. **回到证据作决定。** 从关系打开摘录和信源，核对原文、陈述方和口径。系统可提出主张冲突或关系结束时间的复核，由分析师决定是否采纳。 [复核规则](docs/requirements/features/F4-contradiction-review.md)
+4. **带着出处提问。** 在 Live 的「AI 分析」中，可按全案或时间切面提问，点引用回到关系或原文。新会话默认只读，分析师可在自己的案件中调整权限。裁决和时间修订始终由分析师确认。 [调查 Agent](docs/requirements/features/F6-investigation-agent.md)
 
-<details>
-<summary><strong>案件板</strong>（暗色线索墙，用连线串联人物卡片、剪报与便签）</summary>
+## 适用场景
 
-![案件板风格设计预览](docs/assets/intelgraph-investigation-board.jpeg)
-
-</details>
-
----
-
-## 核心能力
-
-* **多源材料把关**：支持文档（TXT/MD/PDF）、图片与笔记。图片在浏览器端先去 EXIF 压缩脱敏、转写后经人工校对入图；笔记可标为「推测」；「案件指引」仅指导抽取与问答，绝不入图。
-* **事件时间回溯**：每条事实带 `[valid_at, invalid_at)` 区间，旧事实保留为历史而非覆盖；支持现实时间与故事时间（如「第 1 天 21:00」）；前端纯内存拖拽零延迟，新材料入图时已有节点位置保持锚定。
-* **可信度矛盾治理**：按模板定义三级信源可信度（T1 > T2 > T3），区分「客观状态变化」与「信源说法冲突」；冲突双方与原文摘录并排呈现，系统仅给建议、裁决权归分析师，所有决策留痕可撤销。
-* **跨文档路径追踪**：选中两个实体即时在浏览器内计算指定时刻的最短关联路径（6 跳以内），默认含历史、排除已驳斥与推测，每一跳直达支撑原文。
-* **选区有据问答**：框选 1–8 个实体流式提问，按「关键判断 / 证据 / 矛盾 / 信息缺口」输出，自动校验引用合法性并标注已驳斥与推演来源；支持按需调节模型思考深度。
-
----
+| 领域 | 可以调查的问题 |
+| --- | --- |
+| 商业尽调与金融投研 | 某天谁在任？两家公司当时有哪些间接关联？ |
+| 法律诉讼与合规审计 | 哪些合同、流水和邮件能说明履约时间？哪几份证词有出入？ |
+| 调查新闻与开源情报 | 事件最早由谁披露？后续声明和影像各支持什么说法？ |
+| 安全溯源与故障复盘 | 哪次变更发生在告警之前？日志支持哪条传播路径？ |
+| 学术研究与历史考据 | 哪份档案最早记载这件事？后来的记述在哪些细节上有分歧？ |
+| 案情推演与长篇叙事 | 角色的行踪能否与物证对上？两段叙事的时间是否一致？ |
 
 ## 工作原理
 
-```mermaid
-flowchart LR
-    S["多源材料<br/>文档 · 图片 · 笔记"] --> I["录入管线<br/>脱敏转写 · 切块 · 检查点"]
-    I --> G["Graphiti<br/>抽取 · 消歧 · 候选冲突"]
-    G --> P["矛盾治理层<br/>捕获因果 · 分级复核 · 回写"]
-    P --> N[("Neo4j<br/>图谱 + 业务覆盖层")]
-    N --> SN["版本快照<br/>缓存 · SSE 推送"]
-    SN --> UI["前端工作台<br/>画布 · 时间轴 · 寻路 · 问答"]
-```
+VeriTrace 用 Graphiti 的抽取能力从材料识别实体和主张，归并关联的证据，并在 Live 模式下将关系、证据和复核记录写入 Neo4j。浏览器读取案件快照，在本地更新事件时间视图和计算最短路径。 [系统架构](docs/requirements/07-architecture.md) · [接口与快照](docs/requirements/08-data-contract-api.md)
 
-* **补齐信源盲区**：原生 Graphiti 仅按日期先后覆盖旧事实；矛盾治理层在串行摄入时拦截失效因果，结合信源等级复核并在必要时回写区间，避免低可信传闻覆盖权威信源。
-* **版本快照与本地计算**：每个切块完成治理后发布新快照，前端通过 SSE 刷新，并在内存完成时间回溯与寻路；另提供脱离 Neo4j 与大模型的只读 Fixture 模式便于联调演示。
-
----
-
-## 技术栈
-
-| 层级 | 选型 |
-| :--- | :--- |
-| **图引擎** | [Graphiti](https://github.com/getzep/graphiti) `0.31.2` + Neo4j ≥ 5.26（无需 APOC） |
-| **后端** | Python 3.11 · FastAPI · SSE |
-| **前端** | React · [@xyflow/react](https://reactflow.dev/) · Zustand |
-| **模型与向量** | 任意 OpenAI 兼容端点（默认 DeepSeek，支持思考深度切换）+ 多语言向量模型（默认阿里百炼 `qwen3.7-text-embedding`） |
-
----
-
-## 路线图
-
-- [x] **M0 · 技术验证**：跑通模型兼容、视觉转写、因果捕获与回写、断点恢复，冻结验收样例
-- [ ] **M1 · 后端核心**：信源摄入、两阶段检查点、Graphiti 适配器、矛盾治理、快照与 SSE
-- [ ] **M2 · 前端核心**：锚定画布、时间轴、冲突审阅、路径查询、实体合并与三套风格
-- [ ] **M3 · 有据问答与验收**：流式问答与引用校验，完成商业情报与剧本杀全链路验收
-
----
+在材料量较小时，AI 直接阅读原文。在材料较多时，它先读含摘录的案卷，再按需检索案件中的关系、证据和信源。回答中的引用绑定到实际读过的关系或原文，分析师可打开引用检查原话是否支持结论。 [AI 分析与引用](docs/requirements/features/F6-investigation-agent.md#citations-and-answers)
 
 ## 参与开发
 
-基于 `develop` 分支开发，按任务选读规范文档：
+[英文规范索引与阅读顺序](docs/requirements/README.md#start-here) · [界面规范](docs/requirements/09-ui-ux.md) · [验证方案](docs/requirements/11-verification.md) · [交付与回滚](docs/requirements/12-delivery-and-risks.md)
 
-* **需求与规范**：[中文需求文档](<docs/requirements(cn).md>) · [英文规范索引（标识符为准）](docs/requirements/README.md) · [开发阅读顺序](docs/requirements/README.md#start-here)
-* **架构与搭建**：[环境配置与多 Worktree](docs/requirements/13-setup.md) · [系统架构](docs/requirements/07-architecture.md) · [数据契约与 API](docs/requirements/08-data-contract-api.md) · [验证方案](docs/requirements/11-verification.md)
+### 本地启动
+
+[本地开发启动命令](docs/requirements/13-setup.md#running) · [并行 Worktree 与命名空间](docs/requirements/13-setup.md#parallel-worktrees) · [同源启动与共享部署](docs/requirements/13-setup.md#shared-deployment)
+
+### 测试
+
+在 `backend/` 运行以下离线检查。已配置测试用 Neo4j 时，再运行 `venv/bin/python -m pytest -m neo4j`。在 `frontend/` 可运行 `pnpm typecheck` 和 `pnpm test`。 [浏览器验证](docs/requirements/11-verification.md)
+
+```bash
+uv pip install --python venv/bin/python -r requirements-dev.in -c requirements.txt
+venv/bin/python -m pytest -m 'not neo4j and not live_llm'
+APP_MODE=fixture venv/bin/python ../fixtures/verify_fixtures.py
+```
+
+样例校验覆盖 NVIDIA 与 LK-99 官方示例数据包以及 `fixtures/archive/` 中其他领域信源集的清单和文件哈希。 [样例数据与校验说明](docs/requirements/13-setup.md#running)
+
+## 许可证
+
+VeriTrace 采用 [MIT 许可证](LICENSE)。随应用分发的第三方组件及其条款见[第三方声明](THIRD_PARTY_NOTICES.md)。

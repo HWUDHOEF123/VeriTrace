@@ -1,25 +1,36 @@
 # F4 · Contradiction Review
 
-> Index: [README](../README.md) · Depends on: [06](../06-contradiction-policy.md)
+> **Version 2.1.11 · Current specification** · Chinese reading copy: [`../../requirements(cn).md`](<../../requirements(cn).md>) (keep in sync; these English files are canonical for identifiers)
+>
+> Index: [README](../README.md) · Depends on: [06](../06-contradiction-policy.md), [08](../08-data-contract-api.md)
 
-* **Review list (left panel)** has two groups. Their counts appear in the panel header.
-  * **冲突:** open conflicts first, then resolved ones.
-  * **待确认失效:** facts with `closure_unconfirmed` (from P1/P3), and facts with `end_claimed` (from P3 stated ends).
-* **Conflict detail (inspector):**
-  * Both facts side by side. Each shows:
-    * best tier;
-    * the source's speaker and the informational `asserted_by`;
-    * the `[valid_at, invalid_at)` interval;
-    * each supporting source's title and `reference_time`;
-    * the excerpt, with an image thumbnail for image sources;
-    * the "推演" marker where it applies.
-  * The conflict's kind (`disagreement` / `contested_change`), origin (`policy` / `manual`) and classifier label.
-  * The suggested winner and its strength, or "无建议" if there is none.
-  * The decision history.
-* **Actions.**
-  * The P6 outcomes valid for the conflict's kind, each with a mandatory note.
-  * *保持待定*.
-  * Undo of the latest decision on the conflict.
-* **Unconfirmed closure detail.** Shows the fact, Graphiti's proposed end, and the candidate cause if one exists. Actions: *确认失效* or *撤销失效* (write-back). Both are undoable.
-* **Claimed end detail.** Shows the open fact and each claiming support: source, tier, stated end and excerpt, plus why P3 did not apply it (less reliable, or several candidate facts). Actions per support: *确认结束* (writes the stated end) or *驳回*. Both need a note and are undoable.
-* **Selecting a conflict** highlights both facts on the canvas. It does not move the slider. The inspector offers "跳到 A 的时间" and "跳到 B 的时间", and previews any fact that is hidden at the current T.
+## Queue and detail
+
+The **复核** section follows the case metadata in **详情**. It shows the pending count or **无待复核** once. Expand the pending list or **复核历史** independently in that section. The **待复核** badge opens the current or first pending item. Count open review IDs once, including those on hidden objects, and mark hidden targets. Resolved and dismissed items stay in history. The item stepper moves backward or forward and advances after a successful action closes the current item. Read-only cases can inspect the queue and its history.
+
+Every review is a `:VT_ReviewItem` with one of two kinds.
+
+| Kind | Role links | Inspector |
+| :--- | :--- | :--- |
+| `conflict` (**主张冲突**) | At least two distinct `CONFLICT_MEMBER` links to relations. | Compare endpoints, statements, verification states, confidence, modality, effective intervals (`≈` for inferred starts), source tiers/times, excerpts and image thumbnails. Show attribution from `asserted_by` or source speaker and the suggested winner, if any. |
+| `timeline_proposal` (**结束时间提议**) | Exactly one `TARGET` to the relation and exactly one `TRIGGER_RELATION` or `TRIGGER_EVIDENCE`. Use `TRIGGER_EVIDENCE` for a new valid source excerpt on the target itself. | Show the target's published interval, proposed end, trigger and its provenance. Display stale reason and disable actions that can no longer apply. |
+
+`ReviewDetailView` shows the reason, status and decision history. Selecting a review highlights visible targets and offers an explicit time jump or preview for off-canvas targets. It preserves the current slider until the user jumps. One extracted claim can support one candidate, conflict with others and propose a timeline change independently.
+
+## Actions and Undo
+
+* **Create a conflict.** Select eligible relations and use **标记冲突** via `POST /cases/{case_id}/reviews/conflicts`. Automated and analyst-created conflicts share the same review kind. Rule 1A blocks automatic verification when an open conflict is material for that member ([06](../06-contradiction-policy.md)). An automatic conflict with only unsourced hypotheses opposing a relation still raises its open review flag. Opening a review preserves manual verification and the effective end.
+* **Check conflicts.** Phase 2 adds **检查冲突** to the canvas selection toolbar (**冲突** with one selected relation) via `POST /cases/{case_id}/relations/{relation_id}/check-conflicts`. Relation details do not offer it. The model runs outside the case lock and write transaction. The command publishes only automatic open conflicts, with version checks and idempotent deduplication. A failed check can be retried.
+* **Conflict resolution.** `adjudicate` records the analyst's verification state changes on members and closes the item. It may optionally include `invalid_at_ts_by_relation` for a proper subset of verified members (each strictly after that member's `display_valid_at_ts`) to end superseded intervals and mark incompatible open timeline proposals stale in the same atomic transaction, reversible via single-step CAS Undo. `dismiss` closes it without directly editing a member. Closing a conflict refreshes the review flags and any Rule 1A projection. `hold` keeps it open and records a note when supplied. Suggestion and confidence alone never adjudicate.
+* **Timeline resolution.** `approve` sets the target's end to `approved_invalid_at_ts ?? proposed_invalid_at_ts` (required when `proposed_invalid_at_ts` is null or needs analyst correction) after checking the concrete end is strictly greater than `display_valid_at_ts`. `convert_to_conflict` closes the proposal and opens a conflict with the target and a distinct counterpart. The trigger relation supplies the counterpart when present. For an evidence-only trigger the analyst selects a `counterpart_relation_id`. `dismiss` rejects the proposed end, and `hold` keeps review open. Neither edits the target interval.
+* **Resolution CAS.** `POST /cases/{case_id}/reviews/{review_id}/resolve` requires an applicable action and the current item version. The note is optional for every action. Record an omitted or blank note as null. Validate reviewed role links, target/input versions and existence against the plan. A stale or missing target prevents a partial write. Write review state, effective field changes, before/after values and affected revisions in one case transaction.
+* **Single-step Undo.** From the owning review, call `POST /cases/{case_id}/decisions/{decision_id}/undo` for an eligible decision. Under the case lock compare all audited post-action versions and existence before restoring fields and reopening the review where applicable. The case revision is not compared, so an unrelated publication does not block undo. Eligibility comes from the server's `DecisionRecord.undo`. Show every history entry as **可撤销** or **不可撤销** with the zh-CN reason, instead of hiding the action. Undo a conversion by also reverting its created conflict and derived review flags. ABA updates, a second undo, deletion-invalidated records and inverses that would restore retired fields or values fail atomically. Publish a new revision on success. History records both actions.
+
+## Review interaction
+
+* **Side-by-side comparison.** A two-member conflict shows its members in two columns when the inspector is at least 420 px wide and stacks them when narrower. Rows compare statement, modality, attribution, source tier and time, interval and evidence. Highlight the rows that differ and collapse the equal rows.
+* **Per-member adjudication.** Every conflict, including a two-member one, is decided on its member cards, because changing an effective time often resolves a time conflict. Each card offers **采纳** (`verified`) and **证伪** (`refuted`), plus **采纳并截止** under time succession. **确认裁决** sends the selections as one `adjudicate`. The controls are keyboard operable: `Tab` moves between cards and controls, and arrow keys move between a card's choices. **仅关闭，不裁决** dismisses the review. The suggested winner shows its basis and states that a suggestion is not a decision.
+* **Consequence preview.** Before confirmation, state the resulting state of each member, such as B → **已证实（人工）** and A → **已证伪（人工）**, that automatic rules no longer override them, and whether the decision can be undone.
+* **Immediate undo.** A successful adjudication shows a toast with **撤销** for 10 seconds. Afterwards, undo stays available from history while `DecisionRecord.undo.eligible` is true.
+* **Time succession.** When an open conflict has a unique strictly latest-starting member `L` and all remaining members `E` start earlier and have not ended by `L`'s effective start, each earlier member card offers **采纳并截止** alongside **采纳** and **证伪** (keeping the sticky footer free of extra preset buttons). Selecting **采纳并截止** marks that earlier member and `L` as `verified` and expands an inline case-timezone end input inside that card prefilled with `L`'s effective start (preserving the exact prefilled timestamp unless edited). Switching back to **采纳** keeps coexistence without an end time; switching to **证伪** clears the end draft. Validate `end > E.display_valid_at_ts` (blocking) and warn non-blockingly when `end > L.display_valid_at_ts` or when replacing an existing end. History displays **按时间接替裁决** when an `adjudicate` decision writes `invalid_at_ts`.
+* **Timeline proposal.** A compact interval strip shows the target start, current end, proposed end and trigger start, and quotes the trigger excerpt. Dates follow the display rule in [09](../09-ui-ux.md#creation-and-inspection).

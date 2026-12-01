@@ -1,0 +1,26 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--vt-font-sans);
+  background-color: var(--vt-bg-document);
+  color: var(--vt-fg-document);
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--vt-font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--vt-focus);
+  outline-offset: 2px;
+}
+
+:where([role="alert"], .vt-alert-text) {
+  color: var(--vt-danger-fg);
+}

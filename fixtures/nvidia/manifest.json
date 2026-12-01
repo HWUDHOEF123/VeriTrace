@@ -1,0 +1,137 @@
+{
+  "case_id": "scenario-a-nvidia",
+  "name": "英伟达 CEO 离职与召回风波",
+  "template": "general",
+  "template_version": "2.0.0",
+  "timezone": "Asia/Shanghai",
+  "day_d": "2026-11-01",
+  "vendor_v": "Google Cloud",
+  "sources": [
+    {
+      "id": "S0",
+      "kind": "document",
+      "title": "Jensen Huang 官方简介",
+      "source_type": "web",
+      "tier": 1,
+      "reference_time": "2026-01-01T00:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/s0_nvidia_bio.txt",
+      "sha256": "c3e307f2b7c49e083a1a73611563d692c3451b48919560789f43eda0ad89dcc7",
+      "assertions": {
+        "A1": [
+          "NVIDIA founder and CEO biography, fetched from the official site."
+        ]
+      },
+      "url": "https://nvidianews.nvidia.com/bios/jensen-huang",
+      "published_at": "2026-01-01"
+    },
+    {
+      "id": "S1",
+      "kind": "image",
+      "title": "社交平台爆料：黄仁勋辞职传闻",
+      "source_type": "social_post",
+      "tier": 3,
+      "reference_time": "2026-11-01T10:20:00+08:00",
+      "speculative": false,
+      "synthetic": true,
+      "file": "sources/s1_twitter_leak.png",
+      "sha256": "08c6c0d783f15bbb5837e688fe26e4f417278403e0b3f84e91f3b369fd9c3041",
+      "assertions": {
+        "A2": [
+          "Synthetic post alleges a CEO resignation plan and governance disagreement."
+        ]
+      },
+      "expected_transcript_file": "sources/s1_expected_transcript.txt",
+      "image_files": {
+        "draft-2854f08682d8-img-0": "images/draft-2854f08682d8-img-0.png"
+      }
+    },
+    {
+      "id": "S2",
+      "kind": "document",
+      "title": "财经快讯：英伟达否认辞职传闻",
+      "source_type": "news_article",
+      "tier": 2,
+      "reference_time": "2026-11-03T09:00:00+08:00",
+      "speculative": false,
+      "synthetic": true,
+      "file": "sources/s2_news_denial.txt",
+      "sha256": "98709461bb82db6a056979b417b2635f814896d7cf8bacb25059107741699683",
+      "assertions": {
+        "A3": [
+          "The company denies that Huang plans to resign."
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "kind": "document",
+      "title": "科技观察：开放算力与董事会分歧",
+      "source_type": "investigative_report",
+      "tier": 2,
+      "reference_time": "2026-11-08T10:00:00+08:00",
+      "speculative": false,
+      "synthetic": true,
+      "file": "sources/s3_tech_report.txt",
+      "sha256": "00caa12bc751d09d82187de4340177dec25125c43a944fa5f9ba61423ec696c7",
+      "assertions": {
+        "A4": [
+          "Current and historical Mercer-to-UXL evidence paths."
+        ]
+      }
+    },
+    {
+      "id": "S4",
+      "kind": "document",
+      "title": "财经快讯：CEO 正式交接",
+      "source_type": "news_article",
+      "tier": 1,
+      "reference_time": "2026-11-15T00:00:00+08:00",
+      "speculative": false,
+      "synthetic": true,
+      "file": "sources/s4_ceo_departure.txt",
+      "sha256": "02cf13ba7c4dda9123f2c111d529ab08ef0d058d9a7dd4a25ed0703c06cca50f",
+      "assertions": {
+        "A5": [
+          "CEO departure and succession effective November 15."
+        ]
+      }
+    },
+    {
+      "id": "S5",
+      "kind": "document",
+      "title": "财经快讯：董事会紧急召回黄仁勋",
+      "source_type": "news_article",
+      "tier": 1,
+      "reference_time": "2026-11-28T09:00:00+08:00",
+      "speculative": false,
+      "synthetic": true,
+      "file": "sources/s5_ceo_recall.txt",
+      "sha256": "4b66f1ac841029d7b3dc8c86bebeaf4a4d33d9917b44705d8b12c7cf96a0efdf",
+      "assertions": {
+        "A5": [
+          "Board recalls Huang and Elena Vance steps down effective November 28."
+        ]
+      },
+      "live_drop": true
+    },
+    {
+      "id": "S6",
+      "kind": "note",
+      "title": "分析员笔记：回任后的治理与生态",
+      "source_type": "analyst_note",
+      "tier": 3,
+      "reference_time": "2026-11-29T20:00:00+08:00",
+      "speculative": true,
+      "synthetic": true,
+      "file": "sources/s6_analyst_note.txt",
+      "sha256": "5c794f0d801ebc82537eed931135de8679fcf404d540dc85c27e5f1c8626ccd3",
+      "assertions": {
+        "A7": [
+          "Analyst speculation, not a verified company decision."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "case_id": "scenario-b-lk99",
+  "name": "LK-99 室温超导复现风波",
+  "template": "general",
+  "template_version": "2.0.0",
+  "timezone": "Asia/Shanghai",
+  "time_mode": "absolute",
+  "sources": [
+    {
+      "id": "S0",
+      "kind": "document",
+      "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+      "source_type": "web",
+      "tier": 2,
+      "reference_time": "2023-07-22T14:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/s0_arxiv_summary.txt",
+      "sha256": "a0b46ee67a2801e68a86088fdc812dd436f55cc6e4c584205352eeb54441919c",
+      "assertions": {
+        "F1": [
+          "QERC reports a room-temperature, ambient-pressure superconductivity claim."
+        ]
+      },
+      "url": "https://arxiv.org/abs/2307.12008",
+      "published_at": "2023-07-22"
+    },
+    {
+      "id": "S1",
+      "kind": "image",
+      "title": "社交平台热帖截图：网传实验室成功复现 LK-99 悬浮",
+      "source_type": "social_post",
+      "tier": 3,
+      "reference_time": "2023-08-01T10:20:00+08:00",
+      "speculative": false,
+      "synthetic": true,
+      "file": "sources/s1_social_replication.png",
+      "sha256": "53aaea2f22970a184958efbc539fbdf5adb65e0832d156b41745b7e80dc10fda",
+      "assertions": {
+        "F1": [
+          "Synthetic post alleges replication and denies the Cu2S explanation."
+        ]
+      },
+      "expected_transcript_file": "sources/s1_expected_transcript.txt",
+      "image_files": {
+        "draft-0a2c6f337eb5-img-0": "images/draft-0a2c6f337eb5-img-0.png"
+      }
+    },
+    {
+      "id": "S2",
+      "kind": "document",
+      "title": "科技快讯：全球多所高校启动复现，学界质疑超导证据",
+      "source_type": "news_article",
+      "tier": 2,
+      "reference_time": "2023-08-03T18:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/s2_replication_news.txt",
+      "sha256": "3718915d2ea5774544e0e2fa7c884052a256f8aa6db09a5aa5525c6f1b7ab4ff",
+      "assertions": {
+        "F1": [
+          "Early replications did not report zero resistance and researchers raised alternative explanations."
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "kind": "document",
+      "title": "实验通报：中科院物理所与北大证实硫化亚铜相变致电阻骤降",
+      "source_type": "investigative_report",
+      "tier": 1,
+      "reference_time": "2023-08-08T09:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/s3_cu2s_report.txt",
+      "sha256": "bcd5cd3d2a29b2f594c2224fce3e6d0306658b59d1258304bcebfdb53b1eb590",
+      "assertions": {
+        "F1": [
+          "Cu2S phase transition explains the resistance drop and soft ferromagnetism accounts for half levitation."
+        ]
+      }
+    },
+    {
+      "id": "S4",
+      "kind": "document",
+      "title": "实验通报：马普固态研究所证实纯单晶 LK-99 为绝缘体",
+      "source_type": "investigative_report",
+      "tier": 1,
+      "reference_time": "2023-08-16T18:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/s4_single_crystal_report.txt",
+      "sha256": "8571fd31023480bf3218e91449499a643584e81f009a511a3f52a66e54526482",
+      "assertions": {
+        "F1": [
+          "Pure LK-99 single crystals are transparent insulators."
+        ]
+      }
+    },
+    {
+      "id": "S5",
+      "kind": "document",
+      "title": "学会公告：韩国超导低温学会白皮书正式终结 LK-99 核查",
+      "source_type": "news_article",
+      "tier": 1,
+      "reference_time": "2023-12-13T15:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/s5_kssc_whitepaper_news.txt",
+      "sha256": "f32de5a49d0f46fb7182167b972488293c9d5e4fbe4e006a23372de0684d7882",
+      "assertions": {
+        "F1": [
+          "The KSSC white paper concludes its verification and reports no independent evidence of superconductivity."
+        ]
+      }
+    },
+    {
+      "id": "S6",
+      "kind": "note",
+      "title": "分析员笔记：LK-99 复现风波后的材料研究观察",
+      "source_type": "analyst_note",
+      "tier": 3,
+      "reference_time": "2023-12-15T20:00:00+08:00",
+      "speculative": true,
+      "synthetic": true,
+      "file": "sources/s6_analyst_note.txt",
+      "sha256": "c82e0c40185e33c7c786a6fdcb5dcbc02474580318186bee9c16959352d00d2b",
+      "assertions": {
+        "F2": [
+          "A speculative note proposes following up on the flat-band structure."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+.vt-directory {
+  display: flex;
+  flex-direction: column;
+}
+
+.vt-directory > .vt-directory-main { flex: 1 0 auto; }
+
+.vt-directory :is(.vt-directory-search, .vt-directory-sort) {
+  min-height: 2.5rem;
+}
+
+.vt-directory .vt-directory-search { margin: 0; }
+.vt-directory .vt-directory-sort { width: auto; }
+
+.vt-directory-footer {
+  flex: none;
+  width: min(100% - 32px, 840px);
+  margin-inline: auto;
+  border-top: 1px solid var(--vt-border);
+  padding-block: var(--vt-space-3);
+}
+
+.vt-directory-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vt-space-1);
+  min-height: var(--vt-control-sm);
+  border-radius: var(--vt-radius-xs);
+  color: var(--vt-fg-muted);
+  font-size: var(--vt-text-sm);
+  transition: color var(--vt-duration-fast);
+}
+
+.vt-directory-footer a:hover { color: var(--vt-fg-link); }

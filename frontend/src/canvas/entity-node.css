@@ -1,0 +1,226 @@
+.vt-entity-node[data-analyst-hidden="true"] [data-node-footprint] {
+  opacity: 0.58;
+  outline: 1px dashed var(--vt-entity-color);
+  outline-offset: 2px;
+}
+
+:not([data-time-normal]) > .vt-entity-node[data-faded] [data-node-footprint],
+.vt-canvas :not([data-time-normal]) > g[data-faded],
+.vt-canvas [data-time-faded] > .vt-entity-node [data-node-footprint] {
+  opacity: var(--vt-canvas-dim-opacity);
+}
+:not([data-time-normal]) > .vt-entity-node[data-faded] .vt-entity-card-text,
+.vt-canvas [data-time-faded] .vt-entity-card-text,
+.vt-canvas [data-time-faded] .vt-entity-name-overlay { visibility: hidden; }
+
+.vt-hidden-entity-icon {
+  position: absolute;
+  top: -8px;
+  right: -7px;
+  color: var(--vt-entity-color);
+}
+
+.vt-entity-node {
+  --vt-entity-opacity: 1;
+  position: relative;
+  width: max-content;
+  max-width: 216px;
+  user-select: none;
+}
+
+.vt-entity-node[data-focus="muted"] { --vt-entity-opacity: 0.35; }
+.vt-entity-node[data-relation-endpoint] { --vt-entity-opacity: 1; }
+:not([data-time-path]) > .vt-entity-node[data-dimmed="true"]:not([data-relation-endpoint]),
+[data-time-path="other"] > .vt-entity-node:not([data-relation-endpoint]) { --vt-entity-opacity: var(--vt-canvas-dim-opacity); }
+
+.vt-entity-node .vt-entity-card {
+  /* Keep the width, chrome and line metrics in sync with engine/layout.ts. */
+  box-sizing: border-box;
+  display: flex;
+  border: 1px solid var(--vt-node-border, var(--vt-border));
+  border-radius: var(--vt-node-radius);
+  color: var(--vt-fg);
+  background: var(--vt-node-bg);
+  box-shadow: var(--vt-node-shadow);
+  width: max-content;
+  max-width: 216px;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 6px 9px;
+  font: var(--vt-weight-semibold) 13px/18px var(--vt-font-sans);
+}
+
+.vt-entity-node:is(
+  [data-lod-override="overview"], [data-lod-override="compact"],
+  .vt-routing-card-footprints :is([data-lod="overview"], [data-lod="compact"]),
+  .react-flow:is([data-lod="overview"], [data-lod="compact"]) :not([data-lod-override])
+) .vt-entity-card {
+  box-shadow: var(--vt-node-shadow-overview);
+  align-items: center;
+  min-height: 48px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.vt-entity-node:is([data-lod-override="compact"], .vt-routing-card-footprints [data-lod="compact"], .react-flow[data-lod="compact"] :not([data-lod-override])) .vt-entity-card {
+  max-width: 140px;
+  font-size: 23px;
+  line-height: 28px;
+}
+
+.vt-entity-node:is([data-lod-override="compact"], .vt-routing-card-footprints [data-lod="compact"], .react-flow[data-lod="compact"] :not([data-lod-override])) .vt-entity-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vt-entity-card-text {
+  display: block;
+  min-width: 0;
+}
+
+.vt-entity-node:is([data-lod-override="full"], .vt-routing-card-footprints [data-lod="full"], .react-flow[data-lod="full"] :not([data-lod-override])) .vt-entity-card-text {
+  min-width: 100px;
+}
+
+.vt-entity-name {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.vt-entity-meta {
+  display: block;
+  /* Counts can change while scrubbing; reserve their line without moving any ports. */
+  contain: inline-size;
+  min-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--vt-weight-normal) 11px/16px var(--vt-font-sans);
+  color: var(--vt-fg-muted);
+}
+
+.vt-entity-glyph-tile {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--vt-radius-xs);
+  background: color-mix(in srgb, var(--vt-entity-color) 14%, var(--vt-node-bg));
+  flex: none;
+}
+
+.vt-entity-glyph {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.vt-entity-node:is([data-lod-override="dot"], .vt-routing-card-footprints [data-lod="dot"], .react-flow[data-lod="dot"] :not([data-lod-override])) > [data-node-footprint] {
+  min-height: 0;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+
+.vt-entity-node:is([data-lod-override="dot"], .vt-routing-card-footprints [data-lod="dot"], .react-flow[data-lod="dot"] :not([data-lod-override])) > [data-node-footprint] .vt-entity-glyph-tile {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.vt-entity-node:is([data-lod-override="dot"], .vt-routing-card-footprints [data-lod="dot"], .react-flow[data-lod="dot"] :not([data-lod-override])) > [data-node-footprint] .vt-entity-glyph {
+  width: 26px;
+  height: 26px;
+}
+
+.vt-entity-node > [data-node-footprint] {
+  opacity: var(--vt-entity-opacity);
+  transition: opacity var(--vt-duration-base), border-color var(--vt-duration-fast), box-shadow var(--vt-duration-fast);
+}
+
+.vt-entity-node .vt-entity-name-overlay {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  z-index: 1;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.vt-entity-node:is(:hover, [data-relation-endpoint]) > [data-node-footprint] {
+  border-color: var(--vt-entity-color);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--vt-entity-color) 24%, transparent);
+}
+
+.vt-entity-node[data-selected="true"] > [data-node-footprint] {
+  border-color: var(--vt-entity-color);
+  box-shadow: 0 0 0 2px var(--vt-entity-color);
+}
+
+:not([data-time-path]) > .vt-entity-node[data-highlight="path"],
+[data-time-path="member"] > .vt-entity-node {
+  --vt-entity-highlight: var(--vt-path-highlight);
+}
+
+.vt-entity-node[data-highlight="qa"] {
+  --vt-entity-highlight: var(--vt-qa-highlight);
+}
+
+:is(
+  .vt-entity-node[data-highlight="qa"],
+  :not([data-time-path]) > .vt-entity-node[data-highlight="path"],
+  [data-time-path="member"] > .vt-entity-node
+) > [data-node-footprint] {
+  border-color: var(--vt-entity-highlight);
+  box-shadow: 0 0 0 2px var(--vt-entity-highlight),
+    0 0 16px color-mix(in srgb, var(--vt-entity-highlight) 35%, transparent);
+}
+
+/* React Flow sets an inline z-index on the wrapper. Raise that stacking context. */
+.react-flow__node-entity:has(> .vt-entity-node[data-selected="true"]) {
+  z-index: 2000 !important;
+}
+
+.react-flow__node-entity:has(> .vt-entity-node:hover) {
+  z-index: 2001 !important;
+}
+
+.react-flow__node-entity:focus-visible:has(> .vt-entity-node) {
+  z-index: 2002 !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vt-entity-node[data-recent="true"] > [data-node-footprint] {
+    animation: vt-entity-appear 400ms ease-out;
+  }
+
+  @keyframes vt-entity-appear {
+    from { opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-entity-node > [data-node-footprint] {
+    transition: none;
+  }
+}
+
+.vt-entity-node:is([data-lod-override="dot"], .vt-routing-card-footprints [data-lod="dot"], .react-flow[data-lod="dot"] :not([data-lod-override])) .vt-entity-name-overlay { display: flex; }
+.vt-entity-node:is([data-lod-override="dot"], .vt-routing-card-footprints [data-lod="dot"], .react-flow[data-lod="dot"] :not([data-lod-override])) .vt-entity-card-text,
+:is(.vt-entity-node:is([data-lod-override="overview"], .vt-routing-card-footprints [data-lod="overview"], .react-flow[data-lod="overview"] :not([data-lod-override])), .vt-entity-node:is([data-lod-override="compact"], .vt-routing-card-footprints [data-lod="compact"], .react-flow[data-lod="compact"] :not([data-lod-override]))) .vt-entity-meta { display: none; }
+
+.vt-canvas [data-time-hidden] { visibility: hidden !important; pointer-events: none !important; }
+.react-flow__edge[data-time-path="other"] > [data-temporal-status]:not([data-hovered]) { opacity: 0.15; }
+.react-flow__edge[data-path-dimmed]:is([data-time-path="missing"], [data-time-path="member"]) > [data-temporal-status] { opacity: 1; }
+.react-flow__edge[data-path-dimmed][data-time-path="missing"] > [data-focus="muted"]:not([data-hovered]) { opacity: 0.25; }
+.react-flow__edge[data-time-path="member"] path[id] { filter: drop-shadow(0 0 2px var(--vt-path-highlight)); }
+.react-flow__edge[data-path-only-highlight]:not(.selected):is([data-time-path="other"], [data-time-path="missing"])
+  [data-testid^="relation-edge-highlight-"] { display: none; }
+.vt-canvas [data-time-faded] > [data-temporal-status] { opacity: var(--vt-canvas-dim-opacity); }
+.vt-canvas [data-time-expired] [data-temporal-status] > g > g[opacity] { opacity: 0.35; }
+.vt-canvas [data-time-active] [data-temporal-status] > g > g[opacity] { opacity: 1; }

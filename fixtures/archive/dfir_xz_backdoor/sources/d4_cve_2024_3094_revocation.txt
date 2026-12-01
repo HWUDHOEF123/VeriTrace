@@ -1,0 +1,11 @@
+CVE-2024-3094 官方漏洞公告与 GitHub / Tukaani 仓库应急处置审计日志
+发布时间：2024-03-30T00:00:00Z
+信息来源：NIST NVD / Red Hat CVE 官方公告及 Tukaani 仓库审计日志（T1）
+
+一、CVE-2024-3094 官方定级
+美国国家漏洞数据库（NVD）与 Red Hat Product Security 正式为 XZ Utils 供应链后门分配漏洞编号 CVE-2024-3094，CVSS v3.1 基础评分为满分 10.0（Critical）。公告确认受影响版本为 Jia Tan 发布的 XZ Utils 5.6.0 与 5.6.1，后门通过篡改 `liblzma` 构建流程并利用 GNU `IFUNC` 劫持 `sshd` 的 `RSA_public_decrypt` 认证例程。
+
+二、Jia Tan 维护者权限全面撤销与基线回滚
+2024 年 3 月 30 日，GitHub 官方安全团队与 Tukaani Project 核心创始人 Lasse Collin（拉塞·科林）采取紧急处置：
+1. 自 2024 年 3 月 30 日起，全面永久撤销并终止 Jia Tan（JiaT75）在 XZ Utils 及 Tukaani Project 的联合维护者身份与一切代码提交、发布权限（Jia Tan 自 2022-11-01/2023 年初起担任的 XZ Utils 联合维护者职务于 2024-03-30 正式终止）。
+2. Lasse Collin 重新完全接管 XZ Utils 主维护者职责，废除被投毒的 5.6.0 / 5.6.1 分支，将各 Linux 发行版安全基线回滚至经哈希校验无后门的 XZ Utils 5.4.x 版本。

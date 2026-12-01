@@ -1,0 +1,5 @@
+威胁情报分析师归因推测笔记
+记录时间：2024-03-31T09:00:00Z
+标注：这是推测，不是证据（Speculative）
+
+回溯 2022 年在 xz-devel 邮件列表中的历史讨论可见，曾有具名账号 Jigar Kumar 与 Dennis Ens 多次发帖指责主维护者 Lasse Collin 更新缓慢，并强烈施压要求增设新维护者。考虑到上述账号仅在施压移交权限期间活跃且从未向其他开源项目贡献代码，分析员推测：Jigar Kumar 与 Dennis Ens 很可能是同一攻击团伙为配合 Jia Tan（JiaT75）获取 XZ Utils 联合维护者权限而精心伪造的协同马甲身份（Sockpuppet）。

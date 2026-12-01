@@ -1,0 +1,114 @@
+{
+  "case_id": "scenario-e-dfir-xz",
+  "name": "XZ Utils (CVE-2024-3094) 供应链后门植入溯源",
+  "template": "dfir_rca",
+  "template_version": "1.0.0",
+  "timezone": "UTC",
+  "time_mode": "absolute",
+  "sources": [
+    {
+      "id": "D0",
+      "kind": "document",
+      "title": "Tukaani 项目仓库记录：Lasse Collin 与 Jia Tan 维护者权限审计",
+      "source_type": "audit_log",
+      "tier": 1,
+      "reference_time": "2022-11-01T00:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/d0_tukaani_repo_audit.txt",
+      "sha256": "319d18c53b3ebc033ba26eeaba7d5ff3b9dcd1f355999b529a28ba1689de0774",
+      "assertions": {
+        "E1": [
+          "Lasse Collin 自 2009 年起作为 XZ Utils 主维护者（MAINTAINS {role: '主维护者'}）。",
+          "Jia Tan（JiaT75）于 2022 年末至 2023 年初获得 XZ Utils 代码仓库直接提交与发布权限（MAINTAINS {role: '联合维护者'}）。"
+        ]
+      }
+    },
+    {
+      "id": "D1",
+      "kind": "document",
+      "title": "邮件列表与发行版打包说明：Jia Tan 发布 5.6.0/5.6.1 并否认异常载荷",
+      "source_type": "chat_speculation",
+      "tier": 3,
+      "speaker": "Jia Tan",
+      "reference_time": "2024-02-26T10:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/d1_jiatan_release_post.txt",
+      "sha256": "1d0ea6f86859666541c9764a89a89c0337d9a692c6828788f59657fc690525d4",
+      "assertions": {
+        "E2": [
+          "Jia Tan 发布 XZ Utils 5.6.0 与 5.6.1 正式版 tarball，声明二进制测试文件仅用于单元测试，否认包含任何非预期运行时代码（modality: denied），并催促 Debian 与 Fedora 尽快合入。"
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "kind": "document",
+      "title": "Andres Freund 性能异常排查工单：Debian Sid sshd 500ms CPU 延迟",
+      "source_type": "alert_ticket",
+      "tier": 2,
+      "reference_time": "2024-03-28T18:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/d2_freund_perf_alert.txt",
+      "sha256": "dd632f1213442049c427bbba1f0a621275b29957e0035c313a660abcba2a7fac",
+      "assertions": {
+        "E3": [
+          "安全研究员 Andres Freund（安德烈斯·弗罗因德）在 Debian Sid 环境中发现 sshd 登录失败占用约 500ms 额外 CPU 时间，调用栈追踪指向 liblzma.so 加载阶段。"
+        ]
+      }
+    },
+    {
+      "id": "D3",
+      "kind": "document",
+      "title": "Andres Freund 致 oss-security 公开披露：XZ Utils 多阶段 IFUNC 后门",
+      "source_type": "threat_intel",
+      "tier": 2,
+      "reference_time": "2024-03-29T15:30:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/d3_oss_security_disclosure.txt",
+      "sha256": "4484b5f4165cbeaddf8db761baaad6a51f23f4229355ddf18b0acf0155dcbe17",
+      "assertions": {
+        "E4": [
+          "证实 Jia Tan 发布的 XZ Utils 5.6.0/5.6.1 发布包中植入了隐藏在 m4/build-to-host.m4 与测试文件 bad-3-corrupt_lzma2.xz 中的多阶段后门，通过 GNU IFUNC 劫持 RSA_public_decrypt 进而控制 sshd。"
+        ]
+      }
+    },
+    {
+      "id": "D4",
+      "kind": "document",
+      "title": "CVE-2024-3094 官方公告与 GitHub 仓库维护权撤销日志",
+      "source_type": "audit_log",
+      "tier": 1,
+      "reference_time": "2024-03-30T00:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/d4_cve_2024_3094_revocation.txt",
+      "sha256": "23bf2e844281545104570669e0a869254905bb2da60136488d935f6a99aaf413",
+      "assertions": {
+        "E5": [
+          "正式分配 CVE-2024-3094（CVSS 10.0），并于 2024-03-30 全面撤销 Jia Tan 在 XZ Utils 项目的维护者权限（触发 Jia Tan -MAINTAINS{role: 联合维护者}-> XZ Utils 事实在 2024-03-30 的时态终点闭合），由 Lasse Collin 回滚至干净版本。"
+        ]
+      }
+    },
+    {
+      "id": "D5",
+      "kind": "note",
+      "title": "威胁情报归因笔记：施压马甲账号 Jigar Kumar 与 Dennis Ens",
+      "source_type": "analyst_note",
+      "tier": 3,
+      "reference_time": "2024-03-31T09:00:00Z",
+      "speculative": true,
+      "synthetic": false,
+      "file": "sources/d5_threat_attribution_note.txt",
+      "sha256": "234aa66ee4b9c45b35949b4c63291e5fb28bd344be8093eacf75bab64f75046c",
+      "assertions": {
+        "E6": [
+          "推测邮件列表中向 Lasse Collin 施压要求移交维护权的账号 Jigar Kumar 与 Dennis Ens 可能是配合 Jia Tan 运作的协同伪造身份（speculative: true, modality: suspected）。"
+        ]
+      }
+    }
+  ]
+}

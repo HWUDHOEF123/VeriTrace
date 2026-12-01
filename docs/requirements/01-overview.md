@@ -1,48 +1,47 @@
 # 01 · Overview
 
+> **Version 2.1.11 · Current specification** · Chinese reading copy: [`../requirements(cn).md`](<../requirements(cn).md>) (keep in sync; these English files are canonical for identifiers)
+
 > Index: [README](README.md) · Depends on: —
 
 ## Product
 
-**VeriTrace** is an investigation workbench for Chinese-speaking analysts. It turns fragmented, time-sensitive and contradictory material into a navigable, source-grounded case graph, built on **Graphiti** (temporal knowledge graph) and **Neo4j**. Case templates make it work across domains.
+**VeriTrace** is an investigation workbench for Chinese-speaking analysts. It turns fragmented, time-sensitive and contradictory material into a navigable, source-grounded case graph. Neo4j stores the graph that VeriTrace owns. A read-only `GraphExtractor` uses pinned Graphiti primitives to extract claims and resolve entities.
 
-**Core loop (v1):** ingest sources → see the graph at any event time → review contradictions → trace connections → ask grounded questions.
+**Core loop.** Ingest sources and inspect the resulting relations at an absolute event time. Review conflicts and proposed end dates, trace connections across sources, and ask questions whose answers cite relations and their evidence.
 
 ## Problem
 
-Whether the file is a due-diligence report, a homicide dossier or a mystery plot, analysts run into the same three problems:
-
-1. **Facts change and sources disagree.** A static graph either overwrites history or stores contradictions as parallel truths. It also cannot tell *"the world changed"* (a CEO stepped down) from *"sources disagree"* (a leak versus a denial).
-2. **Connections span documents.** Vector top-*k* retrieval cannot reliably follow a chain such as `Advisor → Foundation → Vendor → Consortium` when each hop comes from a different source.
-3. **AI answers lack provenance.** Every claim has to be re-verified by hand.
+1. **Facts change and sources disagree.** A static graph can lose history or show incompatible claims as concurrent truths. Analysts need to distinguish an actual change, such as a CEO stepping down, from a disagreement, such as a leak and a subsequent denial.
+2. **Connections span documents.** Vector retrieval alone may miss chains such as `Advisor → Foundation → Vendor → Consortium` when each hop comes from a different source.
+3. **AI answers need provenance.** Analysts need to open the source behind a cited claim and see what the source actually says.
 
 ## Approach
 
-* **Event-time facts.** Each fact records when it was true: Graphiti's `valid_at` / `invalid_at`. Superseded facts become history and are never deleted, so the timeline can show the graph as of any moment.
-* **Reliability-aware contradiction review.**
-  * When Graphiti closes a fact, it decides by date order and ignores the source.
-  * VeriTrace records which fact caused each closure and classifies the change.
-  * It then applies tier rules and writes the corrected interval back. Genuine disagreements go to the analyst with a suggested winner.
-  * Every policy decision and analyst action is recorded and can be undone.
-* **Deterministic structure, grounded generation.**
-  * Timeline filtering and path discovery are pure graph computations.
-  * Every fact links to its supporting sources, and AI judgments must cite facts.
+- **One relation model.** Extracted and manual claims both use `VT_Relation`. `VT_Evidence` stores source excerpts and original analyst records. Manual reasoning links remain separately identifiable. A relation keeps its ID as excerpts arrive and its verification or derived **人工猜想** flag changes.
+- **Four independent axes.** Verification records how the relation was assessed and whether the assessment is automatic or manual. Modality describes the qualified claim, including a denial or a plan. Temporal status describes where the relation sits at the selected event time. Open conflict and timeline proposal flags record outstanding review. See [05](05-time-and-fact-states.md).
+- **Targeted review.** The `RelationMatcher` compares each incoming claim against scoped candidates. It can attach evidence to one relation and create several reviews. Analysts can open a conflict themselves, adjudicate it or approve an end-date proposal, and undo an eligible decision. See [06](06-contradiction-policy.md).
+- **Local graph navigation and grounded answers.** Timeline and shortest-path queries run on the loaded snapshot. The F6 investigation agent answers with `[R#]`/`[S#]` citations from its tool results and traces them to relations, evidence and sources. See [F3](features/F3-timeline.md), [F5](features/F5-path-discovery.md) and [F6](features/F6-investigation-agent.md).
 
 ## Target scenarios
 
+The extraction, matching, temporal and snapshot rules apply uniformly across all six areas. Sample cases exercise the shared pipeline. Dates use the absolute calendar. Under Rule 3A, active official samples (`fixtures/nvidia/` and `fixtures/lk99/`) use v2.1 absolute-time bundles, and Rainy Manor's sources join the remaining domain source sets in `fixtures/archive/`, outside the v2 loader.
+
 | Scenario | Typical sources | Time scale | What matters most |
 | :--- | :--- | :--- | :--- |
-| Corporate / financial intelligence | filings, regulators' notices, news, leaks | days–years | Authority of the source, state changes |
-| Criminal case analysis | forensic reports, CCTV, records, testimony | minutes–days | Whereabouts, alibis, testimony vs. physical evidence |
-| Murder-mystery game (剧本杀) | rule book / host facts, clue cards, character statements | minutes–hours (story time) | Who is lying |
-| Mystery fiction | chapters (narration + dialogue) | story time | Unreliable statements, hidden links |
+| Corporate / financial intelligence | Filings, regulators' notices, news, leaks | Days–years | Source authority and transitions |
+| Legal & compliance audit | Contracts, ledgers, court records, memos, testimony | Days–years | Timelines, conflicts in testimony and fraud evidence |
+| Investigative journalism & OSINT | Official bulletins, telemetry, imagery, cross-reports, social posts | Hours–days | Reversals, attribution and network tracing |
+| Security forensics & incident RCA (DFIR / RCA) | Audit logs, binary telemetry, threat intelligence, chat | Minutes–days | Causal chains and testing hypotheses |
+| Academic research & historical investigation | Primary archives, peer-reviewed works, memoirs | Days–years | Priority disputes and disagreements across periods |
+| Criminal cases, murder-mystery games & fiction | Forensic reports, clue cards, testimony, dialogue | Minutes–hours | Alibis and comparisons of testimony with physical evidence |
 
 ## Language policy
 
 | Layer | Language |
 | :--- | :--- |
-| UI strings; generated fact text, entity summaries, transcription descriptions and AI answers | **Simplified Chinese** (zh-CN) |
-| Verbatim source text, original-language transcription, source titles as given | Unchanged |
-| Code, APIs, field names, enum values, relation types (`AFFILIATED_WITH`) | **English** |
-| Entity canonical names | Native or most authoritative form (`Jensen Huang`, `Nvidia`, `华为`, `国家市场监督管理总局`), with aliases in other languages (`黄仁勋`, `英伟达`, `SAMR`). The UI shows `Jensen Huang（黄仁勋）` when the canonical name is not Chinese |
-| Times | Stored in UTC; displayed in the case time zone (default Asia/Shanghai) |
+| UI strings, generated relation statements, entity summaries, image `description_zh`, grounded `auto_tags` (up to three phrases), and F6 agent answers | Simplified Chinese (`zh-CN`) |
+| Verbatim source text, original-language transcription and source titles | As supplied |
+| Code, APIs, field names, enums and relation types | English |
+| Entity canonical names | Native or most authoritative form, with aliases in other languages. For example, the UI can show `Jensen Huang（黄仁勋）`. |
+| Dates and times | UTC epoch milliseconds in the API. Display uses the case time zone. The API default is UTC. The case creation dialog offers five time zones and defaults to the browser's zone when listed, otherwise `Asia/Shanghai`. |

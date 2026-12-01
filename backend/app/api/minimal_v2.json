@@ -1,0 +1,590 @@
+{
+  "snapshot": {
+    "schema_version": "2.1",
+    "case": {
+      "id": "minimal-v2",
+      "name": "北站值守记录",
+      "template": "general",
+      "template_version": "2.0.0",
+      "timezone": "UTC",
+      "settings": {
+        "thinking": {},
+        "known_aliases": [
+          [
+            "林遥",
+            "小林"
+          ]
+        ]
+      },
+      "read_only": true,
+      "is_sample": true,
+      "deletion_pending": false
+    },
+    "version": 4,
+    "entities": [
+      {
+        "display_name": null,
+        "unclassified": false,
+        "aliases": [
+          "小林"
+        ],
+        "merged_ids": [
+          "person-alias"
+        ],
+        "merged_members": [
+          {
+            "id": "person-alias",
+            "name": "小林",
+            "type": "Person",
+            "merge_id": "merge-1"
+          }
+        ],
+        "summary": "",
+        "first_seen_ts": 1735689600000,
+        "first_seen_override_ts": null,
+        "origin": "graphiti",
+        "manual_notes": null,
+        "manual_created_at_ts": null,
+        "manual_metadata": null,
+        "hidden": false,
+        "id": "person",
+        "name": "林遥",
+        "type": "Person"
+      },
+      {
+        "display_name": null,
+        "unclassified": false,
+        "aliases": [],
+        "merged_ids": [],
+        "merged_members": [],
+        "summary": "",
+        "first_seen_ts": 1735689600000,
+        "first_seen_override_ts": null,
+        "origin": "graphiti",
+        "manual_notes": null,
+        "manual_created_at_ts": null,
+        "manual_metadata": null,
+        "hidden": false,
+        "id": "station",
+        "name": "北站",
+        "type": "Location"
+      },
+      {
+        "display_name": null,
+        "unclassified": false,
+        "aliases": [],
+        "merged_ids": [],
+        "merged_members": [],
+        "summary": "",
+        "first_seen_ts": 1735689600000,
+        "first_seen_override_ts": null,
+        "origin": "graphiti",
+        "manual_notes": null,
+        "manual_created_at_ts": null,
+        "manual_metadata": null,
+        "hidden": false,
+        "id": "association",
+        "name": "运输协会",
+        "type": "Organization"
+      }
+    ],
+    "relations": [
+      {
+        "modality": "stated",
+        "asserted_by": null,
+        "tags": [],
+        "valid_at_ts": 1735689600000,
+        "valid_at_inferred": false,
+        "display_valid_at_ts": 1735689600000,
+        "invalid_at_ts": null,
+        "verification_origin": "auto",
+        "confidence": "high",
+        "confidence_origin": "auto",
+        "origin": "extracted",
+        "evidence_deleted": false,
+        "independent_origin_count": 2,
+        "best_source_tier": 1,
+        "derived_from": [],
+        "open_review_ids": [
+          "end-proposal"
+        ],
+        "has_open_conflict": false,
+        "has_open_timeline_proposal": true,
+        "analyst_record": null,
+        "is_unsourced_hypothesis": false,
+        "hidden": false,
+        "version": 4,
+        "id": "duty",
+        "from_entity": "person",
+        "raw_from_entity": "person-alias",
+        "to_entity": "station",
+        "raw_to_entity": "station",
+        "relation_type": "STATIONED_AT",
+        "predicate": "值守",
+        "statement": "林遥在北站值守。",
+        "verification_state": "verified",
+        "evidence_count": 2,
+        "evidences": [
+          {
+            "id": "duty-log",
+            "record_kind": "source_excerpt",
+            "source_id": "roster",
+            "origin_key": "roster",
+            "episode_id": "roster:0",
+            "chunk_index": 0,
+            "reliability_tier": 1,
+            "reference_time_ts": 1735689600000,
+            "title": "值班记录与当事人陈述",
+            "excerpt": "小林在北站值守。",
+            "located": "auto",
+            "synthetic": false
+          },
+          {
+            "id": "duty-end",
+            "record_kind": "source_excerpt",
+            "source_id": "bulletin",
+            "origin_key": "bulletin",
+            "episode_id": "bulletin:0",
+            "chunk_index": 0,
+            "reliability_tier": 2,
+            "reference_time_ts": 1735776000000,
+            "title": "内部简报",
+            "excerpt": "小林于次日交接，结束在北站的值守。",
+            "located": "auto",
+            "synthetic": false
+          }
+        ]
+      },
+      {
+        "modality": "denied",
+        "asserted_by": "林遥",
+        "tags": [],
+        "valid_at_ts": 1735689600000,
+        "valid_at_inferred": false,
+        "display_valid_at_ts": 1735689600000,
+        "invalid_at_ts": null,
+        "verification_origin": "auto",
+        "confidence": "high",
+        "confidence_origin": "auto",
+        "origin": "extracted",
+        "evidence_deleted": false,
+        "independent_origin_count": 1,
+        "best_source_tier": 1,
+        "derived_from": [],
+        "open_review_ids": [],
+        "has_open_conflict": false,
+        "has_open_timeline_proposal": false,
+        "analyst_record": null,
+        "is_unsourced_hypothesis": false,
+        "hidden": false,
+        "version": 4,
+        "id": "denial",
+        "from_entity": "person",
+        "raw_from_entity": "person",
+        "to_entity": "association",
+        "raw_to_entity": "association",
+        "relation_type": "REPRESENTS",
+        "predicate": "代表协会签收",
+        "statement": "林遥否认代表运输协会签收设备。",
+        "verification_state": "verified",
+        "evidence_count": 1,
+        "evidences": [
+          {
+            "id": "denial-log",
+            "record_kind": "source_excerpt",
+            "source_id": "roster",
+            "origin_key": "roster",
+            "episode_id": "roster:0",
+            "chunk_index": 0,
+            "reliability_tier": 1,
+            "reference_time_ts": 1735689600000,
+            "title": "值班记录与当事人陈述",
+            "excerpt": "林遥否认代表运输协会签收设备。",
+            "located": "auto",
+            "synthetic": false
+          }
+        ]
+      },
+      {
+        "modality": "stated",
+        "asserted_by": null,
+        "tags": [],
+        "valid_at_ts": null,
+        "valid_at_inferred": true,
+        "display_valid_at_ts": 1735776000000,
+        "invalid_at_ts": null,
+        "verification_origin": "auto",
+        "confidence": "medium",
+        "confidence_origin": "auto",
+        "origin": "extracted",
+        "evidence_deleted": false,
+        "independent_origin_count": 1,
+        "best_source_tier": 2,
+        "derived_from": [],
+        "open_review_ids": [
+          "delivery-conflict"
+        ],
+        "has_open_conflict": true,
+        "has_open_timeline_proposal": false,
+        "analyst_record": null,
+        "is_unsourced_hypothesis": false,
+        "hidden": false,
+        "version": 4,
+        "id": "delivery",
+        "from_entity": "person",
+        "raw_from_entity": "person",
+        "to_entity": "association",
+        "raw_to_entity": "association",
+        "relation_type": "REPRESENTS",
+        "predicate": "代表协会签收",
+        "statement": "简报称林遥以协会代表身份签收设备。",
+        "verification_state": "unverified",
+        "evidence_count": 1,
+        "evidences": [
+          {
+            "id": "delivery-brief",
+            "record_kind": "source_excerpt",
+            "source_id": "bulletin",
+            "origin_key": "bulletin",
+            "episode_id": "bulletin:0",
+            "chunk_index": 0,
+            "reliability_tier": 2,
+            "reference_time_ts": 1735776000000,
+            "title": "内部简报",
+            "excerpt": "简报称林遥以协会代表身份签收设备。",
+            "located": "auto",
+            "synthetic": false
+          }
+        ]
+      },
+      {
+        "modality": "suspected",
+        "asserted_by": null,
+        "tags": [],
+        "valid_at_ts": 1735689600000,
+        "valid_at_inferred": false,
+        "display_valid_at_ts": 1735689600000,
+        "invalid_at_ts": null,
+        "verification_origin": "manual",
+        "confidence": "low",
+        "confidence_origin": "auto",
+        "origin": "manual",
+        "evidence_deleted": false,
+        "independent_origin_count": 0,
+        "best_source_tier": 2,
+        "derived_from": [],
+        "open_review_ids": [],
+        "has_open_conflict": false,
+        "has_open_timeline_proposal": false,
+        "analyst_record": null,
+        "is_unsourced_hypothesis": false,
+        "hidden": false,
+        "version": 4,
+        "id": "storage",
+        "from_entity": "association",
+        "raw_from_entity": "association",
+        "to_entity": "station",
+        "raw_to_entity": "station",
+        "relation_type": "STORES_AT",
+        "predicate": "存放设备",
+        "statement": "运输协会可能在北站存放设备。",
+        "verification_state": "unverified",
+        "evidence_count": 1,
+        "evidences": [
+          {
+            "id": "storage-brief",
+            "record_kind": "source_excerpt",
+            "source_id": "bulletin",
+            "origin_key": "bulletin",
+            "episode_id": "bulletin:0",
+            "chunk_index": 0,
+            "reliability_tier": 2,
+            "reference_time_ts": 1735776000000,
+            "title": "内部简报",
+            "excerpt": "简报推测运输协会在北站存放设备。",
+            "located": "auto",
+            "synthetic": false
+          }
+        ]
+      },
+      {
+        "modality": "stated",
+        "asserted_by": null,
+        "tags": [],
+        "valid_at_ts": 1735689600000,
+        "valid_at_inferred": false,
+        "display_valid_at_ts": 1735689600000,
+        "invalid_at_ts": null,
+        "verification_origin": "manual",
+        "confidence": null,
+        "confidence_origin": "auto",
+        "origin": "manual",
+        "evidence_deleted": false,
+        "independent_origin_count": 0,
+        "best_source_tier": null,
+        "derived_from": [
+          {
+            "kind": "relation",
+            "id": "delivery"
+          }
+        ],
+        "open_review_ids": [
+          "delivery-conflict"
+        ],
+        "has_open_conflict": true,
+        "has_open_timeline_proposal": false,
+        "analyst_record": null,
+        "is_unsourced_hypothesis": false,
+        "hidden": false,
+        "version": 4,
+        "id": "alternate-delivery",
+        "from_entity": "person",
+        "raw_from_entity": "person",
+        "to_entity": "association",
+        "raw_to_entity": "association",
+        "relation_type": "REPRESENTS",
+        "predicate": "以个人名义签收",
+        "statement": "林遥以个人名义签收设备。",
+        "verification_state": "refuted",
+        "evidence_count": 0,
+        "evidences": []
+      }
+    ],
+    "reviews": [
+      {
+        "status": "open",
+        "resolution_note": null,
+        "created_at_ts": 1735776000000,
+        "updated_at_ts": 1735776000000,
+        "resolved_at_ts": null,
+        "version": 4,
+        "conflict_relation_ids": [
+          "delivery",
+          "alternate-delivery"
+        ],
+        "target_relation_id": null,
+        "trigger_relation_id": null,
+        "trigger_evidence_id": null,
+        "proposed_invalid_at_ts": null,
+        "suggested_winner_id": null,
+        "stale": false,
+        "stale_reason": null,
+        "id": "delivery-conflict",
+        "kind": "conflict",
+        "reason": "两条关系对签收时的身份说法不同。"
+      },
+      {
+        "status": "open",
+        "resolution_note": null,
+        "created_at_ts": 1735776000000,
+        "updated_at_ts": 1735776000000,
+        "resolved_at_ts": null,
+        "version": 4,
+        "conflict_relation_ids": [],
+        "target_relation_id": "duty",
+        "trigger_relation_id": null,
+        "trigger_evidence_id": "duty-end",
+        "proposed_invalid_at_ts": 1735776000000,
+        "suggested_winner_id": null,
+        "stale": false,
+        "stale_reason": null,
+        "id": "end-proposal",
+        "kind": "timeline_proposal",
+        "reason": "简报记录了次日交接时间。"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "document",
+        "source_type": "general",
+        "tier_origin": "manual",
+        "synthetic": false,
+        "status": "committed",
+        "current_chunk": 1,
+        "chunk_count": 1,
+        "id": "roster",
+        "title": "值班记录与当事人陈述",
+        "reliability_tier": 1,
+        "reference_time_ts": 1735689600000
+      },
+      {
+        "kind": "document",
+        "source_type": "general",
+        "tier_origin": "manual",
+        "synthetic": false,
+        "status": "committed",
+        "current_chunk": 1,
+        "chunk_count": 1,
+        "id": "bulletin",
+        "title": "内部简报",
+        "reliability_tier": 2,
+        "reference_time_ts": 1735776000000
+      }
+    ],
+    "layout": {
+      "version": 0,
+      "positions": {
+        "person": {
+          "x": 120.0,
+          "y": 160.0
+        }
+      }
+    }
+  },
+  "evidence": {
+    "duty": {
+      "relation_id": "duty",
+      "evidences": [
+        {
+          "id": "duty-log",
+          "source_id": "roster",
+          "origin_key": "roster",
+          "episode_id": "roster:0",
+          "chunk_index": 0,
+          "reliability_tier": 1,
+          "reference_time_ts": 1735689600000,
+          "title": "值班记录与当事人陈述",
+          "excerpt": "小林在北站值守。",
+          "located": "auto",
+          "synthetic": false,
+          "raw_from_entity": "person-alias",
+          "raw_to_entity": "station",
+          "statement": "小林在北站值守。",
+          "modality": "stated",
+          "asserted_by": null,
+          "auto_tags": [],
+          "valid_at_ts": 1735689600000,
+          "invalid_at_ts": null,
+          "chunk": {
+            "index": 0,
+            "start": 0,
+            "end": 24
+          }
+        },
+        {
+          "id": "duty-end",
+          "source_id": "bulletin",
+          "origin_key": "bulletin",
+          "episode_id": "bulletin:0",
+          "chunk_index": 0,
+          "reliability_tier": 2,
+          "reference_time_ts": 1735776000000,
+          "title": "内部简报",
+          "excerpt": "小林于次日交接，结束在北站的值守。",
+          "located": "auto",
+          "synthetic": false,
+          "raw_from_entity": "person-alias",
+          "raw_to_entity": "station",
+          "statement": "小林于次日交接，结束在北站的值守。",
+          "modality": "stated",
+          "asserted_by": null,
+          "auto_tags": [],
+          "valid_at_ts": 1735689600000,
+          "invalid_at_ts": 1735776000000,
+          "chunk": {
+            "index": 0,
+            "start": 0,
+            "end": 52
+          }
+        }
+      ]
+    },
+    "denial": {
+      "relation_id": "denial",
+      "evidences": [
+        {
+          "id": "denial-log",
+          "source_id": "roster",
+          "origin_key": "roster",
+          "episode_id": "roster:0",
+          "chunk_index": 0,
+          "reliability_tier": 1,
+          "reference_time_ts": 1735689600000,
+          "title": "值班记录与当事人陈述",
+          "excerpt": "林遥否认代表运输协会签收设备。",
+          "located": "auto",
+          "synthetic": false,
+          "raw_from_entity": "person",
+          "raw_to_entity": "association",
+          "statement": "林遥否认代表运输协会签收设备。",
+          "modality": "denied",
+          "asserted_by": "林遥",
+          "auto_tags": [],
+          "valid_at_ts": 1735689600000,
+          "invalid_at_ts": null,
+          "chunk": {
+            "index": 0,
+            "start": 0,
+            "end": 24
+          }
+        }
+      ]
+    },
+    "delivery": {
+      "relation_id": "delivery",
+      "evidences": [
+        {
+          "id": "delivery-brief",
+          "source_id": "bulletin",
+          "origin_key": "bulletin",
+          "episode_id": "bulletin:0",
+          "chunk_index": 0,
+          "reliability_tier": 2,
+          "reference_time_ts": 1735776000000,
+          "title": "内部简报",
+          "excerpt": "简报称林遥以协会代表身份签收设备。",
+          "located": "auto",
+          "synthetic": false,
+          "raw_from_entity": "person",
+          "raw_to_entity": "association",
+          "statement": "简报称林遥以协会代表身份签收设备。",
+          "modality": "stated",
+          "asserted_by": null,
+          "auto_tags": [],
+          "valid_at_ts": null,
+          "invalid_at_ts": null,
+          "chunk": {
+            "index": 0,
+            "start": 0,
+            "end": 52
+          }
+        }
+      ]
+    },
+    "storage": {
+      "relation_id": "storage",
+      "evidences": [
+        {
+          "id": "storage-brief",
+          "source_id": "bulletin",
+          "origin_key": "bulletin",
+          "episode_id": "bulletin:0",
+          "chunk_index": 0,
+          "reliability_tier": 2,
+          "reference_time_ts": 1735776000000,
+          "title": "内部简报",
+          "excerpt": "简报推测运输协会在北站存放设备。",
+          "located": "auto",
+          "synthetic": false,
+          "raw_from_entity": "association",
+          "raw_to_entity": "station",
+          "statement": "简报推测运输协会在北站存放设备。",
+          "modality": "suspected",
+          "asserted_by": null,
+          "auto_tags": [],
+          "valid_at_ts": 1735689600000,
+          "invalid_at_ts": null,
+          "chunk": {
+            "index": 0,
+            "start": 0,
+            "end": 52
+          }
+        }
+      ]
+    },
+    "alternate-delivery": {
+      "relation_id": "alternate-delivery",
+      "evidences": []
+    }
+  }
+}

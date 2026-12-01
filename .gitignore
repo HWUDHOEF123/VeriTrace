@@ -14,3 +14,8 @@ frontend/dist/
 
 # OS / editor
 .DS_Store
+
+# Local runtime & caches
+backend/data/
+.pytest_cache/
+.ruff_cache/

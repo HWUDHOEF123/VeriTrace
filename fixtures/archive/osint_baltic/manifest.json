@@ -1,0 +1,95 @@
+{
+  "case_id": "scenario-d-osint-baltic",
+  "name": "波罗的海海底管道与光缆受损开源情报溯源",
+  "template": "osint_investigation",
+  "template_version": "1.0.0",
+  "timezone": "UTC",
+  "time_mode": "absolute",
+  "sources": [
+    {
+      "id": "O0",
+      "kind": "document",
+      "title": "Gasgrid Finland 与 Elering 关于 Balticconnector 压力骤降联合通报",
+      "source_type": "official_bulletin",
+      "tier": 1,
+      "reference_time": "2023-10-08T06:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/o0_gasgrid_bulletin.txt",
+      "sha256": "200cb18c5a5f0a7494473e57105cb5a5f49f26e1d527432e86c0ca728f1927dc",
+      "assertions": {
+        "D1": [
+          "2023-10-08 01:20 UTC 连接芬兰因科（Inkoo）与爱沙尼亚帕尔迪斯基（Paldiski）的 Balticconnector 海底天然气管道压力骤降并关闭，同时芬兰—爱沙尼亚海底通信光缆中断。"
+        ]
+      }
+    },
+    {
+      "id": "O1",
+      "kind": "document",
+      "title": "社交媒体匿名海事观察帖：地质滑坡猜测与正常航行声称",
+      "source_type": "social_rumor",
+      "tier": 3,
+      "reference_time": "2023-10-08T18:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/o1_social_rumor.txt",
+      "sha256": "5d9a46609f24c929483f5217dd10206228d6cb217c1666e5e40d3d79db212c03",
+      "assertions": {
+        "D2": [
+          "声称海底管道异常可能由海底地质滑坡或渔船刮擦引起（modality: suspected），并声称集装箱船 Newnew Polar Bear（新新北极熊号）未在事发海域减速或停留。"
+        ]
+      }
+    },
+    {
+      "id": "O2",
+      "kind": "document",
+      "title": "开源情报机构 MarineTraffic AIS 轨迹交叉核实报告",
+      "source_type": "cross_verified_report",
+      "tier": 2,
+      "reference_time": "2023-10-17T12:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/o2_ais_cross_report.txt",
+      "sha256": "f4bf1bbc63445b3caf42c3995020c463569e20678650968f1773886442bd240d",
+      "assertions": {
+        "D3": [
+          "AIS 轨迹证实悬挂香港船旗的集装箱船 Newnew Polar Bear（新新北极熊号，IMO 9313204）于 2023-10-07 晚至 10-08 凌晨通过 Balticconnector 管道与海底光缆正上方海域，且航速在管道坐标处明显异常下降。"
+        ]
+      }
+    },
+    {
+      "id": "O3",
+      "kind": "document",
+      "title": "涉事航运运营方初步公开回应：否认抛锚与损坏管道",
+      "source_type": "public_statement",
+      "tier": 2,
+      "reference_time": "2023-10-20T09:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/o3_operator_statement.txt",
+      "sha256": "225bbddbead1919df41328691c5d1a626559ffe5c96769d48201d90d1fecbd99",
+      "assertions": {
+        "D4": [
+          "运营方否认 Newnew Polar Bear 在芬兰湾海域发生过抛锚或损坏海底管道与光缆行为（modality: denied）。"
+        ]
+      }
+    },
+    {
+      "id": "O4",
+      "kind": "document",
+      "title": "芬兰国家调查局（NBI）海底断爪船锚打捞与物证通报",
+      "source_type": "official_bulletin",
+      "tier": 1,
+      "reference_time": "2023-10-24T14:00:00Z",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/o4_nbi_anchor_bulletin.txt",
+      "sha256": "09da9081042b3631dfe19add05526efb23f8317d599ac23674b8a072ee0330b3",
+      "assertions": {
+        "D5": [
+          "芬兰国家调查局（NBI，Keskusrikospoliisi）在 Balticconnector 破损处打捞起 6 吨左锚爪断裂的巨型船锚，拖曳痕迹直指管道破裂点；圣彼得堡港停靠照片证实 Newnew Polar Bear 左舷船锚缺失。"
+        ]
+      }
+    }
+  ]
+}

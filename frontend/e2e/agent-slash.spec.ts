@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test';
+import { golden } from '../src/analysis/__tests__/golden';
+import { mockAgent } from '../src/analysis/__tests__/mockAgent';
+import { endpoint, graphSnapshot, mockGraph, path } from './liveGraph';
+
+test('[F6][09] keeps slash discovery above the composer at 320 px and sends only on explicit submission', async ({ page }) => {
+  await mockGraph(page, graphSnapshot());
+  const calls = await mockAgent(page, endpoint, [golden.turn_2], golden.turn_1.reopened);
+  await page.goto(path);
+  await page.getByTestId('rail-analysis-toggle').click();
+  const separator = page.getByRole('separator', { name: '调整检查器宽度' });
+  await separator.press('Home');
+  await expect(separator).toHaveAttribute('aria-valuenow', '320');
+  const panel = page.getByRole('region', { name: 'AI 分析' });
+  const input = panel.getByRole('textbox', { name: '提问' });
+  const list = panel.getByRole('listbox', { name: '斜杠命令' });
+  await expect(panel.getByRole('button', { name: '权限模式 · 需审核' })).toBeEnabled();
+  await input.fill('/');
+  await expect(list.getByRole('option')).toHaveCount(7);
+  const [inputBox, listBox] = await Promise.all([input.boundingBox(), list.boundingBox()]);
+  expect(listBox!.y + listBox!.height).toBeLessThan(inputBox!.y);
+  expect(listBox!.width).toBeLessThanOrEqual(inputBox!.width);
+  expect(await list.evaluate(element => element.scrollWidth)).toBe(await list.evaluate(element => element.clientWidth));
+  await input.press('Escape');
+  await expect(list).toBeHidden();
+  await expect(input).toBeFocused();
+
+  await input.fill('/ta  把这条关系标为重点');
+  await input.press('Home');
+  for (let index = 0; index < 3; index++) await input.press('ArrowRight');
+  await input.press('g');
+  await expect(list.getByRole('option', { name: '修改标签 /set_tags' })).toBeVisible();
+  await input.press('Enter');
+  const text = '/set_tags  把这条关系标为重点';
+  await expect(input).toHaveValue(text);
+  await expect(input).toBeFocused();
+  expect(await input.evaluate(element => (element as HTMLTextAreaElement).selectionStart)).toBe('/set_tags '.length);
+  expect(calls.requests).toHaveLength(0);
+  await input.press('Enter');
+  await expect.poll(() => calls.requests).toMatchObject([{ text, origin: 'typed', expected_mode: 'review', parent_id: 'a1' }]);
+});

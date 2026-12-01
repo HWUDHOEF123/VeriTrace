@@ -1,0 +1,146 @@
+[
+  {
+    "timezone": "Asia/Shanghai",
+    "ts": 1735747200000,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-02"
+  },
+  {
+    "timezone": "Asia/Shanghai",
+    "ts": 1735747200001,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-02 00:00"
+  },
+  {
+    "timezone": "Asia/Shanghai",
+    "ts": 1735749780000,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-02 00:43"
+  },
+  {
+    "timezone": "Asia/Shanghai",
+    "ts": 1735747200000,
+    "inferred": true,
+    "fallbackReferenceStart": false,
+    "expected": "≈ 2025-01-02",
+    "agentExpected": "≈ 2025-01-02（推断）"
+  },
+  {
+    "timezone": "Asia/Shanghai",
+    "ts": 1735747200000,
+    "inferred": true,
+    "fallbackReferenceStart": true,
+    "expected": "≈ 2025-01-02（起点为导入时间）"
+  },
+  {
+    "timezone": "America/New_York",
+    "ts": 1741496400000,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-03-09"
+  },
+  {
+    "timezone": "America/New_York",
+    "ts": 1741496400001,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-03-09 00:00"
+  },
+  {
+    "timezone": "America/New_York",
+    "ts": 1741498980000,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-03-09 00:43"
+  },
+  {
+    "timezone": "America/New_York",
+    "ts": 1741496400000,
+    "inferred": true,
+    "fallbackReferenceStart": false,
+    "expected": "≈ 2025-03-09",
+    "agentExpected": "≈ 2025-03-09（推断）"
+  },
+  {
+    "timezone": "America/New_York",
+    "ts": 1741496400000,
+    "inferred": true,
+    "fallbackReferenceStart": true,
+    "expected": "≈ 2025-03-09（起点为导入时间）"
+  },
+  {
+    "timezone": "UTC",
+    "ts": 1735689600000,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-01"
+  },
+  {
+    "timezone": "UTC",
+    "ts": 1735689600001,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-01 00:00"
+  },
+  {
+    "timezone": "UTC",
+    "ts": 1735692180000,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-01 00:43"
+  },
+  {
+    "timezone": "UTC",
+    "ts": 1735689600000,
+    "inferred": true,
+    "fallbackReferenceStart": false,
+    "expected": "≈ 2025-01-01",
+    "agentExpected": "≈ 2025-01-01（推断）"
+  },
+  {
+    "timezone": "UTC",
+    "ts": 1735689600000,
+    "inferred": true,
+    "fallbackReferenceStart": true,
+    "expected": "≈ 2025-01-01（起点为导入时间）"
+  },
+  {
+    "timezone": "UTC+05:45",
+    "ts": 1735668900000,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-01"
+  },
+  {
+    "timezone": "UTC+05:45",
+    "ts": 1735668900001,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-01 00:00"
+  },
+  {
+    "timezone": "UTC+05:45",
+    "ts": 1735671480000,
+    "inferred": false,
+    "fallbackReferenceStart": false,
+    "expected": "2025-01-01 00:43"
+  },
+  {
+    "timezone": "UTC+05:45",
+    "ts": 1735668900000,
+    "inferred": true,
+    "fallbackReferenceStart": false,
+    "expected": "≈ 2025-01-01",
+    "agentExpected": "≈ 2025-01-01（推断）"
+  },
+  {
+    "timezone": "UTC+05:45",
+    "ts": 1735668900000,
+    "inferred": true,
+    "fallbackReferenceStart": true,
+    "expected": "≈ 2025-01-01（起点为导入时间）"
+  }
+]

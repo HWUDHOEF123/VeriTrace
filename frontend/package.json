@@ -1,0 +1,44 @@
+{
+  "name": "veritrace-frontend",
+  "private": true,
+  "version": "2.1.11",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || ^24.0.0",
+    "pnpm": ">=10.26.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/check-entry-budget.mjs",
+    "build:preview": "vite build --outDir \"${VT_DIST:-${TMPDIR:-/tmp}/vt-dist}\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "e2e:agent-live": "playwright test --config=playwright.agent-live.config.ts && playwright test --config=playwright.agent-live-small.config.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "3.13.12",
+    "@xyflow/react": "^12.4.4",
+    "elkjs": "0.12.1",
+    "libavoid-js": "0.4.5",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}

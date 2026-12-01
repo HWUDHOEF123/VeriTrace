@@ -1,0 +1,58 @@
+[
+  {
+    "id": "b5651b40bbce4694871b26a1488fbe31",
+    "case_id": "scenario-a-nvidia",
+    "object_type": "review",
+    "object_id": "8ee81346-15ce-556a-a330-72d131be47c1",
+    "action": "dismiss",
+    "actor": "analyst",
+    "inputs": {
+      "target_revisions": [
+        {
+          "label": "VT_ReviewItem",
+          "id": "8ee81346-15ce-556a-a330-72d131be47c1",
+          "version": 2
+        },
+        {
+          "label": "VT_Relation",
+          "id": "58c9574a-af3d-5d40-82c2-847abca37a3a",
+          "version": 1
+        },
+        {
+          "label": "VT_Relation",
+          "id": "5f459a2e-d17d-52ab-87d9-02bbf5c1275b",
+          "version": 2
+        }
+      ]
+    },
+    "before": {
+      "review_id": "8ee81346-15ce-556a-a330-72d131be47c1",
+      "review": {
+        "status": "open",
+        "resolution_note": null,
+        "updated_at_ts": 1796114338993,
+        "resolved_at_ts": null
+      },
+      "relations": {}
+    },
+    "after": {
+      "review_id": "8ee81346-15ce-556a-a330-72d131be47c1",
+      "review": {
+        "status": "dismissed",
+        "resolution_note": "目标 CEO 任期已在提议时间结束。保留其余仍待复核的提议。",
+        "updated_at_ts": 1796114490485,
+        "resolved_at_ts": 1796114490485
+      },
+      "relations": {}
+    },
+    "note": "目标 CEO 任期已在提议时间结束。保留其余仍待复核的提议。",
+    "caused_by_decision_id": null,
+    "undone": false,
+    "undone_by_decision_id": null,
+    "created_at_ts": 1796114490486,
+    "undo": {
+      "eligible": true,
+      "reason": null
+    }
+  }
+]

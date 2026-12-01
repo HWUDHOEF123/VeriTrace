@@ -1,138 +1,66 @@
-# 06 · Contradiction Policy (v1)
+# 06 · Relation Matching & Review Policy
 
-> Index: [README](README.md) · Depends on: [04](04-sources-and-tiers.md), [05](05-time-and-fact-states.md) · UI: [F4](features/F4-contradiction-review.md)
+> **Version 2.1.11 · Current specification** · Chinese reading copy: [`../requirements(cn).md`](<../requirements(cn).md>) (keep in sync; these English files are canonical for identifiers)
 
-## Why
+> Index: [README](README.md) · Depends on: [03](03-domain-model.md), [04](04-sources-and-tiers.md), [05](05-time-and-fact-states.md) · UI: [F4](features/F4-contradiction-review.md)
 
-Graphiti closes the fact with the earlier `valid_at` whenever it confirms a contradiction, regardless of source. Two problems follow:
+## Extraction and candidate recall
 
-* A Tier 3 leak dated after a Tier 1 fact closes the Tier 1 fact.
-* A denial dated after a leak closes the leak.
+`GraphExtractor` yields claims with original directed member endpoints, explicit modality and source observations. `RelationMatcher` compares each incoming claim with a bounded set of published relations. Scope recall to the exact case `group_id` before scoring or limiting.
 
-The policy restores source reliability and routes genuine disagreements to the analyst.
+1. Reserve separate shares of the bounded recall budget for exact directed endpoint candidates and non-exact shared-anchor candidates so high-frequency history on one entity pair does not crowd out replacement relations on another endpoint. Within each bucket, prefer active, non-refuted candidates before ended or refuted ones.
+2. Compute exact cosine similarity locally over the structurally eligible, case-scoped candidates with the relevant endpoint anchors. Rank and limit within the bounded budget, including intra-chunk staged relations under the same total candidate cap. Treat score as a recall signal.
+3. Classify each incoming claim–candidate pair using its predicate, endpoints, modality and event-time context in priority order: `SAME_RELATION` → `TIMELINE_CHANGE` → `CONFLICT` → `DISTINCT`. Treat `invalid_at: null` as an unknown end (not an assertion that the state holds forever) and treat "ongoing/continues" wording as holding as of the source time; when an earlier open ongoing state meets a later `stated` termination or replacement claim and the earlier source does not assert validity past that boundary, prefer `TIMELINE_CHANGE` over `CONFLICT`. Entity roots can inform recall. Evidence attachment also requires original member compatibility and **segment compatibility**: reject `SAME_RELATION` (in both fast-path and model matching) when the candidate already ended at or before the claim's effective start (`candidate.invalid_at_ts <= claim_start`), or when both carry explicit `valid_at_ts` values that are neither equal nor nested by calendar precision in the case time zone (record `same_relation_segment_mismatch:<id>` and create a new relation without adding to `possible_duplicate_of`).
 
-## When rules run
+An incoming claim can yield **at most one** `SAME_RELATION` attachment plus **zero or more** review items. An unambiguous same-claim, same-modality, segment-compatible match with compatible directed original endpoints can attach evidence to the existing ID. Without such a match, a valid incoming claim can create a relation. Multiple plausible identity matches do not justify attaching evidence by cosine rank alone. When the matcher finds more than one `SAME_RELATION` candidate, it creates a new relation and records the candidates' IDs in `possible_duplicate_of` ([08](08-data-contract-api.md#snapshot)). Relation details show **可能重复** with links to those relations. This adds no review kind. A claim can corroborate A, conflict with B and C, and propose an end for D in the same chunk.
 
-* **P1** captures during the chunk's `add_episode`. **P2–P4** run before the revision is published.
-* **P3 re-check and P4** also run whenever either side's best tier changes: a tier edit, a new support added during ingestion, or a change to a speculative flag. **P4** also re-runs after a merge.
-* **P3 stated ends** run after the closure rows of P3, in the same chunk.
-* **P5–P6** are analyst actions.
-* Every rule outcome writes a decision record.
+## Deterministic review gating and deduplication
 
-## P1 · Capture closures with their cause
+`RelationMatcher` applies deterministic guards during planning (so replay re-evaluates them cleanly) and the ingestion planner deduplicates reviews before projecting Rule 1A materiality:
 
-The Graphiti adapter wraps `graphiti_core.graphiti.resolve_extracted_edges` for the duration of one `add_episode` call. It does this to pass the function's own `invalidated_by` argument, which exists in 0.31.2 but which `add_episode` does not pass.
+- **Start-time-directed `TIMELINE_CHANGE`**: When the incoming claim (or its attached relation `C`) has an effective start strictly earlier than `candidate.display_valid_at_ts`, direct the proposal as `TARGET = C` and `TRIGGER_RELATION = candidate`; when starts are equal or unknown, keep `TARGET = candidate` and `TRIGGER_RELATION = C`.
+- **Cross-relation `TIMELINE_CHANGE` gates**: Downgrade to `DISTINCT` (recording diagnostics in the chunk replay audit) when either side has `modality != 'stated'`, the target already ended at or before the trigger's start (`target.invalid_at_ts <= trigger_start`), the target is manually `refuted`, or both sides represent the same compatible normalized predicate and statement restarting a new segment. Same-relation `TRIGGER_EVIDENCE` proposals on an attached target remain governed by end-date validation.
+- **`CONFLICT` gates**: `CONFLICT` requires genuine propositional mutual exclusion on the same qualified claim, role, and target at the same reference time or event (for example, denying an earlier plan and a later effective change are `DISTINCT` temporal evolution, not a conflict). In the same batch call, the classifier records a concise `contested_scope` for any `CONFLICT` judgment; downgrade to `DISTINCT` when the two half-open intervals `[start, invalid_at)` are provably disjoint (`a.invalid_at_ts <= b_start` or `b.invalid_at_ts <= a_start`), when a model `CONFLICT` omits a non-empty `contested_scope`, or during automatic ingestion when the candidate is already manually `refuted`.
+- **Cross-chunk review deduplication and non-resurrection**: Canonical review keys are `("conflict", sorted_member_ids)`, `("timeline", target_id, "relation", trigger_relation_id)`, and `("timeline", target_id, "evidence", proposed_invalid_at_ts)`. During chunk planning (protected by case-version CAS), suppress duplicate `conflict` and relation-triggered `timeline_proposal` items whenever the same key already exists in the case in any status (`open`, `resolved` or `dismissed`), and suppress duplicate evidence-triggered `timeline_proposal` items when the same key is already `open`. Re-reporting an existing relation cannot resurrect an already-adjudicated or dismissed review; genuinely new relations form new keys naturally. Explicit `check-conflicts` shares the same key helper against `open` automatic conflicts.
 
-This yields exact pairs: *closed fact → the new fact(s) that closed it*. Self-closure is handled separately.
+## Two review kinds
 
-**Self-closure (backfill).** Here Graphiti closes the incoming fact because an existing candidate starts later. The adapter observes Graphiti's temporal step (`_apply_temporal_invalidation`) inside the same resolver call, because only there are the LLM-selected candidates visible.
+`ReviewKind` is `conflict` or `timeline_proposal`. Both use `ReviewStatus` values `open`, `resolved` and `dismissed`.
 
-* If exactly one distinct stored candidate in that list has `valid_at` equal to the incoming fact's new `invalid_at`, that candidate is the cause.
-* Otherwise the closure is **unattributed**.
-* An end that the incoming fact already carried before the temporal step came from the source text. It is a stated end (below), not a self-closure.
+| Kind | Meaning | Required roles |
+| :--- | :--- | :--- |
+| `conflict` | **主张冲突**. Disagreement between relations. Created by matching, a conflict check or an analyst action. | `CONFLICT_MEMBER` links identify the competing relations. |
+| `timeline_proposal` | **结束时间提议**. New information suggests an existing relation ended. | Exactly one `TARGET` and exactly one trigger, either `TRIGGER_RELATION` for a distinct triggering relation or `TRIGGER_EVIDENCE` when a new valid source excerpt for the target itself proposes its end. |
 
-**Stated ends.** Within the same resolver call, the adapter also records every incoming fact whose source states an end: extraction gave it an `invalid_at` before Graphiti's temporal step, and its `modality` is `stated`. Graphiti does not apply such ends to existing facts. A duplicate keeps the stored edge and drops the incoming end, and a parallel fact with the same start closes nothing ([05](05-time-and-fact-states.md)). For each stated end the adapter records:
+- A conflict may include `suggested_winner_id`. Confidence and eligible source provenance can inform the suggestion. Equal or inconclusive evidence can leave it empty. Suggestions do not adjudicate a conflict.
+- `proposed_invalid_at_ts` is a candidate end supported by the triggering material. Preserve original extracted dates on the observation. The classifier takes and returns ISO dates in the case time zone, distinguishing `effective_from` (period start when a termination/replacement takes effect on that date) from `through` (exclusive period end when the earlier state held through that date), and code converts them ([05](05-time-and-fact-states.md#source-granularity-and-conversion)). A malformed, ambiguous or missing date leaves a diagnostic, such as `malformed_proposed_end`. Never invent a proposed end from the ingest clock or promote an invalid date into a published bound. A proposed end at or before the target's effective `display_valid_at_ts` is unusable, including when the start was inferred. Approval requires a concrete, valid end, supplied or corrected by the analyst when needed.
+- Ingestion makes zero automatic writes to existing relations' `invalid_at_ts` or manual `verification_state`. It publishes evidence, new relations and open reviews. Rule 1A may update the automatic verification projection. An open timeline proposal leaves the effective interval intact.
+- A strict match against an eligible manual relation attaches a `source_excerpt` to the same ID and recomputes Rule 1A and `is_unsourced_hypothesis`. A manually pinned state persists. Attachment itself creates no review item.
 
-* the end;
-* the claim: canonical endpoints, relation and claim-key attributes;
-* the dedupe outcome: merged into an existing fact, or stored as its own fact.
+## Conflict materiality
 
-The end is kept on the resulting support as `stated_end` ([03](03-domain-model.md)). P3 applies it.
+Evaluate materiality per affected relation at the published revision. An open automatic `conflict` is non-material for a member when **every** opposing member either has `is_unsourced_hypothesis == true` or is manually refuted (`verification_state == 'refuted'` with `verification_origin == 'manual'`). Keep `has_open_conflict = true` and the review in **待复核** for the linked members. An automatically verified relation keeps its verification if only non-material conflicts affect it and its excerpts still qualify under Rule 1A. Persist whether a conflict was proposed automatically or created by an analyst. Analyst-marked conflicts and analyst conversions remain material. Preserve the existing materiality of legacy reviews whose creation method is unknown.
 
-**Durability.** A committed episode alone cannot recover the causal map or the prior edge timestamps. For write-back and undo, the adapter records each closed fact's pre-chunk `invalid_at` / `expired_at`. For a self-closed fact it records the values from before the temporal step. Before Graphiti writes, the adapter persists these values, the causal map and the stated ends in the chunk's **staged** checkpoint. [F1](features/F1-source-intake.md)
+Use the same graph-level calculation in ingestion plans, storage reads and mutations, snapshot projection and F6. For the predicate, an automatic relation with zero valid excerpts is `unverified`; this follows directly from Rule 1A and avoids circular evaluation. Recompute open conflicts and their affected members when excerpts are attached or removed, a participant's manual verification setting changes, or a review changes. A valid T3, unlocated or synthetic excerpt can end the exemption without qualifying the claim for automatic verification. Publish changed relation projections and revisions atomically.
 
-The hook is pinned to the Graphiti version, and a contract test runs on every upgrade ([11](11-verification.md)).
+## Explicit conflict check
 
-## P2 · Classify each attributed pair
+In Phase 2, **检查冲突** in the canvas selection toolbar calls `POST /api/v1/cases/{case_id}/relations/{relation_id}/check-conflicts`. Reuse `RelationMatcher` with a bounded same-case candidate set. Run model classification outside the case lock and write transaction. An unsourced record has no source tier. Publish only open automatic `conflict` proposals, without merging relations or editing dates. Under the lock, check the case, relation and assessed candidate versions before publishing and deduplicate equivalent open automatic conflicts. A stale check or provider failure leaves the created relation intact and can be retried. The existing **标记冲突** action publishes an analyst-created conflict via `/reviews/conflicts`.
 
-Each attributed pair is classified by one small-model call per batch. The call uses temperature 0, a versioned prompt, and the case's classification thinking level, which defaults to `off`.
+## Chunk replay audit
 
-| Label | Meaning |
-| :--- | :--- |
-| `CHANGE` | The world changed, so the closed fact really ended. |
-| `DISAGREE` | The sources contradict each other about the same period. |
-| `COMPATIBLE` | No real contradiction: Graphiti was wrong. One example is a plan to leave versus currently holding the role. |
+Persist the input fingerprint (including matcher `model_version` and `prompt_version`), scoped candidate IDs and their assessed versions, and the per-pair labels in the `IG_Chunk` work area alongside extraction and validation diagnostics. Reuse recorded judgments for the same inputs so retry produces the same plan. When the case version drifts, refresh graph-dependent inputs and recompute affected steps. Reuse the `extract_raw` output and observations whose inputs still match. Rerun `resolve` when the graph drifts or a resolved entity no longer exists ([07](07-architecture.md#graphextractor)). Commit the plan, source progress, completion receipt and published revision together. See [07](07-architecture.md).
 
-If classification fails after one retry, the pair is treated like an unattributed closure. Ingestion is never blocked.
+## Adjudication and single-step CAS undo
 
-## P3 · Apply
+Analysts act through `POST /api/v1/cases/{case_id}/reviews/{review_id}/resolve`. Show the underlying relations and evidence, offer an optional resolution note and verify the case, review and relevant target versions inside `case_transaction`.
 
-"Winner" means the fact that caused the closure. "Loser" means the closed fact. Tiers are best tiers ([04](04-sources-and-tiers.md)).
+- Conflict adjudication sets analyst-selected verification outcomes with `verification_origin = 'manual'` and resolves the review. It may optionally supply `invalid_at_ts_by_relation` for a proper subset of verified conflict members (each strictly after that relation's `display_valid_at_ts`) to end superseded intervals, mark incompatible open `timeline_proposal` items stale (`relation_time_changed`), and record all changes in the same `IG_Decision` for single-step CAS Undo. Dismissal closes the review without imposing verification outcomes.
+- Timeline approval writes the approved `invalid_at_ts` to the target after revalidating the interval and trigger, without altering `verification_state` or `verification_origin`, and marks incompatible open `timeline_proposal` items (referencing the target as `TARGET` or `TRIGGER_RELATION`, excluding already-stale or matching-end items) stale (`relation_time_changed`) using the same dependency check as conflict succession and manual time edits. Dismissal leaves the interval intact. Conversion closes the timeline proposal and opens a `conflict` with valid competing relation members as one audited action. The new conflict's reason is the analyst's note when provided and an empty string otherwise.
+- Preserve changed fields, before/after values, target IDs and post-action revisions on `IG_Decision`. Include the review status and any review created by conversion. If the relation, trigger or date changed, expose `stale` and `stale_reason` and revalidate before applying a proposed change. Permanent deletion removes reviews that have lost required participants or triggers and blocks undo that needs them.
+- `POST /api/v1/cases/{case_id}/decisions/{decision_id}/undo` is a single inverse for one eligible decision. Under the same case lock, check that the decision has not been undone, all required targets still exist, and their current revisions match the recorded post-action revisions. CAS applies only to the decision's audited targets. The case revision is not compared, so unrelated publications such as a batch import do not block undo. The server reports each decision's undo eligibility in `DecisionRecord.undo` ([08](08-data-contract-api.md#evidence-and-auxiliary-dtos)), and clients render it without inferring their own. Revalidate restored intervals and reject legacy inverses that would restore a retired verification value or field ([12](12-delivery-and-risks.md)). Compare revisions even when field values match, so intervening edits that changed a value and changed it back still block undo.
+- On success, restore the audited fields, reopen the original review when applicable, record the inverse and mark the decision undone in one transaction. Reject a repeated or stale undo and roll back all its writes. Source-tier edits and the v1 P3 re-check cascade are retired.
 
-| Case | Result |
-| :--- | :--- |
-| `CHANGE`, and the winner's tier is equal to or better than the loser's | Keep Graphiti's closure. |
-| `CHANGE`, and the winner is less reliable | **Write back** the loser's pre-chunk values. Open a conflict with kind `contested_change`. |
-| `DISAGREE` | Write back the loser's pre-chunk values. Open a conflict with kind `disagreement`. Both facts become `disputed`. |
-| `COMPATIBLE` | Write back the loser's pre-chunk values. No conflict is opened. |
-| Unattributed or unclassified | Keep Graphiti's closure and set `closure_unconfirmed`. The analyst can *撤销失效* (write back) or *确认失效* from the review list ([F4](features/F4-contradiction-review.md)). |
+## Agent proposals
 
-**Write-back** sets `invalid_at` / `expired_at` on the Graphiti edge through the adapter, between chunks, while ingestion is serialized. It always records the before and after values.
-
-### P3 · Stated ends
-
-This step applies the stated ends captured by P1 to facts that are still open. Speculative supports and stated ends with any `modality` other than `stated` are ignored.
-
-**Target.** The target is the single open fact (null `invalid_at`) that meets all of these conditions:
-
-* it has the same canonical endpoints (after merges) and the same relation as the stated end;
-* its claim-key attributes are equal to the stated end's;
-* its start is before the stated end.
-
-The template defines the claim key for each relation, for example `role` for `AFFILIATED_WITH` and `kind` for `SOCIAL_TIE`. A relation without a key matches on endpoints and relation alone.
-
-| Case | Result |
-| :--- | :--- |
-| Exactly one target, and the stated end's support tier is equal to or better than the target's best tier | **Write back** the stated end onto the target: `invalid_at` = the stated end, `expired_at` = now. The result is kept automatically, so it is subject to the P3 re-check. |
-| Exactly one target, and the support is less reliable | No write. Set `end_claimed` on the target. The analyst can *确认结束* (write the end) or *驳回* from the review list ([F4](features/F4-contradiction-review.md)). |
-| More than one candidate, e.g. one bundled statement covering several roles | No write. Set `end_claimed` on every candidate. The analyst resolves them as above. |
-| No candidate | Nothing to apply. A stated end stored as its own fact simply stays as that fact. |
-
-### P3 re-check
-
-This applies to every closure that P3 **kept automatically** under the first `CHANGE` row, and to every stated end that P3 applied automatically. It is re-checked whenever either side's best tier changes.
-
-* **Condition broken.** If "winner's tier is equal to or better than the loser's" no longer holds, apply the `CHANGE` / less-reliable row: write back the loser's pre-closure values and open a `contested_change` conflict.
-  * For a stated end, the condition is that the support's tier is equal to or better than the target's best tier. If it breaks, write back the target's pre-closure values and set `end_claimed`.
-  * Example: the winner's source is downgraded.
-  * Example: the loser gains a better support, such as a new T1 source that Graphiti merged as a duplicate.
-  * The re-check writes a decision record. Undoing the tier edit that triggered it also undoes the re-check.
-* **One direction only.** A tier change can only *open* review. It never closes a fact or resolves a conflict automatically. If a `contested_change` conflict's winner later becomes equal or better, only the P4 suggestion is updated. An `end_claimed` support that becomes equal or better stays in review.
-* **Not re-checked:** closures the analyst accepted through P6 (`change_accepted`), stated ends the analyst confirmed or dismissed, and any adjudicated conflict.
-
-## P4 · Suggest a winner
-
-* Compare the best tiers of the two sides.
-  * If exactly one side is better, it is the **suggested** winner (normal strength).
-  * If the tiers are equal, there is no suggestion.
-* The suggestion is **strong** when that side has a non-speculative T1 support from a source whose `reference_time` is on or after the latest `reference_time` among the other side's supports.
-* **v1 never auto-resolves.**
-
-## P5 · Manual conflict
-
-The analyst selects two facts and marks them as a conflict. This opens a `disagreement` conflict with both facts `disputed`. Graphiti data is not changed.
-
-## P6 · Adjudication
-
-A note is mandatory. Each action writes a decision record.
-
-| Conflict kind | Outcome | Conflict state | Effect |
-| :--- | :--- | :--- | :--- |
-| `disagreement` | `a` (A 成立) / `b` (B 成立) | resolved | The loser becomes `refuted`. |
-| `disagreement` | `both_partial` (都部分成立) | resolved | No fact is refuted. |
-| `disagreement` | `not_conflict` (不构成冲突) | resolved | No fact is refuted. |
-| `contested_change` | `change_accepted` (变化成立) | resolved | Write back the closure Graphiti proposed: the old fact ends at the new fact's `valid_at`. No fact is refuted, because the old fact was true before the change. |
-| `contested_change` | `change_rejected` (变化不成立) | resolved | The new fact becomes `refuted`. |
-| any | *保持待定* | stays `open` | The note is recorded. |
-
-**Undo** (`POST /decisions/{id}/undo`):
-
-* Appends an inverse decision.
-* Restores the previous state, including any written-back values.
-* Only the latest non-undone decision on an object can be undone.
-* After an undo, the conflict can be adjudicated again.
-
-**Interactions:**
-
-* A tier change recomputes corroboration and suggestions, and triggers the P3 re-check. It never reverses an analyst decision: neither a P6 adjudication nor an analyst-accepted change (`change_accepted`).
-* Refutation takes precedence over open conflicts ([05](05-time-and-fact-states.md)).
+The [F6](features/F6-investigation-agent.md#writes-act) agent keeps **AI proposes, human decides**. Its writes are bounded by the session's permission mode: **只读** offers no writes, **需审核** turns every write into a proposal, and **自动整理** applies only reversible organizing kinds directly. An unedited suggested follow-up produces at most proposals. It does not run the explicit conflict check, which analysts start from relation details. Review resolution, merges, relation time edits and verification pins proposed by the agent become proposals in every mode. They run only after the analyst confirms them, through the services in this chapter after the object versions recorded with the proposal are checked under the case lock. A changed target makes the proposal `stale`. Unrelated publications do not. Confirmed proposals are undone through the same single-step CAS undo. Agent writes never bypass Rule 1A and never overwrite a `manual` state without such a confirmation.

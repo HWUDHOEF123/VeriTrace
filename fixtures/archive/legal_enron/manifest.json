@@ -1,0 +1,114 @@
+{
+  "case_id": "scenario-c-legal-enron",
+  "name": "安然事件：LJM 表外实体与安达信审计销毁调查",
+  "template": "legal_compliance",
+  "template_version": "1.0.0",
+  "timezone": "Asia/Shanghai",
+  "time_mode": "absolute",
+  "sources": [
+    {
+      "id": "L0",
+      "kind": "document",
+      "title": "Enron 2000 年度 10-K 与董事会记录摘录",
+      "source_type": "court_record",
+      "tier": 1,
+      "reference_time": "2001-03-15T10:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/l0_enron_10k_board.txt",
+      "sha256": "20ff4e91795bb25c8202a28f627fed112a4b84541ee0ff38bea517fe5049a755",
+      "assertions": {
+        "C1": [
+          "Andrew Fastow（安德鲁·法斯托）自 1998 年起担任 Enron Corp.（安然公司）首席财务官（CFO），并管理特殊目的实体 LJM2 Co-Investment。",
+          "Arthur Andersen LLP（安达信会计师事务所）负责安然财务审计，David Duncan（大卫·邓肯）领导休斯顿审计团队。"
+        ]
+      }
+    },
+    {
+      "id": "L1",
+      "kind": "document",
+      "title": "高管公开访谈声明：否认 LJM2 表外隐瞒与 CFO 变动",
+      "source_type": "party_testimony",
+      "tier": 3,
+      "speaker": "Jeffrey Skilling",
+      "reference_time": "2001-08-20T14:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/l1_skilling_statement.txt",
+      "sha256": "922bdc5bb86d151dfedc67b20fdd4d385c0ac61f8ed1c8d835a59a2f28b3ec26",
+      "assertions": {
+        "C2": [
+          "Jeffrey Skilling 称安然财务稳健，否认 LJM2 存在隐瞒表外债务（modality: denied），并声称 Andrew Fastow 将长期担任安然 CFO。"
+        ]
+      }
+    },
+    {
+      "id": "L2",
+      "kind": "document",
+      "title": "Sherron Watkins 致 Kenneth Lay 的内部合规预警备忘录",
+      "source_type": "internal_memo",
+      "tier": 2,
+      "reference_time": "2001-10-15T09:30:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/l2_watkins_memo.txt",
+      "sha256": "3bec4fe2792d703dc3fdfe0fc3f1906845e179b0cd3c203a9ea432bf97dde1ef",
+      "assertions": {
+        "C2": [
+          "Sherron Watkins（谢伦·沃特金斯）指出 LJM2 关联交易存在严重会计缺陷，用于隐瞒安然巨额表外债务与亏损（modality: stated，与 L1 的否认形成冲突）。"
+        ]
+      }
+    },
+    {
+      "id": "L3",
+      "kind": "document",
+      "title": "安达信合伙人 David Duncan 内部邮件：启动文档保留与销毁计划",
+      "source_type": "internal_memo",
+      "tier": 2,
+      "reference_time": "2001-10-23T16:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/l3_duncan_retention_memo.txt",
+      "sha256": "07bf576e775675939e8e56d9c57ee03f54cb6bbecaea55b065e122b8da0bf671",
+      "assertions": {
+        "C3": [
+          "David Duncan（大卫·邓肯）要求安然审计团队执行“文档保留政策”并计划销毁安然审计底稿草稿与备忘录（modality: planned）。"
+        ]
+      }
+    },
+    {
+      "id": "L4",
+      "kind": "document",
+      "title": "Enron Form 8-K 重大人事变更与股东权益重述公告",
+      "source_type": "court_record",
+      "tier": 1,
+      "reference_time": "2001-10-24T00:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/l4_enron_8k_restatement.txt",
+      "sha256": "9ed4b3f88db0ebbe85c95c98e2fe188ee7438a7292154d666a782ed160a81598",
+      "assertions": {
+        "C4": [
+          "明确宣布自 2001-10-24 起免去 Andrew Fastow 的安然 CFO 职务（触发 CFO 事实的时态终点闭合 [1998, 2001-10-24)），由 Jeff McMahon 接任 CFO，并披露 12 亿美元股东权益冲减。"
+        ]
+      }
+    },
+    {
+      "id": "L5",
+      "kind": "note",
+      "title": "法务审计员推测笔记：底稿清理范围私下沟通",
+      "source_type": "analyst_note",
+      "tier": 3,
+      "reference_time": "2001-11-10T11:00:00+08:00",
+      "speculative": true,
+      "synthetic": false,
+      "file": "sources/l5_forensic_auditor_note.txt",
+      "sha256": "e47424e5d7be497a6bdbf0db45993c1a120cb1fe2ab024e4427cbdb0de62b262",
+      "assertions": {
+        "C5": [
+          "推测 David Duncan 可能在收到 SEC 非正式问询当天与 Andrew Fastow 私下沟通了底稿清理范围（speculative: true, modality: suspected）。"
+        ]
+      }
+    }
+  ]
+}

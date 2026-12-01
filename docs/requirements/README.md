@@ -1,113 +1,97 @@
 # VeriTrace Requirements — Index
 
-> **Version 1.5.2-PRD** · Draft for implementation · Chinese reading copy: [`../requirements(cn).md`](<../requirements(cn).md>) (keep in sync; these English files are canonical for identifiers)
+> **Version 2.1.11 · Current specification** · Chinese reading copy: [`../requirements(cn).md`](<../requirements(cn).md>) (keep in sync; these English files are canonical for identifiers)
 
-VeriTrace is a Chinese-language investigation workbench. It turns fragmented, time-sensitive, contradictory material into a source-grounded case graph on **Graphiti** (`graphiti-core==0.31.2`) and **Neo4j**.
+VeriTrace is a Chinese-language investigation workbench. It turns fragmented, time-sensitive and contradictory material into a source-grounded case graph on Neo4j. `GraphExtractor` uses stock extraction primitives from `graphiti-core==0.31.2`.
 
-The v1 core loop is: **ingest sources → view the graph at any event time → review contradictions → trace paths → ask grounded questions.**
+The core loop moves from source intake to the graph at a selected event time, review of conflicts and proposed end dates, path discovery, and grounded investigation with the F6 agent.
+
+The running application starts at `backend/app/main.py` and uses `create_v2_app` in `app/v2_main.py`. The API retains the `/api/v1` prefix. The snapshot discriminator is `schema_version: "2.1"`. Start with the NVIDIA sample in `fixtures/nvidia/` when checking the wire format.
 
 ## Start here
 
-Use `develop` as the base for implementation branches. Read the key invariants below, then start with the chapters for your task.
-
 | Task | Read first |
 | :--- | :--- |
-| Backend | Environment and self-check, module boundaries, then the API contract. For ingestion and policy work, read F1 and 06 as well. [13](13-setup.md) · [07](07-architecture.md) · [08](08-data-contract-api.md) · [F1](features/F1-source-intake.md) · [06](06-contradiction-policy.md) |
-| Frontend | Start with a hand-written snapshot for fixture mode. Follow the API contract, UI rules and the relevant F2–F6 spec. [08](08-data-contract-api.md) · [09](09-ui-ux.md) |
-| Verification | Use the frozen scenarios and their assertions. Check the exit criteria for the milestone under test. [11](11-verification.md) · [12](12-delivery-and-risks.md) |
+| Backend | Environment, module boundaries and API contract. For ingestion and review, continue with F1 and 06. [13](13-setup.md) · [07](07-architecture.md) · [08](08-data-contract-api.md) · [F1](features/F1-source-intake.md) · [06](06-contradiction-policy.md) |
+| Frontend | Start with a v2 fixture snapshot. Use the API contract, UI rules and relevant F2–F6 chapter. [08](08-data-contract-api.md) · [09](09-ui-ux.md) |
+| Verification | Use the frozen assertions and the exit criteria for the phase under test. [11](11-verification.md) · [12](12-delivery-and-risks.md) |
 
-Use the stable IDs in code, tests and commits.
-- Features `F1`–`F6` are all in v1.
-- Policy rules `P1`–`P6`. P1 captures during ingestion, P2–P4 run before publication, and P5–P6 are analyst actions.
-- Scenario assertions `A1`–`A7` and `B1`–`B3`.
-- Milestones `M0`–`M3`.
+Use stable IDs in code, tests and commits. Features `F1`–`F6` and scenarios `A1`–`A7` retain their IDs. The v2 verification chapter uses `B1`–`B3` for absolute-time contract cases. The v2.1 delivery plan uses `Phase 0`–`Phase 3`. The v2.0 delivery phases remain historical. The v1 milestones `M0`–`M3` are historical.
 
 ## Files
+
 
 | File | Covers | Read when… |
 | :--- | :--- | :--- |
 | [01-overview.md](01-overview.md) | Problem, approach, scenarios, language policy | Onboarding; writing user-facing text |
-| [02-scope.md](02-scope.md) | v1 features, backlog & exploration, non-goals | Deciding whether something is in v1 |
-| [03-domain-model.md](03-domain-model.md) | Core objects, Graphiti/overlay ownership, ontology, templates, merges | Data modelling, Graphiti types, templates |
-| [04-sources-and-tiers.md](04-sources-and-tiers.md) | Source kinds, image drafts, case brief, tiers, speaker | Intake, tier logic |
-| [05-time-and-fact-states.md](05-time-and-fact-states.md) | Event-time semantics on Graphiti, story time, fact status and flags | Timeline, visibility, status derivation |
-| [06-contradiction-policy.md](06-contradiction-policy.md) | P1–P6: causal capture, classification, write-back, suggestions, adjudication | Policy layer, review UI |
-| [07-architecture.md](07-architecture.md) | Modules, key decisions, Graphiti/DeepSeek integration, run modes | Backend structure, adapter, infra |
+| [02-scope.md](02-scope.md) | v2.1 features, backlog and non-goals | Deciding whether something is in scope |
+| [03-domain-model.md](03-domain-model.md) | Graph topology, entity ontology, field precedence, merges | Data modelling and identity |
+| [04-sources-and-tiers.md](04-sources-and-tiers.md) | Source kinds, image drafts, case brief, reliability and Rule 2A | Intake and source deletion |
+| [05-time-and-fact-states.md](05-time-and-fact-states.md) | Absolute event time, verification, modality, confidence and review flags | Timeline and relation projection |
+| [06-contradiction-policy.md](06-contradiction-policy.md) | Scoped matching, review roles, adjudication and CAS undo | Matching and review UI |
+| [07-architecture.md](07-architecture.md) | Module boundaries, GraphExtractor, two short transactions, run modes | Backend and provider integration |
 | [features/F1-source-intake.md](features/F1-source-intake.md) | Cases, sources, image drafts, chunking, progress, resume, ingestion flow | Intake API/UI, ingestion worker |
 | [features/F2-graph-canvas.md](features/F2-graph-canvas.md) | Canvas, anchored layout, filters, search, selection, merge | Canvas frontend |
 | [features/F3-timeline.md](features/F3-timeline.md) | Event-time slider, ticks, visibility, performance | Timeline frontend |
-| [features/F4-contradiction-review.md](features/F4-contradiction-review.md) | Review list, conflict detail, adjudication, unconfirmed closures | Review UI |
+| [features/F4-contradiction-review.md](features/F4-contradiction-review.md) | Review queue, conflicts, timeline proposals and undo | Review UI |
 | [features/F5-path-discovery.md](features/F5-path-discovery.md) | Frontend shortest path, eligibility, tie-breaks | Pathing |
-| [features/F6-grounded-qa.md](features/F6-grounded-qa.md) | Q&A request, thinking level, context, stream protocol, citation checks | Q&A backend and inspector |
-| [08-data-contract-api.md](08-data-contract-api.md) | Snapshot & evidence types, endpoints, SSE, errors | Any frontend↔backend work |
-| [09-ui-ux.md](09-ui-ux.md) | Layout, complete style table, interaction rules | Styling, components |
+| [features/F6-investigation-agent.md](features/F6-investigation-agent.md) | Model protocol, 8 tools, `act` writes and proposals, citations, session tree, **AI 分析** panel, budgets | Agent backend and **AI 分析** panel |
+| [08-data-contract-api.md](08-data-contract-api.md) | Snapshot, source record types, endpoints, SSE and errors | Any frontend↔backend work |
+| [09-ui-ux.md](09-ui-ux.md) | Appearance and canvas skins, layout, modes, shortcuts, interaction rules | Styling, components |
 | [10-non-functional.md](10-non-functional.md) | Budgets, reliability, durability, privacy | Performance and quality |
-| [11-verification.md](11-verification.md) | Scenarios A and B, test layers | Fixtures, tests, acceptance |
-| [12-delivery-and-risks.md](12-delivery-and-risks.md) | Milestones M0–M3, risks | Planning |
+| [11-verification.md](11-verification.md) | Acceptance scenarios, test layers | Fixtures, tests, acceptance |
+| [12-delivery-and-risks.md](12-delivery-and-risks.md) | Phases, migration and release risks | Planning |
 | [13-setup.md](13-setup.md) | Requirements, repo layout, `.env`, Homebrew Neo4j, `check_env.py`, run commands | Environment setup |
 | [14-references.md](14-references.md) | External references | Background research |
 
 ## Key invariants
 
-1. **Ownership.** Graphiti owns entities, edges and episodes. VeriTrace state lives in `IG_*` nodes keyed by Graphiti UUIDs. **Single exception:** the Graphiti adapter may write back `invalid_at` / `expired_at` on an edge when the policy overrides Graphiti or applies a stated end. It records the original values in a decision record and restores them on undo. Nothing else writes to Graphiti data. → 03, 06
-2. **Event time only in v1.** Facts use Graphiti `valid_at` / `invalid_at` (half-open `[valid_at, invalid_at)`), and `reference_time` is the document date. Knowledge time is out of v1. → 05
-3. **Graphiti closes facts by date order only.** P1–P4 correct this using source tiers. **v1 never auto-resolves conflicts**; it only suggests a winner. → 06
-4. **Serialized ingestion.** One chunk is processed at a time. Each chunk has a two-phase checkpoint: the P1 capture is staged before Graphiti writes, and the chunk is marked complete after the policy. A new case revision is published only after the policy has finished for that chunk. Clients refetch the snapshot on `graph.changed`. → 07, F1
-5. **Timeline and paths run in the frontend** on the in-memory snapshot. No server calls are made while scrubbing. → F3, F5
-6. **Every fact links to its supporting sources** (`IG_FactSupport`). Excerpts are located automatically and labelled as such, with the whole chunk as fallback. Q&A citations are validated. → 03, F6
-7. **Language.** UI and generated content are in Simplified Chinese. Code, fields, enums and relation types are in English. Entity names keep their native form, with aliases (`Jensen Huang（黄仁勋）`). The adapter overrides Graphiti's "same language as source" instruction. → 01, 07
-8. **Providers.** All model calls use OpenAI-compatible endpoints (default DeepSeek, `json_object` mode).
-   * **Thinking level** (`off` / `low` / `medium` / `high`) is selectable: per case for extraction and classification, and per question for Q&A. The default is `off`. A provider profile maps each level to request parameters.
-   * Graphiti uses a single model.
-   * The embedder is multilingual, and its native dimension must equal `EMBEDDING_DIM`.
-   * Graphiti telemetry is off.
-
-   → 07
-9. **Parallel worktrees share one Neo4j.**
-   * Settings resolve via `app/config.py`, so secrets come from the main worktree.
-   * Every Graphiti `group_id` is `<namespace>__<case_id>`.
-   * Tests delete only their own `group_id`s; never call `clear_data()` unscoped.
-
-   → 13
+1. **VeriTrace owns the graph.** A single `VT_Relation` represents each claim. `VT_Evidence` stores source records (`source_excerpt` and `analyst_record`) and `VT_ReviewItem` stores the two review kinds. Relation and evidence endpoints preserve original member UUIDs. Merges and selective splits change their read projection. See [03](03-domain-model.md).
+2. **Graphiti handles extraction primitives only.** `GraphExtractor` uses five stock primitives from `graphiti-core==0.31.2`, with zero Graphiti monkey-patches and zero Graphiti database writes. VeriTrace validates metadata per claim and writes through its graph store. See [07](07-architecture.md).
+3. **Publish each chunk through two short transactions.** Claim the chunk under the case lock, then infer outside the lock. Recheck attempt, version and required targets before the atomic graph write. Publish source progress and a durable receipt in the same transaction. Retrying the same committed attempt returns its receipt. Snapshot reads check the revision before and after, and clients refetch on `graph.changed`. See [07](07-architecture.md) and [F1](features/F1-source-intake.md).
+4. **Use one absolute event-time interval.** `[display_valid_at_ts, invalid_at_ts)` is half-open and a non-null end must follow the start. Tri-state verification, modality, temporal status and open review flags are independent. A derived `is_unsourced_hypothesis` flag drives **人工猜想**. The frontend scrubs time and computes paths on its snapshot. See [05](05-time-and-fact-states.md), [F3](features/F3-timeline.md) and [F5](features/F5-path-discovery.md).
+5. **Attach evidence at most once per claim.** `RelationMatcher` emits at most one `SAME_RELATION` attachment and zero or more `conflict` or `timeline_proposal` reviews. Ingestion preserves existing end dates and manual verification. Analyst decisions use single-step CAS undo. The v1 P3 tier cascade is retired. See [06](06-contradiction-policy.md).
+6. **Apply Rules 1A, 2A and 3A.** Rule 1A verifies an eligible automatic claim from at least one T1 independent origin or two T1/T2 independent origins, subject to modality and material open conflict. Source `reliability_tier` is read-only after ingest and relation `confidence` is independently derived or overridden. Rule 2A cascades the last-source deletion of an extracted relation by default, with opt-in retention for specific manually verified relations. Rule 3A migrates active official samples (`fixtures/nvidia/` and `fixtures/lk99/`) to the absolute-time DTO and keeps Rainy Manor with the remaining domain source sets in `fixtures/archive/`, outside the v2 loader. See [04](04-sources-and-tiers.md), [05](05-time-and-fact-states.md) and [07](07-architecture.md).
+7. **Keep answers grounded and language consistent.** The F6 agent cites only `[R#]`/`[S#]` tags issued on the active branch, by tool results or by the quote-first dossier, and validates them against relations, source chunks and their provenance flags. Its writes are bounded by the session's permission mode, and its adjudicating writes are always proposals the analyst confirms. Use Simplified Chinese for UI and generated content, English for identifiers, and native entity names with aliases. See [01](01-overview.md) and [F6](features/F6-investigation-agent.md).
+8. **Isolate cases and provider calls.** Use exact `group_id = Settings.group_id(case_id)` and namespace and owner checks. Live auth uses per-namespace SQLite. Set Graphiti telemetry off before import. OpenAI-compatible LLM endpoints use explicit thinking settings and the multilingual embedder has a pinned model and native dimension. See [07](07-architecture.md) and [13](13-setup.md).
 
 ## Glossary
 
 | Term | Meaning |
 | :--- | :--- |
-| Case | One investigation. A Graphiti `group_id`, with a template, time zone, case brief and optional story anchor |
-| Template | Versioned config specialising ontology, tier labels and time mode (`corporate_intel`, `murder_mystery_game`, …) |
-| Source | One unit of evidence: a document, a confirmed image set or an analyst note |
-| Image draft | Uploaded, transcribed images awaiting analyst review. It becomes a Source on confirm |
-| Chunk / Episode | A slice of a Source; ingested as one Graphiti `EpisodicNode` named `{source_id}:{chunk_index}` |
-| Entity | Node of type `Person`, `Organization`, `Location`, `Object`, `Event` or `Concept` |
-| Fact | Directed relation between entities (Graphiti `EntityEdge`), with Chinese text and an event-time interval |
-| Support | One `(fact, source, episode)` link (`IG_FactSupport`) carrying source tier and flags; the basis for evidence and corroboration |
-| Best tier | The best tier (T1 is best) among a fact's non-speculative supports |
-| Reference time | The document's own date (on the story calendar in story mode), passed to Graphiti as `reference_time` |
-| Event time | When a fact was true: `[valid_at, invalid_at)` |
-| Story time | Event time on a synthetic calendar ("第1天 21:00") |
-| Closure | Graphiti setting `invalid_at` on a fact |
-| Stated end | An end that a source states for a claim ("X 已于 D 卸任"), captured by P1 and applied or queued for review by P3 |
-| Claim key | The typed attributes that identify the same claim within a relation, e.g. `role` for `AFFILIATED_WITH`; defined per template |
-| Write-back | The adapter changing `invalid_at`/`expired_at` on a Graphiti edge to apply a policy decision |
-| Conflict | A recorded contradiction (`disagreement` or `contested_change`) with a suggestion and resolution |
-| Decision record | Append-only audit entry for every policy decision and analyst action; the basis for undo |
-| Revision | A monotonically increasing version of a case's effective graph |
-| Effective graph | Graphiti data plus overlay (merges, conflicts, supports, flags), as served in the snapshot |
-| Case brief | Analyst guidance added to extraction and Q&A prompts; never ingested |
-| Thinking level | `off` \| `low` \| `medium` \| `high`. How much model reasoning a call may use; mapped to provider parameters by the provider profile |
-| Speculative | A support from a note flagged "这是推测". A fact is speculative only if all its supports are |
-| Synthetic | A support from a test-scenario source with `synthetic: true`; marked "推演" wherever the fact appears |
+| Case | One investigation with a scoped group, owner where auth is enabled, a case time zone and a versioned brief |
+| Source | A document, confirmed image set or analyst note with a reference time and a read-only ingested reliability tier |
+| Image draft | Uploaded and transcribed images awaiting confirmation. Batch intake can auto-confirm a successful draft under the F1 rules. |
+| Chunk and episode | A deterministic slice of source text and its published `:Episodic` record named `{source_id}:{chunk_index}` |
+| Entity | An original member with a stable UUID and one of six core types. Active merge links project members to a display root. |
+| Relation | A directed claim, extracted or manual, with a stable ID and independent verification, modality, time and review axes |
+| Source record (**来源记录**) | An excerpt from a source or an original analyst entry, attached to a relation. |
+| Source excerpt (**信源摘录**) | An immutable source observation. Corroboration counts eligible excerpts once per independent source, a connected component of shared `source_id` or `origin_key`. |
+| Analyst record (**调查员记录**) | The original manual entry, held separately from excerpt counts and source tiers. |
+| Unsourced hypothesis (**人工猜想**) | A manual, unverified relation with an analyst record, zero source excerpts and no Rule 2A retention flag. |
+| Reference time | The source's absolute date or time, used to anchor relative expressions and infer a display start when needed |
+| Review item (**复核项**) | Either a `conflict` (**主张冲突**) between relations or a `timeline_proposal` (**结束时间提议**) for an existing relation's end. **待复核** is the entry and filter. |
+| Decision | An `IG_Decision` audit record. Reversible actions record before/after values and target versions. The server reports undo eligibility. |
+| Revision | The monotonically increasing version of a case's published graph |
+| Case brief | Analyst guidance pinned for extraction and given to the F6 agent as background. The brief is never ingested or cited. |
+| Thinking level | `off`, `low`, `medium` or `high`, mapped to request options by the provider profile |
 
 ## Revision history
 
 | Version | Changes |
 | :--- | :--- |
-| 1.0.0 | Initial PRD (single file). |
-| 1.1.0 | Fixed inconsistencies; added domain model, adjudication policy, overlay, data contract, assertions and milestones. |
-| 1.2.0 | v1 cut to F1–F6; Chinese-first; image/note sources; generic ontology and templates; DeepSeek; Scenarios A/B. |
-| 1.3.0 | Knowledge time removed from v1; decision records; English PRD split into this folder. |
-| 1.4.0 | Applied the independent review (Codex, verified against `graphiti-core` 0.31.2): causal capture via Graphiti's `invalidated_by`; invalidation write-back; `IG_FactSupport` evidence; chunk checkpoints and resume; `graph.changed` + snapshot refetch; image drafts; full P6 transitions; complete style/eligibility rules; Q&A request and stream contract; fixed Scenarios A and B; telemetry off, loopback ports, no APOC; reported-speech tier cap moved to backlog; CN parity and links fixed. |
-| 1.5.0 | **Selectable thinking level** (`off`/`low`/`medium`/`high`, default `off`): set per case for extraction and classification, and per question for Q&A (with an optional, unverified reasoning stream). Mapped by a provider profile and injected by the adapter. Provider facts verified during environment setup: DeepSeek supports `json_object` only; thinking is on by default and is disabled via `thinking: {type: disabled}`; Bailian's OpenAI-compatible path is `/compatible-mode/v1`; the embedder's native dimension must equal `EMBEDDING_DIM`; `httpx[socks]` is needed under SOCKS proxies. Setup moved to Homebrew Neo4j and a cloud embedder. |
-| 1.5.1 | **P3 re-check:** an automatically kept `CHANGE` closure is re-checked whenever either side's best tier changes. If the closure no longer complies, it is written back and opened as `contested_change`. This works in one direction only: a tier change never auto-closes anything. **Fact start** (`display_valid_at_ts`, never null) is defined once in 05 and used by the timeline, paths and Q&A. Parallel-worktree setup. |
-| 1.5.2 | Added stated-end handling, two-phase checkpoints, and the `contracts` and `overlay` modules. Adopted the adapter requirements verified in M0 and fixed the A5 acceptance time to case-local midnight. [06](06-contradiction-policy.md) · [F1](features/F1-source-intake.md) · [07](07-architecture.md) · [11](11-verification.md) |
+| 2.1.11 | Current specification. Backlog and R8 platform decisions: every conflict, including a two-member one, is adjudicated with per-member **采纳** / **采纳并截止** / **证伪** controls, replacing the footer presets and `1`–`4` keys; **检查冲突** is offered only in the canvas selection toolbar and relation details stay read-only; hidden objects stay in place, faded without labels, under the new canvas filter **已隐藏对象：淡化 / 不显示** (default **淡化**), which replaces the reveal toggle, while F5, F6 and F3 density still treat them as hidden; the read-only `POST /cases/{case_id}/relations/evidence-batch` route for up to 200 relations; a small shared deployment with the backend and Neo4j on `127.0.0.1` behind a same-host HTTPS reverse proxy, `AUTH_REGISTRATION` (`open` / `invite` / `closed`) with `AUTH_INVITE_CODE`, `POST /auth/password`, a `Host` allowlist, `AUTH_TRUST_PROXY_HEADERS` with login throttling per client address and username plus a global cap, `AGENT_MAX_ACTIVE_TURNS_PER_OWNER` (`agent_busy`), `PROVIDER_CONCURRENCY_LIMIT` covering agent requests, `0600` source files and the `backend/scripts/serve.py` production start; optional `HealthResponse.version` and `build`; one project version shared by backend, frontend and specification; permissively licensed third-party dependencies, including PDF text extraction; `fixtures/archive/` reduced to the source sets and manifests in `fixtures/corpus/`; no container packaging. |
+| 2.1.10 | R10 for F6: system prompt v3 (answer each part of the question, put each key witness's wording and source in the judgment it supports, state each judgment once without unsourced summaries), `lookup` described as write-target resolution only, paragraph-form `## 下一步` suggestions parsed, an answer check that retries once on empty, plan-only or provider tool-markup replies, a fork-indented question outline, and an icon answer toolbar with answer time (path nodes project `created_at_ts`). Answer quality still differs by permission mode because offering write tools alone changes the model's style; this is a known limitation. |
+| 2.1.9 | R9-2 for F6, driven by the R9 ablation: a reading-surface principle (original wording decides what happened and how far a conclusion goes; structure decides where to look, what a citation points to, conflicts, shared origins and permissions); small cases get the original text only, with `[S#]` heading lines and no relation statements, status words, index or review lines, and no read tools, with only `act` and the new handle-lookup `lookup` in writable modes; large cases keep the quote-first dossier and tools; the evaluated short-v2 system prompt with at most one `## 下一步` suggestion by guidance; and the R9 formal set (12 small and 8 large clusters) as the release gate with dual primary readings. |
+| 2.1.8 | R8 phase 1 for F6: a quote-first dossier replaces the JSON case map and full text, with each original passage shown once with its speaker, material and date, its supported relations indexed beneath it, reviews shown side by side, Rule 1A same-origin groups and question-relevant ordering, using the existing tools; per-session permission modes **只读**, **需审核** (default) and **自动整理** frozen on each turn's `user` node and enforced by the server, with adjudicating kinds always proposals and samples always **只读**; **从这里追问** with a composer anchor chip and outline clicks that move only the reading position; a step bar pairing the model's public intent sentence with the actual action and result, persisted as step `intent` and `batch` and redacted with its sources, with no reasoning display; and an evaluation method with a frozen ingest snapshot, interleaved repeats, blind grading with a model second grader, case-clustered paired intervals, new holdout types and a stricter rule for claiming improvement. Tool convergence (phase 2) and a strict material cutoff (phase 3) are in the backlog. `AGENT_CASEMAP_BUDGET` is renamed `AGENT_DOSSIER_BUDGET` (default 6,000 tokens), and confirming, dismissing or undoing is allowed in every mode. |
+| 2.1.7 | Evaluation-driven F6 adjustments: a deterministic case map on every turn (`AGENT_CASEMAP_BUDGET`, default 2,000 tokens), the full text of small cases with pre-issued `S#` tags (`AGENT_FULLTEXT_BUDGET`, default 12,000 tokens), a system prompt of at most 600 tokens with minimal answer principles in which the original wording outranks extracted relations, removal of the judgment grammar, confidence annotations, **缺乏依据** detection and mandatory “截至 …” phrasing with `judgments` always empty, and a holdout evaluation gate covering a large case and thinking levels `off` and `low`. |
+| 2.1.6 | F6 is redesigned as the **Investigation Agent** (`features/F6-investigation-agent.md`, formerly `F6-grounded-qa.md`): one tool-calling loop with 8 tools over the latest committed snapshot, no required selection and a view hint per turn, a fresh model conversation per user turn with a deterministic branch digest and in-memory tool messages and `reasoning_content`, write authority only from the analyst's typed instruction, `act` kinds that apply reversible non-adjudicating writes immediately with dedicated undo and turn adjudicating writes into proposals confirmed through object-level CAS with idempotent receipts in the same transaction, internal `IG_Decision.origin_json` provenance, version-bound `[R#]` and quoted `[S#]` citations with **已变化** and **已删除** flags, edge-free server-stored session trees (`:VT_AgentSession` / `:VT_AgentNode`) with branching, a quote route, source-deletion redaction and in-flight abort, the agent session, turn, proposal and action endpoints with the turn SSE, `AGENT_*` budgets, per-panel dock widths and a p50 ≤ 3 s first-step target. Removed: the fixed five-section context with its 60-relation and 12k-token caps, `QARequestV2`, `POST /cases/{case_id}/qa` and its SSE events, Judgment Cards with the Evidence Meter, session-only Pinned Judgments (**分析笔记**), the scope sync strip and the single pin retry. Web search and a backend `find_path` stay in the backlog. |
+| 2.1.5 | System review round R6 (F3 timeline and F5 path discovery) decisions: the time spine in the workbench layout with routing pauses read from shared timeline state, the **密集期 … · 聚焦** dense-window chip and a milestone signal lane with structured `relation_count` instead of a free-text `label`, ranges that show overlapping relations with an **只看范围内新增** toggle, a current time that follows the latest data only when it stands at the end and is clamped into the case span on load, event-aligned stepping and bucket clicks, the 00:00 date-only rule for every read-only time, footer summaries that name their window and entity observation periods that extend over open relations, frontend-inferred fallback reference starts, a narrow-spine order that keeps the mini scrubber down to 300 px, and shortest paths ranked by evidence strength with active, stronger parallel relations. |
+| 2.1.4 | System review round R5 (F2 canvas and object browser) decisions: a camera-only first view of the highest-degree visible entity's connected component at zoom ≥ 0.6 with a minimap and **显示 N/M · 适配全部**, phased semantic zoom labels, compact seeding for new anchors only and the sixth layout mode **紧凑排列**, neutral gray for `RELATED_TO` and **其他类型**, verification strokes of 2/1.25/1 px, conflict emphasis without merged color bands, page-local node drags in official samples, selection-neighborhood and hover emphasis, batched large-graph routing with a box-avoiding orthogonal router, and a virtualized object browser with match counts and highlights. |
+| 2.1.3 | System review round R4 (extraction, relation model and review) decisions: two-stage extraction with `extract_raw` before the prefetch boundary and serial `resolve`, rerunning `resolve` after a referenced entity is deleted, modality precedence `denied > suspected > planned > stated`, independent sources as `source_id`/`origin_key` connected components, blocking and advisory metadata diagnostics, source-granularity ISO dates with exclusive period ends and the 00:00 date-only display, inferred starts for retrospective end-only claims, object deletion busy only for entities while a chunk is processing with target-revision CAS, target-only undo CAS with server-computed `DecisionRecord.undo`, audited `patch_relation` and `delete_objects` decisions, non-material conflicts against manually refuted relations, `possible_duplicate_of`, and the F4 comparison, presets, consequence preview and immediate undo. |
+| 2.1.2 | System review round R3 (F1 intake) decisions: automatic resume after restart, `assessment_unavailable` instead of a T3 fallback on provider failure, explicit provider timeout and retries, reimport with corrected metadata, scanned-PDF rejection and the `pdf_image_only_pages` warning, the **导入托盘**, cancellation of queued sources and a narrower Rule 2A busy check, prefetch with serial publication and a process-wide provider concurrency limit, intake reason codes, converged source and draft statuses, image fallback encoding, server-side metadata rejection, expired-draft cleanup, `machine_text`, retention-aware delete preview, GB18030 text decoding, JSON body limits and the **信源等级** labels. |
+| 2.1.1 | System review rounds R1/R2 decisions: canvas skins (**画布底纹**) and the top-bar **外观** popover with `themeMode`, narrow-viewport breakpoints, mode capability matrix and terms, single **待复核** entry, shortcut table with `?` help, `CaseSummary` directory activity, `internal_error`, `network_error`, 422 and `stale_version` details, relaxed `move`/`anchor` layout checks, authoritative snapshot sources, SSE payload table and background-tab handling. |
+| 2.1.0 | Tri-state verification, unified source records, derived unsourced hypotheses and revision-consistent conflict materiality. |
+| 2.0.0 | Unified relations, immutable source observations, two review kinds, primitive-only extraction, atomic publication and absolute event time. |
+| 1.6.0 | Last v1 as-built specification. Documented the shipped workbench, auth, imports, editing and historical fixture modes. |
+| 1.0.0–1.5.3 | Initial scope and successive v1 architecture, provider and acceptance revisions. |

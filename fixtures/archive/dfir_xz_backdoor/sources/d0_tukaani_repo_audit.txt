@@ -1,0 +1,10 @@
+Tukaani Project / XZ Utils 代码仓库维护者权限与提交审计日志
+审计基准时间：2022-11-01T00:00:00Z
+日志来源：Tukaani Git 仓库提交签名与 GitHub 组织权限审计记录（T1）
+
+一、项目创立与核心维护者记录
+XZ Utils（包含核心压缩库 `liblzma`）由 Tukaani Project 开发维护，是各大 Linux 发行版广泛集成的基础无损数据压缩软件包。审计日志确认，Lasse Collin（拉塞·科林）自 2009 年起一直担任 XZ Utils 项目的核心创建者与主维护者（role: 主维护者），长期独立负责代码审查、签名与版本发布。
+
+二、Jia Tan（JiaT75）参与记录与维护权增补
+1. 2021 年末至 2022 年期间，GitHub 账号 Jia Tan（用户名 JiaT75）开始通过 xz-devel 邮件列表持续向 XZ Utils 提交补丁。
+2. 在邮件列表中多名账号对补丁合并进度的持续催促下，Lasse Collin 于 2022 年 11 月起逐步向 Jia Tan 开放 XZ Utils 仓库的共同维护权限，并于 2023 年初正式赋予 Jia Tan 在 Tukaani Project / XZ Utils 代码仓库的直接代码提交与版本发布权限，使 Jia Tan 成为 XZ Utils 的联合维护者（role: 联合维护者）。

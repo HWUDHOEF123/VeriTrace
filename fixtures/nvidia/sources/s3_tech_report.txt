@@ -1,0 +1,4 @@
+科技观察｜开源算力与英伟达董事会分歧
+2026年11月8日，知情人士称，英伟达首席独立董事 Arthur Vance 与 CEO Jensen Huang（黄仁勋）就开源算力生态及公司治理权发生分歧。黄仁勋主张维持 CUDA 的核心战略，Vance 则支持扩大开放合作。
+Nvidia（英伟达）开发并运营 NVIDIA CUDA development platform，该平台为开发者提供 GPU 计算工具。美国司法部反垄断局正在调查 Nvidia，也正在调查 NVIDIA CUDA development platform 的竞争影响。Mercer 是美国司法部反垄断局的特别顾问，参与该局的调查工作。UXL Foundation 挑战 NVIDIA CUDA development platform，希望推广开放计算标准。Google Cloud 是 UXL Foundation 的指导委员会成员，也是开放算力政策基金会的资助方。
+Mercer 曾担任开放算力政策基金会董事，任期从2023年11月1日起至2025年11月1日结束。该基金会与政府机构是不同组织。业内人士认为，这些公开的组织联系值得调查，但不应仅凭关系推定任何个人存在不当行为。

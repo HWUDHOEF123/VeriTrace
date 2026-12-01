@@ -1,0 +1,2392 @@
+{
+  "053e0e69-4cb3-53df-8e5d-5a23667b7d5b": {
+    "relation_id": "053e0e69-4cb3-53df-8e5d-5a23667b7d5b",
+    "evidences": [
+      {
+        "id": "64ceb640-2451-5df1-9136-a6d6c1c6b848",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "Google Cloud 是 UXL Foundation 的指导委员会成员，也是开放算力政策基金会的资助方。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "1fad0414-c7e2-45c3-b87e-90ef5eeeab45",
+        "raw_to_entity": "47c5662b-98cd-40c7-9696-c593e26e4680",
+        "statement": "Google Cloud 是 UXL Foundation 的指导委员会成员。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "指导委员会",
+          "开源算力",
+          "组织关系"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "0955bd8e-b412-57e3-bfb7-ec0e2269574a": {
+    "relation_id": "0955bd8e-b412-57e3-bfb7-ec0e2269574a",
+    "evidences": [
+      {
+        "id": "aa424e75-8950-5288-88d2-f3ad585115e8",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Morris Chang Exemplary Leadership Award; and honorary doctorate degrees from Taiwan’s National Chiao Tung University, National Taiwan University, Oregon State University, Hong Kong University of Science and Technology, and Linköping University.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "d01b7104-0274-44b7-b0ce-4946d8a75df3",
+        "statement": "Jensen Huang 获得香港科技大学（Hong Kong University of Science and Technology）的荣誉博士学位。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "荣誉博士",
+          "香港科技大学",
+          "学术荣誉"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "0c7a2e2c-b2fb-5d41-8405-1375b95b82dd": {
+    "relation_id": "0c7a2e2c-b2fb-5d41-8405-1375b95b82dd",
+    "evidences": [
+      {
+        "id": "b470d18b-a768-56f3-bf66-b4343714cd05",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:36d651d0286d37d1cbd08a2a85089a527eb2f2b84559d56cd7308357fe5130f3",
+        "episode_id": "5a0c1f49-8eb5-5b9a-a9cc-a38ce5c81036",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1795827600000,
+        "title": "财经快讯：董事会紧急召回黄仁勋",
+        "excerpt": "财经快讯｜英伟达董事会紧急召回黄仁勋",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "080cc4d5-d1e0-4c53-8fed-3abd1928e985",
+        "raw_to_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "statement": "英伟达董事会经紧急会议决定召回 Jensen Huang（黄仁勋），自2026年11月28日起重新担任 Nvidia CEO。",
+        "modality": "planned",
+        "asserted_by": "英伟达董事会",
+        "auto_tags": [
+          "人事任命",
+          "高管变动",
+          "紧急会议"
+        ],
+        "valid_at_ts": 1795795200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 334
+        }
+      }
+    ]
+  },
+  "112e81a4-be56-55a1-a762-6aa6524bf3c9": {
+    "relation_id": "112e81a4-be56-55a1-a762-6aa6524bf3c9",
+    "evidences": [
+      {
+        "id": "34b2c237-fcd6-5993-8b7e-46e3fdb62645",
+        "record_kind": "source_excerpt",
+        "source_id": "S6",
+        "origin_key": "origin:f535377695c0f2dcfbf22d696bf805c1bc8746bbbd5deeeba7a137a7181133a0",
+        "episode_id": "694cd77d-503f-55dc-ab4c-99cffe5198be",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1795953600000,
+        "title": "分析员笔记：回任后的治理与生态",
+        "excerpt": "分析员笔记｜2026年11月29日\n黄仁勋重返英伟达 CEO 后，董事会可能面临重组，CUDA 生态策略也可能进一步收紧，以恢复客户与核心工程团队的信心。这只是基于现有报道的推测，并非已证实的公司决定。应继续核对董事会公告、客户公开表态与后续产品政策，避免把可能性当作事实。还应区分董事会的人事安排与平台开放程度，两者可能同时变化，也可能并无直接因果关系。需要留意是否出现可追溯的独立来源，而不仅是匿名转述。",
+        "located": "none",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "分析员笔记推测，黄仁勋重返英伟达担任CEO（该说法仅为基于现有报道的推测，并非已证实的公司决定）",
+        "modality": "suspected",
+        "asserted_by": "分析员笔记",
+        "auto_tags": [
+          "黄仁勋",
+          "英伟达",
+          "CEO任职"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 204
+        }
+      }
+    ]
+  },
+  "13e6812e-5f89-5c29-ba92-829962b21a70": {
+    "relation_id": "13e6812e-5f89-5c29-ba92-829962b21a70",
+    "evidences": [
+      {
+        "id": "4bffcc42-a7e4-5e92-97b5-7b927f6fa849",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:36d651d0286d37d1cbd08a2a85089a527eb2f2b84559d56cd7308357fe5130f3",
+        "episode_id": "5a0c1f49-8eb5-5b9a-a9cc-a38ce5c81036",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1795827600000,
+        "title": "财经快讯：董事会紧急召回黄仁勋",
+        "excerpt": "Elena Vance 同日卸任 Nvidia CEO，交接立即生效。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "a7ca24c4-f879-49bd-bd7c-004bbb998973",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Elena Vance 于2026年11月28日卸任 Nvidia（英伟达）CEO，交接立即生效。",
+        "modality": "stated",
+        "asserted_by": "英伟达董事会",
+        "auto_tags": [
+          "卸任",
+          "高管变动"
+        ],
+        "valid_at_ts": 1795795200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 334
+        }
+      }
+    ]
+  },
+  "1613e10c-5e24-53f1-a84c-927e87f8bf8d": {
+    "relation_id": "1613e10c-5e24-53f1-a84c-927e87f8bf8d",
+    "evidences": [
+      {
+        "id": "937cf7a7-8708-595b-b2bf-b8da1764bd86",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:d18c0dad8910932ceaefd0e567cb8f046e35e379939cdcf4bcbafdc89b22022f",
+        "episode_id": "3981b191-7f86-527a-ad61-e88f99e2b2db",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1793499600000,
+        "title": "社交平台爆料：黄仁勋辞职传闻",
+        "excerpt": "画面描述：图片为一张社交媒体帖子截图，账号名为“Silicon Leak Watch”，用户名@SiliconLeakWatch，发布时间为2026-11-01 10:20。正文以中文称消息人士透露黄仁勋计划辞去英伟达CEO，原因是他与首席独立董事Arthur Vance在开源算力生态和治理权上的分歧加剧，最快将于11月中旬宣布。",
+        "located": "auto",
+        "image_id": "draft-2854f08682d8-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "28574120-c302-47e3-bb96-6409ed55f6dd",
+        "raw_to_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "statement": "Silicon Leak Watch 于2026-11-01 10:20发布帖子，援引消息人士称黄仁勋计划辞去英伟达CEO（suspected，asserted_by Silicon Leak Watch）",
+        "modality": "suspected",
+        "asserted_by": "Silicon Leak Watch",
+        "auto_tags": [
+          "社交媒体帖子",
+          "消息人士",
+          "传闻"
+        ],
+        "valid_at_ts": 1793499600000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 370
+        }
+      }
+    ]
+  },
+  "1dde8d6b-2c4a-53e7-967a-6fb65b54af3d": {
+    "relation_id": "1dde8d6b-2c4a-53e7-967a-6fb65b54af3d",
+    "evidences": [
+      {
+        "id": "682b5844-e197-57c0-a9f2-b5010837510f",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "origin:8d4321d936320802386311d254c4af52951abb880b47fb077edf3d89c150b289",
+        "episode_id": "2723b07d-f689-540f-a226-89cd5def52bd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1794672000000,
+        "title": "财经快讯：CEO 正式交接",
+        "excerpt": "2026年11月15日，英伟达发布官方公告：自2026年11月15日零时起，Jensen Huang（黄仁勋）正式卸任 Nvidia（英伟达）首席执行官，不再担任公司 CEO，转任首席架构师。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "statement": "Nvidia 于2026年11月15日发布官方公告，宣布 Jensen Huang（黄仁勋）卸任首席执行官并转任首席架构师。",
+        "modality": "stated",
+        "asserted_by": "Nvidia",
+        "auto_tags": [
+          "官方公告",
+          "高管交接",
+          "卸任"
+        ],
+        "valid_at_ts": 1794672000000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 337
+        }
+      }
+    ]
+  },
+  "2270aacf-1294-57fa-8f6e-6c4b37ef3f53": {
+    "relation_id": "2270aacf-1294-57fa-8f6e-6c4b37ef3f53",
+    "evidences": [
+      {
+        "id": "852edd66-0c9e-549f-b5ea-de73c2831631",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:36d651d0286d37d1cbd08a2a85089a527eb2f2b84559d56cd7308357fe5130f3",
+        "episode_id": "5a0c1f49-8eb5-5b9a-a9cc-a38ce5c81036",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1795827600000,
+        "title": "财经快讯：董事会紧急召回黄仁勋",
+        "excerpt": "财经快讯｜英伟达董事会紧急召回黄仁勋",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "080cc4d5-d1e0-4c53-8fed-3abd1928e985",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "英伟达董事会于2026年11月28日发布声明，宣布召回黄仁勋重新担任 Nvidia CEO，并称将另行公布后续治理安排。",
+        "modality": "stated",
+        "asserted_by": "英伟达董事会",
+        "auto_tags": [
+          "董事会声明",
+          "公司治理"
+        ],
+        "valid_at_ts": 1795795200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 334
+        }
+      }
+    ]
+  },
+  "22741f2f-c257-5d69-afa0-4ce74adea421": {
+    "relation_id": "22741f2f-c257-5d69-afa0-4ce74adea421",
+    "evidences": [
+      {
+        "id": "6716b6c2-235a-5367-bc61-e1264af8a30f",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "Mercer 曾担任开放算力政策基金会董事，任期从2023年11月1日起至2025年11月1日结束。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "4ad11127-7db6-4437-8d5f-93f97cbc8ae7",
+        "raw_to_entity": "415f7466-8fb3-436d-8f89-929f1b47dc47",
+        "statement": "Mercer 曾担任开放算力政策基金会董事，任期从2023年11月1日起至2025年11月1日结束。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "董事任期",
+          "基金会",
+          "人事"
+        ],
+        "valid_at_ts": 1698768000000,
+        "invalid_at_ts": 1761926400000,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "2320e226-4d54-53e2-9cb2-12cf85e05bec": {
+    "relation_id": "2320e226-4d54-53e2-9cb2-12cf85e05bec",
+    "evidences": [
+      {
+        "id": "22bbf15a-3185-5029-a9b5-aa0a967b302a",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Jensen Huang founded NVIDIA in 1993 and serves as president, chief executive officer, and a member of the board of directors.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "c478e0fb-2139-43cd-86a4-d4248795e21c",
+        "statement": "Jensen Huang 被《经济学人》（The Economist）评为世界最佳 CEO。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "最佳CEO",
+          "经济学人",
+          "评选"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "26861900-6462-5527-8feb-3a857392c81e": {
+    "relation_id": "26861900-6462-5527-8feb-3a857392c81e",
+    "evidences": [
+      {
+        "id": "1424e0e5-6f20-5cc6-a407-2ce304d0009f",
+        "record_kind": "source_excerpt",
+        "source_id": "S2",
+        "origin_key": "origin:7fd4d80a736f77db78b8aac42d2b64fdc477ebde99e74d13eee55917c35b99ea",
+        "episode_id": "a1d237f0-e88c-5698-9d4d-f975eaf603d6",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1793667600000,
+        "title": "财经快讯：英伟达否认辞职传闻",
+        "excerpt": "2026年11月3日，英伟达官方 X 账号发布声明，回应近日流传的管理层变动消息。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "222c9b08-40de-457b-829e-71ee6642b274",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "英伟达官方 X 账号于2026年11月3日发布声明，回应近日流传的管理层变动消息。",
+        "modality": "stated",
+        "asserted_by": "英伟达官方 X 账号",
+        "auto_tags": [
+          "官方声明",
+          "社交媒体",
+          "管理层变动"
+        ],
+        "valid_at_ts": 1793635200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 257
+        }
+      }
+    ]
+  },
+  "26c89484-5585-5f0e-b201-4a100202fd2e": {
+    "relation_id": "26c89484-5585-5f0e-b201-4a100202fd2e",
+    "evidences": [
+      {
+        "id": "208006f4-839a-5c9c-a309-fd2cb5071cfd",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Since its founding, NVIDIA has pioneered accelerated computing.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "5ddfaf31-6597-4228-87f6-f1b4361623d1",
+        "statement": "NVIDIA 自成立以来一直引领加速计算的发展。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "加速计算",
+          "行业引领"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "274a3ddd-2849-577c-bb3a-83e79b572834": {
+    "relation_id": "274a3ddd-2849-577c-bb3a-83e79b572834",
+    "evidences": [
+      {
+        "id": "d7b34ede-cd7c-5cce-83b4-45560bef2bf7",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "美国司法部反垄断局正在调查 Nvidia，也正在调查 NVIDIA CUDA development platform 的竞争影响。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "f638f174-fcfc-4150-87e4-aa3001f37e70",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "美国司法部反垄断局正在调查 Nvidia（英伟达）。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "反垄断调查",
+          "美国司法部",
+          "英伟达"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "2812adbc-e9f1-54f8-9183-969748c5b8fa": {
+    "relation_id": "2812adbc-e9f1-54f8-9183-969748c5b8fa",
+    "evidences": [
+      {
+        "id": "8f03be03-2bc6-5046-a996-85de5b6af9c7",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:d18c0dad8910932ceaefd0e567cb8f046e35e379939cdcf4bcbafdc89b22022f",
+        "episode_id": "3981b191-7f86-527a-ad61-e88f99e2b2db",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1793499600000,
+        "title": "社交平台爆料：黄仁勋辞职传闻",
+        "excerpt": "正文以中文称消息人士透露黄仁勋计划辞去英伟达CEO，原因是他与首席独立董事Arthur Vance在开源算力生态和治理权上的分歧加剧，最快将于11月中旬宣布。",
+        "located": "auto",
+        "image_id": "draft-2854f08682d8-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "084b5c2c-95d1-4877-ae40-5cb8a14a194d",
+        "statement": "据Silicon Leak Watch援引消息人士称，黄仁勋与Arthur Vance在开源算力生态问题上存在分歧（suspected，asserted_by Silicon Leak Watch）",
+        "modality": "suspected",
+        "asserted_by": "Silicon Leak Watch",
+        "auto_tags": [
+          "开源算力生态",
+          "意见分歧",
+          "传闻"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 370
+        }
+      }
+    ]
+  },
+  "2d0be691-8ca9-58f3-9dca-c56cd48248d8": {
+    "relation_id": "2d0be691-8ca9-58f3-9dca-c56cd48248d8",
+    "evidences": [
+      {
+        "id": "984756ac-02c8-5d83-bbbb-13d08bb1f86f",
+        "record_kind": "source_excerpt",
+        "source_id": "S2",
+        "origin_key": "origin:60094bcf5292c4909fadae86326885f8fd6e13098a702e4d760e091e0ccab8b4",
+        "episode_id": "a1d237f0-e88c-5698-9d4d-f975eaf603d6",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1793667600000,
+        "title": "财经快讯：英伟达否认辞职传闻",
+        "excerpt": "2026年11月3日，英伟达官方 X 账号发布声明，回应近日流传的管理层变动消息。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "6c9a3bdb-db61-4d31-810f-9c5bdeb475c9",
+        "statement": "英伟达声明称管理团队将继续执行既定战略。",
+        "modality": "stated",
+        "asserted_by": "英伟达",
+        "auto_tags": [
+          "既定战略",
+          "管理团队"
+        ],
+        "valid_at_ts": 1793635200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 257
+        }
+      }
+    ]
+  },
+  "307967b3-dc0f-5b5e-bfc3-89135d4f9f71": {
+    "relation_id": "307967b3-dc0f-5b5e-bfc3-89135d4f9f71",
+    "evidences": [
+      {
+        "id": "c7433588-2cbf-50e2-b8fb-a44eb4fb5caf",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Jensen Huang founded NVIDIA in 1993 and serves as president, chief executive officer, and a member of the board of directors.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "4b211dda-9515-42ac-9309-715db5e09a09",
+        "statement": "Jensen Huang 入选《时代》（TIME）杂志百位最具影响力人物。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "时代百人",
+          "影响力"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "32d2f8df-a00f-505f-8081-a611ef7747b4": {
+    "relation_id": "32d2f8df-a00f-505f-8081-a611ef7747b4",
+    "evidences": [
+      {
+        "id": "bd4426bc-5201-57cf-bc35-9ee489e4f61e",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Jensen Huang founded NVIDIA in 1993 and serves as president, chief executive officer, and a member of the board of directors.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "a3b01568-804f-474a-a08a-ae201c0178fe",
+        "statement": "Jensen Huang 是 Robert N. Noyce Award 的获得者。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "获奖"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "348423e8-4b6f-5be6-bfb5-a54952a5e878": {
+    "relation_id": "348423e8-4b6f-5be6-bfb5-a54952a5e878",
+    "evidences": [
+      {
+        "id": "271d53bd-ef4d-5476-a45c-bb5d08bc4c3c",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:36d651d0286d37d1cbd08a2a85089a527eb2f2b84559d56cd7308357fe5130f3",
+        "episode_id": "5a0c1f49-8eb5-5b9a-a9cc-a38ce5c81036",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1795827600000,
+        "title": "财经快讯：董事会紧急召回黄仁勋",
+        "excerpt": "声明没有宣布开放 CUDA 的具体计划。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "fea636df-d4a7-4919-a908-13308260bb3e",
+        "statement": "英伟达董事会的声明没有宣布开放 CUDA 的具体计划。",
+        "modality": "denied",
+        "asserted_by": "英伟达董事会",
+        "auto_tags": [
+          "开源计划"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 334
+        }
+      }
+    ]
+  },
+  "3819c6b1-861c-552b-b422-29af452cca33": {
+    "relation_id": "3819c6b1-861c-552b-b422-29af452cca33",
+    "evidences": [
+      {
+        "id": "030e2eff-a636-546f-a80f-f8876b14ba04",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Jensen Huang founded NVIDIA in 1993 and serves as president, chief executive officer, and a member of the board of directors.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "9f85dc2b-2303-48db-b4f5-6814a4e6176b",
+        "statement": "Jensen Huang 是 Dr. Morris Chang Exemplary Leadership Award 的获得者。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "获奖"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "3c248d43-8104-5069-8fde-fd6b1d50b72d": {
+    "relation_id": "3c248d43-8104-5069-8fde-fd6b1d50b72d",
+    "evidences": [
+      {
+        "id": "8c6556e1-6f2a-5b5a-b662-116a1954ccb6",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "Mercer 是美国司法部反垄断局的特别顾问，参与该局的调查工作。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "4ad11127-7db6-4437-8d5f-93f97cbc8ae7",
+        "raw_to_entity": "f638f174-fcfc-4150-87e4-aa3001f37e70",
+        "statement": "Mercer 是美国司法部反垄断局的特别顾问，参与该局的调查工作。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "特别顾问",
+          "反垄断局",
+          "调查参与"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "3e0785be-fc84-5669-81d8-146e7fd8ab3f": {
+    "relation_id": "3e0785be-fc84-5669-81d8-146e7fd8ab3f",
+    "evidences": [
+      {
+        "id": "df9e2e73-6dd5-5aeb-9a09-c8bc613e97fd",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Since its founding, NVIDIA has pioneered accelerated computing. The company’s invention of the GPU in 1999 sparked the growth of the PC gaming market, redefined computer graphics, and ignited the era of modern AI.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "2a08b442-66ce-47f9-8060-0604407cdea7",
+        "statement": "NVIDIA 于1999年发明了 GPU。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "GPU发明",
+          "1999年",
+          "技术创新"
+        ],
+        "valid_at_ts": 915120000000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "3e2df599-6b4b-5aec-baca-956c2b4dbe4a": {
+    "relation_id": "3e2df599-6b4b-5aec-baca-956c2b4dbe4a",
+    "evidences": [
+      {
+        "id": "c9151bae-c5a1-51cc-8293-2ed594704afe",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Huang has been elected to the National Academy of Engineering and in 2026 was appointed to the President’s Council of Advisors on Science and Technology.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "677229ce-457b-4225-8755-6d7edba474cb",
+        "statement": "Jensen Huang 于2026年被任命为总统科技顾问委员会（President’s Council of Advisors on Science and Technology）成员。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "政府科技顾问",
+          "任命",
+          "2026年"
+        ],
+        "valid_at_ts": 1767196800000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "3fa93d37-9429-52d2-bbc3-0ccce476678c": {
+    "relation_id": "3fa93d37-9429-52d2-bbc3-0ccce476678c",
+    "evidences": [
+      {
+        "id": "0f4d1a28-d139-523a-8d9d-b48e0b6b82b7",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "He holds a BSEE degree from Oregon State University and an MSEE degree from Stanford University.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "d936521c-1bf2-41c6-9be5-1d0e23f343eb",
+        "statement": "Jensen Huang 拥有俄勒冈州立大学（Oregon State University）的电子工程学士（BSEE）学位。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "教育背景",
+          "电子工程",
+          "学士学位"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "4e39976d-349c-5736-b67a-cca772678258": {
+    "relation_id": "4e39976d-349c-5736-b67a-cca772678258",
+    "evidences": [
+      {
+        "id": "7b7021a7-bfaf-518e-8745-c465a3c534f4",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "He has been named the world’s best CEO by Fortune, the Economist, and Brand Finance, as well as one of TIME magazine’s 100 most influential people.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "becb5ec4-70ba-4207-8e40-a3077e20d9aa",
+        "statement": "Jensen Huang 被 Brand Finance 评为世界最佳 CEO。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "最佳CEO",
+          "评选"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "567f9202-091d-5d7b-973b-ff5d424fc129": {
+    "relation_id": "567f9202-091d-5d7b-973b-ff5d424fc129",
+    "evidences": [
+      {
+        "id": "7fdc85a2-74f7-5aec-9009-e8de8908d648",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Noyce Award; the IEEE Founder’s Medal; the Dr.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "06adbd56-1ea9-4565-99c0-4b4cd0823f76",
+        "statement": "Jensen Huang 是 IEEE Founder’s Medal 的获得者。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "获奖"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "5736341d-13a8-5dc5-81ab-f22729293b8d": {
+    "relation_id": "5736341d-13a8-5dc5-81ab-f22729293b8d",
+    "evidences": [
+      {
+        "id": "eeeb9e29-0e5b-52a5-8f70-cd879060dc00",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Jensen Huang founded NVIDIA in 1993 and serves as president, chief executive officer, and a member of the board of directors.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Jensen Huang 是 NVIDIA 董事会成员。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "董事会",
+          "董事任职"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "58c9574a-af3d-5d40-82c2-847abca37a3a": {
+    "relation_id": "58c9574a-af3d-5d40-82c2-847abca37a3a",
+    "evidences": [
+      {
+        "id": "7f3b5a9b-bead-5877-a710-ed28dd2dae45",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "origin:8d4321d936320802386311d254c4af52951abb880b47fb077edf3d89c150b289",
+        "episode_id": "2723b07d-f689-540f-a226-89cd5def52bd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1794672000000,
+        "title": "财经快讯：CEO 正式交接",
+        "excerpt": "2026年11月15日，英伟达发布官方公告：自2026年11月15日零时起，Jensen Huang（黄仁勋）正式卸任 Nvidia（英伟达）首席执行官，不再担任公司 CEO，转任首席架构师。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Jensen Huang（黄仁勋）自1993年创立 Nvidia 起担任公司首席执行官，直至2026年11月15日零时正式卸任。",
+        "modality": "stated",
+        "asserted_by": "Nvidia",
+        "auto_tags": [
+          "高管交接",
+          "首席执行官",
+          "任期结束"
+        ],
+        "valid_at_ts": 725817600000,
+        "invalid_at_ts": 1794672000000,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 337
+        }
+      }
+    ]
+  },
+  "5ec4e812-a75a-51d0-a32d-db05206107b4": {
+    "relation_id": "5ec4e812-a75a-51d0-a32d-db05206107b4",
+    "evidences": [
+      {
+        "id": "784bf4a8-60e7-5f4d-9166-8d0675e17390",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:36d651d0286d37d1cbd08a2a85089a527eb2f2b84559d56cd7308357fe5130f3",
+        "episode_id": "5a0c1f49-8eb5-5b9a-a9cc-a38ce5c81036",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1795827600000,
+        "title": "财经快讯：董事会紧急召回黄仁勋",
+        "excerpt": "Elena Vance 同日卸任 Nvidia CEO，交接立即生效。董事会称，黄仁勋将带领管理团队稳定客户关系和产品路线，公司将另行公布后续治理安排。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "英伟达董事会称，黄仁勋将带领 Nvidia 管理团队稳定客户关系和产品路线。",
+        "modality": "planned",
+        "asserted_by": "英伟达董事会",
+        "auto_tags": [
+          "管理团队",
+          "客户关系",
+          "产品路线"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 334
+        }
+      }
+    ]
+  },
+  "5f459a2e-d17d-52ab-87d9-02bbf5c1275b": {
+    "relation_id": "5f459a2e-d17d-52ab-87d9-02bbf5c1275b",
+    "evidences": [
+      {
+        "id": "b111f39d-714a-5cb8-adb3-a2daa9d55f60",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "黄仁勋主张维持 CUDA 的核心战略，Vance 则支持扩大开放合作。\nNvidia（英伟达）开发并运营 NVIDIA CUDA development platform，该平台为开发者提供 GPU 计算工具。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Jensen Huang（黄仁勋）担任 Nvidia（英伟达）CEO，并主张维持 CUDA 的核心战略。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "英伟达",
+          "CUDA战略",
+          "高管任职"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      },
+      {
+        "id": "f2e4d7c7-dbde-5065-b1cc-6f3c484818bf",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Jensen Huang founded NVIDIA in 1993 and serves as president, chief executive officer, and a member of the board of directors.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Jensen Huang 担任 NVIDIA 的首席执行官（CEO）。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "首席执行官",
+          "高管任职"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "669d8c07-1a46-5c3c-a4be-93d43c7a12a3": {
+    "relation_id": "669d8c07-1a46-5c3c-a4be-93d43c7a12a3",
+    "evidences": [
+      {
+        "id": "96916aa7-12b9-5785-80e6-b185c073163f",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "Mercer 曾担任开放算力政策基金会董事，任期从2023年11月1日起至2025年11月1日结束。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "415f7466-8fb3-436d-8f89-929f1b47dc47",
+        "raw_to_entity": "f638f174-fcfc-4150-87e4-aa3001f37e70",
+        "statement": "开放算力政策基金会与政府机构（如美国司法部反垄断局）是不同组织。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "组织区分",
+          "政府机构",
+          "反垄断"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "6bb9cb27-0354-5de5-b1b5-f6f60b92d85e": {
+    "relation_id": "6bb9cb27-0354-5de5-b1b5-f6f60b92d85e",
+    "evidences": [
+      {
+        "id": "f71fcbee-2ed6-590c-b8b5-9cb85270c9a5",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Morris Chang Exemplary Leadership Award; and honorary doctorate degrees from Taiwan’s National Chiao Tung University, National Taiwan University, Oregon State University, Hong Kong University of Science and Technology, and Linköping University.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "629f9ee4-fa83-4196-9a31-18b024ba4bcd",
+        "statement": "Jensen Huang 获得林雪平大学（Linköping University）的荣誉博士学位。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "荣誉博士",
+          "林雪平大学",
+          "学术荣誉"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "74c7f65c-cdaa-57d0-8fe1-c9943c1b0a4f": {
+    "relation_id": "74c7f65c-cdaa-57d0-8fe1-c9943c1b0a4f",
+    "evidences": [
+      {
+        "id": "39eeb75e-a6ae-5b3d-b9cf-92f371c01197",
+        "record_kind": "source_excerpt",
+        "source_id": "S2",
+        "origin_key": "origin:60094bcf5292c4909fadae86326885f8fd6e13098a702e4d760e091e0ccab8b4",
+        "episode_id": "a1d237f0-e88c-5698-9d4d-f975eaf603d6",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1793667600000,
+        "title": "财经快讯：英伟达否认辞职传闻",
+        "excerpt": "财经快讯｜英伟达否认 CEO 辞职传闻",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "080cc4d5-d1e0-4c53-8fed-3abd1928e985",
+        "statement": "英伟达未就董事会内部讨论发表评论，声明也没有证实任何接班安排。",
+        "modality": "denied",
+        "asserted_by": "英伟达",
+        "auto_tags": [
+          "董事会讨论",
+          "接班安排",
+          "未证实"
+        ],
+        "valid_at_ts": 1793635200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 257
+        }
+      }
+    ]
+  },
+  "7990b04f-f98d-5d6b-adb2-ca93f82246ef": {
+    "relation_id": "7990b04f-f98d-5d6b-adb2-ca93f82246ef",
+    "evidences": [
+      {
+        "id": "530f65de-ea59-5b1e-9c18-248eacda0d7e",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "He has been named the world’s best CEO by Fortune, the Economist, and Brand Finance, as well as one of TIME magazine’s 100 most influential people.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "df51ec00-5834-41b3-bf7e-685cca57cf01",
+        "statement": "Jensen Huang 被《财富》（Fortune）评为世界最佳 CEO。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "最佳CEO",
+          "财富",
+          "评选"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "7ca7a9af-6141-5598-a0c3-22d8733dcddd": {
+    "relation_id": "7ca7a9af-6141-5598-a0c3-22d8733dcddd",
+    "evidences": [
+      {
+        "id": "7b3a4e1e-75cc-517c-9d0d-d31bcb671250",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Morris Chang Exemplary Leadership Award; and honorary doctorate degrees from Taiwan’s National Chiao Tung University, National Taiwan University, Oregon State University, Hong Kong University of Science and Technology, and Linköping University.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "10fa66b6-f110-4ef4-adff-94b9c84017ae",
+        "statement": "Jensen Huang 获得台湾国立交通大学（National Chiao Tung University）的荣誉博士学位。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "荣誉博士学位",
+          "国立交通大学"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "81904bc9-d136-5821-9438-16fb207996c0": {
+    "relation_id": "81904bc9-d136-5821-9438-16fb207996c0",
+    "evidences": [
+      {
+        "id": "fea94aaa-573f-5ff0-a9ac-df9498b2cdab",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "origin:3436028990ff47519aef3d83df0a243639b614dccd363546479c3e3ab4b1ed1f",
+        "episode_id": "2723b07d-f689-540f-a226-89cd5def52bd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1794672000000,
+        "title": "财经快讯：CEO 正式交接",
+        "excerpt": "董事会同时任命 Elena Vance 接任 Nvidia CEO，任命同日生效。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "a7ca24c4-f879-49bd-bd7c-004bbb998973",
+        "statement": "Nvidia 董事会批准并任命 Elena Vance 担任 Nvidia 首席执行官，任命于2026年11月15日同日生效。",
+        "modality": "planned",
+        "asserted_by": "Nvidia 董事会",
+        "auto_tags": [
+          "高管任命",
+          "董事会批准",
+          "首席执行官"
+        ],
+        "valid_at_ts": 1794672000000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 337
+        }
+      }
+    ]
+  },
+  "82721150-66e1-560e-af7a-1a1c55d46bde": {
+    "relation_id": "82721150-66e1-560e-af7a-1a1c55d46bde",
+    "evidences": [
+      {
+        "id": "781bb60a-9eb3-5d40-bb1e-adc35c926905",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "He holds a BSEE degree from Oregon State University and an MSEE degree from Stanford University.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "c9eda7dd-52d9-47ac-b10b-a09e795932c0",
+        "statement": "Jensen Huang 拥有斯坦福大学（Stanford University）的电子工程硕士（MSEE）学位。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "教育背景",
+          "电子工程",
+          "硕士学位"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "852c3e00-1450-58e1-a49d-a6d7dca96d8f": {
+    "relation_id": "852c3e00-1450-58e1-a49d-a6d7dca96d8f",
+    "evidences": [
+      {
+        "id": "a713d91c-cf22-5fd9-a989-92a303b734bb",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "He is a recipient of the Semiconductor Industry Association’s highest honor, the Robert N.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "7d3022cd-9e8a-4896-bcfa-f21775873d52",
+        "statement": "Jensen Huang 获得美国半导体行业协会（Semiconductor Industry Association）的最高荣誉 Robert N. Noyce Award。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "半导体行业协会",
+          "最高荣誉",
+          "获奖"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "85a5df2c-2d34-548f-9373-84e08ef7c68f": {
+    "relation_id": "85a5df2c-2d34-548f-9373-84e08ef7c68f",
+    "evidences": [
+      {
+        "id": "a093959b-d632-58fa-ba58-49a4e80f3f08",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:36d651d0286d37d1cbd08a2a85089a527eb2f2b84559d56cd7308357fe5130f3",
+        "episode_id": "5a0c1f49-8eb5-5b9a-a9cc-a38ce5c81036",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1795827600000,
+        "title": "财经快讯：董事会紧急召回黄仁勋",
+        "excerpt": "经紧急会议，董事会决定召回 Jensen Huang（黄仁勋），自2026年11月28日起重新担任 Nvidia（英伟达）CEO。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Jensen Huang（黄仁勋）自2026年11月28日起重新担任 Nvidia（英伟达）CEO。",
+        "modality": "stated",
+        "asserted_by": "英伟达董事会",
+        "auto_tags": [
+          "人事任命",
+          "高管变动"
+        ],
+        "valid_at_ts": 1795795200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 334
+        }
+      }
+    ]
+  },
+  "873ae9e6-2653-57a8-b5ad-6545fe5f40b3": {
+    "relation_id": "873ae9e6-2653-57a8-b5ad-6545fe5f40b3",
+    "evidences": [
+      {
+        "id": "28444441-9984-5b78-bbcc-8d04c49cb04a",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "2026年11月8日，知情人士称，英伟达首席独立董事 Arthur Vance 与 CEO Jensen Huang（黄仁勋）就开源算力生态及公司治理权发生分歧。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "0eec2a00-8c6c-4ca6-baf4-9596bac92be8",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Arthur Vance 担任 Nvidia（英伟达）首席独立董事，并支持扩大开放合作。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "英伟达",
+          "首席独立董事",
+          "开放合作"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      },
+      {
+        "id": "83518d72-b5e9-5729-9da4-664461b105f0",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "unknown",
+        "episode_id": "3981b191-7f86-527a-ad61-e88f99e2b2db",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1793499600000,
+        "title": "社交平台爆料：黄仁勋辞职传闻",
+        "excerpt": "正文以中文称消息人士透露黄仁勋计划辞去英伟达CEO，原因是他与首席独立董事Arthur Vance在开源算力生态和治理权上的分歧加剧，最快将于11月中旬宣布。",
+        "located": "auto",
+        "image_id": "draft-2854f08682d8-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "0eec2a00-8c6c-4ca6-baf4-9596bac92be8",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Arthur Vance被描述为英伟达的首席独立董事",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "首席独立董事",
+          "英伟达",
+          "职务"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 370
+        }
+      }
+    ]
+  },
+  "8a339d91-1887-5485-a56c-04aeee5ed74b": {
+    "relation_id": "8a339d91-1887-5485-a56c-04aeee5ed74b",
+    "evidences": [
+      {
+        "id": "250177d3-274e-557f-957f-e2f09125ef73",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "origin:3436028990ff47519aef3d83df0a243639b614dccd363546479c3e3ab4b1ed1f",
+        "episode_id": "2723b07d-f689-540f-a226-89cd5def52bd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1794672000000,
+        "title": "财经快讯：CEO 正式交接",
+        "excerpt": "董事会同时任命 Elena Vance 接任 Nvidia CEO，任命同日生效。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "a7ca24c4-f879-49bd-bd7c-004bbb998973",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Nvidia 董事会任命 Elena Vance 接任 Nvidia 首席执行官，任命自2026年11月15日生效，负责公司运营与战略执行。",
+        "modality": "planned",
+        "asserted_by": "Nvidia 董事会",
+        "auto_tags": [
+          "高管任命",
+          "首席执行官",
+          "董事会"
+        ],
+        "valid_at_ts": 1794672000000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 337
+        }
+      }
+    ]
+  },
+  "8d96e663-4ae8-58b0-98b5-0e116b9dde2a": {
+    "relation_id": "8d96e663-4ae8-58b0-98b5-0e116b9dde2a",
+    "evidences": [
+      {
+        "id": "52624cbf-f0e0-56a7-a89f-388b8f8d882c",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Prior to founding NVIDIA, Huang worked at LSI Logic and Advanced Micro Devices.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8658bc02-f34c-462a-81d3-fab45a81413f",
+        "statement": "在创立 NVIDIA 之前，Jensen Huang 曾在 LSI Logic 工作。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "任职经历",
+          "NVIDIA创立前"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "8df54c10-07df-5208-9466-8673b8730c98": {
+    "relation_id": "8df54c10-07df-5208-9466-8673b8730c98",
+    "evidences": [
+      {
+        "id": "87c711e9-8762-5e42-8304-eeef942a7b6b",
+        "record_kind": "source_excerpt",
+        "source_id": "S6",
+        "origin_key": "origin:f535377695c0f2dcfbf22d696bf805c1bc8746bbbd5deeeba7a137a7181133a0",
+        "episode_id": "694cd77d-503f-55dc-ab4c-99cffe5198be",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1795953600000,
+        "title": "分析员笔记：回任后的治理与生态",
+        "excerpt": "分析员笔记｜2026年11月29日\n黄仁勋重返英伟达 CEO 后，董事会可能面临重组，CUDA 生态策略也可能进一步收紧，以恢复客户与核心工程团队的信心。这只是基于现有报道的推测，并非已证实的公司决定。应继续核对董事会公告、客户公开表态与后续产品政策，避免把可能性当作事实。还应区分董事会的人事安排与平台开放程度，两者可能同时变化，也可能并无直接因果关系。需要留意是否出现可追溯的独立来源，而不仅是匿名转述。",
+        "located": "none",
+        "synthetic": true,
+        "raw_from_entity": "7f105ab9-3208-4e6d-a309-09fac2e4edeb",
+        "raw_to_entity": "fea636df-d4a7-4919-a908-13308260bb3e",
+        "statement": "分析员笔记推测，CUDA 生态策略可能进一步收紧，以恢复客户与核心工程团队的信心（仅为推测，并非已证实的公司决定）",
+        "modality": "suspected",
+        "asserted_by": "分析员笔记",
+        "auto_tags": [
+          "CUDA生态",
+          "策略收紧",
+          "客户信心"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 204
+        }
+      }
+    ]
+  },
+  "8f6da288-2bdd-5854-bc1a-5ac8465ee9e2": {
+    "relation_id": "8f6da288-2bdd-5854-bc1a-5ac8465ee9e2",
+    "evidences": [
+      {
+        "id": "33de050f-2aad-5195-8645-d7b5ff47b841",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "origin:8d4321d936320802386311d254c4af52951abb880b47fb077edf3d89c150b289",
+        "episode_id": "2723b07d-f689-540f-a226-89cd5def52bd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1794672000000,
+        "title": "财经快讯：CEO 正式交接",
+        "excerpt": "2026年11月15日，英伟达发布官方公告：自2026年11月15日零时起，Jensen Huang（黄仁勋）正式卸任 Nvidia（英伟达）首席执行官，不再担任公司 CEO，转任首席架构师。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Jensen Huang（黄仁勋）卸任 Nvidia 首席执行官后，自2026年11月15日零时起转任 Nvidia 首席架构师，继续指导核心技术架构。",
+        "modality": "planned",
+        "asserted_by": "Nvidia",
+        "auto_tags": [
+          "高管交接",
+          "首席架构师",
+          "转任"
+        ],
+        "valid_at_ts": 1794672000000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 337
+        }
+      }
+    ]
+  },
+  "96fcce17-206f-5284-90a3-89f919348240": {
+    "relation_id": "96fcce17-206f-5284-90a3-89f919348240",
+    "evidences": [
+      {
+        "id": "9c319230-2242-5519-9f2e-1da908b4f367",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "NVIDIA is now driving the platform shift of accelerated computing and generative AI, transforming the world's largest industries and profoundly impacting society.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "04081672-17ca-4217-b2ad-a0efbc91a3aa",
+        "statement": "NVIDIA 正在推动加速计算与生成式 AI 的平台转型。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "生成式AI",
+          "平台转型"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "9866bf86-ffb6-583f-bc1c-1fd08078177b": {
+    "relation_id": "9866bf86-ffb6-583f-bc1c-1fd08078177b",
+    "evidences": [
+      {
+        "id": "b76f9e9c-2c18-5b2e-ad27-a3736005886d",
+        "record_kind": "source_excerpt",
+        "source_id": "S2",
+        "origin_key": "origin:60094bcf5292c4909fadae86326885f8fd6e13098a702e4d760e091e0ccab8b4",
+        "episode_id": "a1d237f0-e88c-5698-9d4d-f975eaf603d6",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1793667600000,
+        "title": "财经快讯：英伟达否认辞职传闻",
+        "excerpt": "2026年11月3日，英伟达官方 X 账号发布声明，回应近日流传的管理层变动消息。公司发言人表示：“黄仁勋没有辞任 CEO 的计划，相关传闻毫无根据。”",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "statement": "英伟达官方声明否认黄仁勋辞任CEO的传闻，称相关传闻毫无根据，黄仁勋没有辞任CEO的计划。",
+        "modality": "denied",
+        "asserted_by": "英伟达",
+        "auto_tags": [
+          "CEO辞职传闻",
+          "官方否认",
+          "管理层变动"
+        ],
+        "valid_at_ts": 1793635200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 257
+        }
+      }
+    ]
+  },
+  "9bd345a7-fb24-539a-9e8f-15855f30c5ab": {
+    "relation_id": "9bd345a7-fb24-539a-9e8f-15855f30c5ab",
+    "evidences": [
+      {
+        "id": "e0d4e50c-b311-501b-b3ab-c47aec615dde",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Jensen Huang founded NVIDIA in 1993 and serves as president, chief executive officer, and a member of the board of directors.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Jensen Huang 于1993年创立了 NVIDIA。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "创始人",
+          "公司创立",
+          "1993年"
+        ],
+        "valid_at_ts": 725817600000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "a14911ab-d8ab-5688-9f4d-10d5d984c233": {
+    "relation_id": "a14911ab-d8ab-5688-9f4d-10d5d984c233",
+    "evidences": [
+      {
+        "id": "a97fb9e1-60bb-5340-b9d1-582e91bf2e88",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "origin:8d4321d936320802386311d254c4af52951abb880b47fb077edf3d89c150b289",
+        "episode_id": "2723b07d-f689-540f-a226-89cd5def52bd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1794672000000,
+        "title": "财经快讯：CEO 正式交接",
+        "excerpt": "董事会同时任命 Elena Vance 接任 Nvidia CEO，任命同日生效。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "a7ca24c4-f879-49bd-bd7c-004bbb998973",
+        "statement": "Nvidia 于2026年11月15日发布官方公告，宣布董事会任命 Elena Vance 接任公司首席执行官。",
+        "modality": "stated",
+        "asserted_by": "Nvidia",
+        "auto_tags": [
+          "官方公告",
+          "高管任命",
+          "首席执行官"
+        ],
+        "valid_at_ts": 1794672000000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 337
+        }
+      }
+    ]
+  },
+  "a47f4ecf-b02c-54b5-b351-33259b931417": {
+    "relation_id": "a47f4ecf-b02c-54b5-b351-33259b931417",
+    "evidences": [
+      {
+        "id": "bcb9afd7-90bc-5c4f-adc1-5038918d33b8",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "Google Cloud 是 UXL Foundation 的指导委员会成员，也是开放算力政策基金会的资助方。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "1fad0414-c7e2-45c3-b87e-90ef5eeeab45",
+        "raw_to_entity": "415f7466-8fb3-436d-8f89-929f1b47dc47",
+        "statement": "Google Cloud 是开放算力政策基金会的资助方。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "资助方",
+          "开放算力",
+          "组织关系"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "a653ef55-bd9c-51f8-9459-abea4e6cead1": {
+    "relation_id": "a653ef55-bd9c-51f8-9459-abea4e6cead1",
+    "evidences": [
+      {
+        "id": "9b6d302c-50b1-53bf-9c5b-26424fc3039a",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Jensen Huang founded NVIDIA in 1993 and serves as president, chief executive officer, and a member of the board of directors.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "Jensen Huang 担任 NVIDIA 的总裁。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "总裁",
+          "高管任职"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "a7414c76-6548-5236-a468-0944fd52bdb4": {
+    "relation_id": "a7414c76-6548-5236-a468-0944fd52bdb4",
+    "evidences": [
+      {
+        "id": "194a5b8d-723a-58c8-8be9-1bd64079bb22",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:d18c0dad8910932ceaefd0e567cb8f046e35e379939cdcf4bcbafdc89b22022f",
+        "episode_id": "3981b191-7f86-527a-ad61-e88f99e2b2db",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1793499600000,
+        "title": "社交平台爆料：黄仁勋辞职传闻",
+        "excerpt": "正文以中文称消息人士透露黄仁勋计划辞去英伟达CEO，原因是他与首席独立董事Arthur Vance在开源算力生态和治理权上的分歧加剧，最快将于11月中旬宣布。",
+        "located": "auto",
+        "image_id": "draft-2854f08682d8-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "0eec2a00-8c6c-4ca6-baf4-9596bac92be8",
+        "statement": "据Silicon Leak Watch援引消息人士称，黄仁勋与首席独立董事Arthur Vance在开源算力生态和治理权上的分歧加剧（suspected，asserted_by Silicon Leak Watch）",
+        "modality": "suspected",
+        "asserted_by": "Silicon Leak Watch",
+        "auto_tags": [
+          "治理权分歧",
+          "董事会",
+          "传闻"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 370
+        }
+      }
+    ]
+  },
+  "ac5595fe-c496-58ce-985d-2514ee81d1b5": {
+    "relation_id": "ac5595fe-c496-58ce-985d-2514ee81d1b5",
+    "evidences": [
+      {
+        "id": "c14d0a4e-e25e-5edc-a2c0-ae88f07de8d1",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "origin:5c0496943b379480ef69039ed6b047df4a274a003c33a98eb9f58a5e92a3b03a",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "2026年11月8日，知情人士称，英伟达首席独立董事 Arthur Vance 与 CEO Jensen Huang（黄仁勋）就开源算力生态及公司治理权发生分歧。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "0eec2a00-8c6c-4ca6-baf4-9596bac92be8",
+        "raw_to_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "statement": "2026年11月8日，知情人士称，英伟达首席独立董事 Arthur Vance 与 CEO Jensen Huang（黄仁勋）就开源算力生态及公司治理权发生分歧。",
+        "modality": "suspected",
+        "asserted_by": "知情人士",
+        "auto_tags": [
+          "开源算力",
+          "公司治理",
+          "董事会分歧"
+        ],
+        "valid_at_ts": 1794067200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "b2a4a968-2de5-53c4-b2f0-0bcef90a8d87": {
+    "relation_id": "b2a4a968-2de5-53c4-b2f0-0bcef90a8d87",
+    "evidences": [
+      {
+        "id": "dfc07451-d9bc-5e39-8661-235b9ee47e5f",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Morris Chang Exemplary Leadership Award; and honorary doctorate degrees from Taiwan’s National Chiao Tung University, National Taiwan University, Oregon State University, Hong Kong University of Science and Technology, and Linköping University.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "4494186e-fa4c-4aaf-ab45-d66c9441e177",
+        "statement": "Jensen Huang 获得国立台湾大学（National Taiwan University）的荣誉博士学位。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "荣誉博士学位",
+          "国立台湾大学"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "b587c8c9-ad61-52da-8f7f-ed711749b0b3": {
+    "relation_id": "b587c8c9-ad61-52da-8f7f-ed711749b0b3",
+    "evidences": [
+      {
+        "id": "b817cf39-0998-5bea-9d44-e1a0fd59b74e",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "美国司法部反垄断局正在调查 Nvidia，也正在调查 NVIDIA CUDA development platform 的竞争影响。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "f638f174-fcfc-4150-87e4-aa3001f37e70",
+        "raw_to_entity": "fea636df-d4a7-4919-a908-13308260bb3e",
+        "statement": "美国司法部反垄断局正在调查 NVIDIA CUDA development platform 的竞争影响。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "反垄断调查",
+          "竞争影响"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "ba48ca00-5dc3-5669-82dd-61598f0475bd": {
+    "relation_id": "ba48ca00-5dc3-5669-82dd-61598f0475bd",
+    "evidences": [
+      {
+        "id": "4ea02f3e-742f-55c5-b614-4171d0707508",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:d18c0dad8910932ceaefd0e567cb8f046e35e379939cdcf4bcbafdc89b22022f",
+        "episode_id": "3981b191-7f86-527a-ad61-e88f99e2b2db",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1793499600000,
+        "title": "社交平台爆料：黄仁勋辞职传闻",
+        "excerpt": "正文以中文称消息人士透露黄仁勋计划辞去英伟达CEO，原因是他与首席独立董事Arthur Vance在开源算力生态和治理权上的分歧加剧，最快将于11月中旬宣布。",
+        "located": "auto",
+        "image_id": "draft-2854f08682d8-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "0eec2a00-8c6c-4ca6-baf4-9596bac92be8",
+        "raw_to_entity": "084b5c2c-95d1-4877-ae40-5cb8a14a194d",
+        "statement": "据Silicon Leak Watch援引消息人士称，Arthur Vance与黄仁勋在开源算力生态问题上存在分歧（suspected，asserted_by Silicon Leak Watch）",
+        "modality": "suspected",
+        "asserted_by": "Silicon Leak Watch",
+        "auto_tags": [
+          "开源算力生态",
+          "意见分歧",
+          "传闻"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 370
+        }
+      }
+    ]
+  },
+  "bb51ace7-3a9f-5588-9288-2d4972a92d3d": {
+    "relation_id": "bb51ace7-3a9f-5588-9288-2d4972a92d3d",
+    "evidences": [
+      {
+        "id": "93a04a78-d0fc-595a-bf2f-f4ea276d72df",
+        "record_kind": "source_excerpt",
+        "source_id": "S2",
+        "origin_key": "origin:60094bcf5292c4909fadae86326885f8fd6e13098a702e4d760e091e0ccab8b4",
+        "episode_id": "a1d237f0-e88c-5698-9d4d-f975eaf603d6",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1793667600000,
+        "title": "财经快讯：英伟达否认辞职传闻",
+        "excerpt": "声明称黄仁勋仍在主持公司经营，董事会和管理团队将继续执行既定战略。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "statement": "英伟达声明称黄仁勋仍在主持公司经营，继续担任CEO职务。",
+        "modality": "stated",
+        "asserted_by": "英伟达",
+        "auto_tags": [
+          "继续任职",
+          "CEO职务",
+          "公司经营"
+        ],
+        "valid_at_ts": 1793635200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 257
+        }
+      }
+    ]
+  },
+  "bb7a13dc-6ca6-54f4-9d08-f859ab7a769e": {
+    "relation_id": "bb7a13dc-6ca6-54f4-9d08-f859ab7a769e",
+    "evidences": [
+      {
+        "id": "b8ee1eeb-6856-5b51-a75c-131cabbc8dd9",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "Nvidia（英伟达）开发并运营 NVIDIA CUDA development platform，该平台为开发者提供 GPU 计算工具。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "raw_to_entity": "fea636df-d4a7-4919-a908-13308260bb3e",
+        "statement": "Nvidia（英伟达）开发并运营 NVIDIA CUDA development platform，该平台为开发者提供 GPU 计算工具。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "GPU计算",
+          "平台运营"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "bc0dbb1f-e444-5239-9d8a-1c96e6813c00": {
+    "relation_id": "bc0dbb1f-e444-5239-9d8a-1c96e6813c00",
+    "evidences": [
+      {
+        "id": "5dfbccf5-9f74-5326-b850-e69638f98903",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:d18c0dad8910932ceaefd0e567cb8f046e35e379939cdcf4bcbafdc89b22022f",
+        "episode_id": "3981b191-7f86-527a-ad61-e88f99e2b2db",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1793499600000,
+        "title": "社交平台爆料：黄仁勋辞职传闻",
+        "excerpt": "消息人士称，黄仁勋计划辞去英伟达 CEO。",
+        "located": "auto",
+        "image_id": "draft-2854f08682d8-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "据消息人士称，黄仁勋计划辞去英伟达CEO职务，最快将于2026年11月中旬宣布。",
+        "modality": "planned",
+        "asserted_by": "Silicon Leak Watch",
+        "auto_tags": [
+          "辞职计划",
+          "英伟达CEO",
+          "传闻"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 370
+        }
+      }
+    ]
+  },
+  "bcfa185a-5d05-58f7-807c-1710a5adb3e6": {
+    "relation_id": "bcfa185a-5d05-58f7-807c-1710a5adb3e6",
+    "evidences": [
+      {
+        "id": "5a211728-aec5-56ab-a387-ab1ea29e70c4",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:36d651d0286d37d1cbd08a2a85089a527eb2f2b84559d56cd7308357fe5130f3",
+        "episode_id": "5a0c1f49-8eb5-5b9a-a9cc-a38ce5c81036",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1795827600000,
+        "title": "财经快讯：董事会紧急召回黄仁勋",
+        "excerpt": "2026年11月28日，英伟达董事会发布声明：近期股价剧烈波动，核心工程负责人联名请愿，多家大型云客户也对公司战略稳定性施压。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "080cc4d5-d1e0-4c53-8fed-3abd1928e985",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "英伟达董事会表示将与 Nvidia 工程团队和主要客户保持沟通，并审视短期经营安排。",
+        "modality": "planned",
+        "asserted_by": "英伟达董事会",
+        "auto_tags": [
+          "客户沟通",
+          "经营安排"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 334
+        }
+      }
+    ]
+  },
+  "c58360e1-9eb6-5d45-a1b8-d6e5f716093a": {
+    "relation_id": "c58360e1-9eb6-5d45-a1b8-d6e5f716093a",
+    "evidences": [
+      {
+        "id": "a1da2a7a-cac1-5900-95b3-247e354069f3",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Huang has been elected to the National Academy of Engineering and in 2026 was appointed to the President’s Council of Advisors on Science and Technology.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "87f36389-83d7-4e16-b779-865343fb5e5a",
+        "statement": "Jensen Huang 已当选为美国国家工程院（National Academy of Engineering）院士。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "美国国家工程院",
+          "院士当选"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "d247a9cc-bddc-5483-a91a-802a2de17a37": {
+    "relation_id": "d247a9cc-bddc-5483-a91a-802a2de17a37",
+    "evidences": [
+      {
+        "id": "21e05cf5-0d34-562f-b9c7-d5d0037b8979",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "Prior to founding NVIDIA, Huang worked at LSI Logic and Advanced Micro Devices.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "f68fea7d-b4df-40c1-a7d6-1b025d9aba37",
+        "statement": "在创立 NVIDIA 之前，Jensen Huang 曾在 Advanced Micro Devices 工作。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "任职经历",
+          "NVIDIA创立前"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "d70edb67-b155-5005-9c78-33a146863c0a": {
+    "relation_id": "d70edb67-b155-5005-9c78-33a146863c0a",
+    "evidences": [
+      {
+        "id": "77db4c9c-9f43-5993-a550-330d56783dcf",
+        "record_kind": "source_excerpt",
+        "source_id": "S2",
+        "origin_key": "origin:60094bcf5292c4909fadae86326885f8fd6e13098a702e4d760e091e0ccab8b4",
+        "episode_id": "a1d237f0-e88c-5698-9d4d-f975eaf603d6",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1793667600000,
+        "title": "财经快讯：英伟达否认辞职传闻",
+        "excerpt": "2026年11月3日，英伟达官方 X 账号发布声明，回应近日流传的管理层变动消息。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "080cc4d5-d1e0-4c53-8fed-3abd1928e985",
+        "raw_to_entity": "6c9a3bdb-db61-4d31-810f-9c5bdeb475c9",
+        "statement": "英伟达声明称董事会和管理团队将继续执行既定战略。",
+        "modality": "stated",
+        "asserted_by": "英伟达",
+        "auto_tags": [
+          "既定战略",
+          "董事会",
+          "管理团队"
+        ],
+        "valid_at_ts": 1793635200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 257
+        }
+      }
+    ]
+  },
+  "d7e4edd9-8a9b-5fe6-a7ed-f5985bd4b2de": {
+    "relation_id": "d7e4edd9-8a9b-5fe6-a7ed-f5985bd4b2de",
+    "evidences": [
+      {
+        "id": "5a53c219-4e16-530d-a991-4f293e70c91a",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:bf1733f77ea511746e1357ac2157ccd3f4f134b9044791dd983337f3d26486f1",
+        "episode_id": "b2c7d43d-0948-54d9-b347-0f36dd074501",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1767225600000,
+        "title": "Jensen Huang 官方简介",
+        "excerpt": "He holds a BSEE degree from Oregon State University and an MSEE degree from Stanford University.",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f7cd903f-caf8-4efd-8686-de6a79dc5f5a",
+        "raw_to_entity": "d936521c-1bf2-41c6-9be5-1d0e23f343eb",
+        "statement": "Jensen Huang 获得俄勒冈州立大学（Oregon State University）的荣誉博士学位。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "荣誉博士学位",
+          "俄勒冈州立大学"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 1364
+        }
+      }
+    ]
+  },
+  "d8367c2417e54ff69cde2f5e9896b5eb": {
+    "relation_id": "d8367c2417e54ff69cde2f5e9896b5eb",
+    "evidences": []
+  },
+  "e6846c7d-d38c-53f2-a7c4-56731bbcbd2a": {
+    "relation_id": "e6846c7d-d38c-53f2-a7c4-56731bbcbd2a",
+    "evidences": [
+      {
+        "id": "5e095248-7906-5a9d-a3b8-567c2bc2357f",
+        "record_kind": "source_excerpt",
+        "source_id": "S6",
+        "origin_key": "origin:f535377695c0f2dcfbf22d696bf805c1bc8746bbbd5deeeba7a137a7181133a0",
+        "episode_id": "694cd77d-503f-55dc-ab4c-99cffe5198be",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1795953600000,
+        "title": "分析员笔记：回任后的治理与生态",
+        "excerpt": "分析员笔记｜2026年11月29日\n黄仁勋重返英伟达 CEO 后，董事会可能面临重组，CUDA 生态策略也可能进一步收紧，以恢复客户与核心工程团队的信心。这只是基于现有报道的推测，并非已证实的公司决定。应继续核对董事会公告、客户公开表态与后续产品政策，避免把可能性当作事实。还应区分董事会的人事安排与平台开放程度，两者可能同时变化，也可能并无直接因果关系。需要留意是否出现可追溯的独立来源，而不仅是匿名转述。",
+        "located": "none",
+        "synthetic": true,
+        "raw_from_entity": "080cc4d5-d1e0-4c53-8fed-3abd1928e985",
+        "raw_to_entity": "8e1f851d-0003-458d-98a5-a4f31c258c9c",
+        "statement": "分析员笔记推测，黄仁勋重返英伟达CEO后，英伟达董事会可能面临重组（仅为推测，并非已证实的公司决定）",
+        "modality": "suspected",
+        "asserted_by": "分析员笔记",
+        "auto_tags": [
+          "英伟达董事会",
+          "重组",
+          "人事变动"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 204
+        }
+      }
+    ]
+  },
+  "eb1d9d49-a7cf-559b-b42a-892d76cbc9f9": {
+    "relation_id": "eb1d9d49-a7cf-559b-b42a-892d76cbc9f9",
+    "evidences": [
+      {
+        "id": "0fbf16d1-b3b7-5bee-adc3-70bf8e1c057e",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "f38bb318-8f8a-5129-9118-64cb5578c699",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1794103200000,
+        "title": "科技观察：开放算力与董事会分歧",
+        "excerpt": "UXL Foundation 挑战 NVIDIA CUDA development platform，希望推广开放计算标准。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "47c5662b-98cd-40c7-9696-c593e26e4680",
+        "raw_to_entity": "fea636df-d4a7-4919-a908-13308260bb3e",
+        "statement": "UXL Foundation 挑战 NVIDIA CUDA development platform，希望推广开放计算标准。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "UXL基金会",
+          "开放计算标准",
+          "CUDA挑战"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 528
+        }
+      }
+    ]
+  },
+  "f46229a5-6293-5329-b7e2-df3187d3c1d0": {
+    "relation_id": "f46229a5-6293-5329-b7e2-df3187d3c1d0",
+    "evidences": [
+      {
+        "id": "45325bb6-61b4-5a34-aa80-63d9e1f38a43",
+        "record_kind": "source_excerpt",
+        "source_id": "S6",
+        "origin_key": "origin:f535377695c0f2dcfbf22d696bf805c1bc8746bbbd5deeeba7a137a7181133a0",
+        "episode_id": "694cd77d-503f-55dc-ab4c-99cffe5198be",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1795953600000,
+        "title": "分析员笔记：回任后的治理与生态",
+        "excerpt": "黄仁勋重返英伟达 CEO 后，董事会可能面临重组，CUDA 生态策略也可能进一步收紧，以恢复客户与核心工程团队的信心。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "080cc4d5-d1e0-4c53-8fed-3abd1928e985",
+        "raw_to_entity": "7f105ab9-3208-4e6d-a309-09fac2e4edeb",
+        "statement": "分析员笔记指出，应区分英伟达董事会的人事安排与CUDA 生态策略所代表的平台开放程度，两者可能同时变化，也可能并无直接因果关系",
+        "modality": "suspected",
+        "asserted_by": "分析员笔记",
+        "auto_tags": [
+          "董事会人事",
+          "平台开放程度",
+          "因果关系"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 204
+        }
+      }
+    ]
+  }
+}

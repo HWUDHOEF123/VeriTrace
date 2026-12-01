@@ -1,7 +1,7 @@
 # Top-level backend dependencies. Lock with:
 #   uv pip compile requirements.in -o requirements.txt --python-version 3.11
-# Graphiti is pinned exactly: the adapter's invalidated_by hook and write-back
-# depend on its internals (docs/requirements/07-architecture.md).
+# GraphExtractor depends on this release's stock extraction primitives
+# (docs/requirements/07-architecture.md).
 graphiti-core==0.31.2
 # Keep Graphiti's transitive stack on the major lines it was tested with
 # (versions taken from graphiti v0.31.2 uv.lock). graphiti imports httpx directly
@@ -18,9 +18,6 @@ python-multipart
 pydantic-settings
 
 # Intake
-pymupdf
-
-# Dev / test
-pytest
-pytest-asyncio
-ruff
+dnspython
+pypdfium2
+trafilatura

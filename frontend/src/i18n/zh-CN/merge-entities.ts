@@ -1,0 +1,17 @@
+export const mergeEntitiesCopy = {
+  choosePrimary: '选择要保留的主实体。其余所选实体的关系和别名将归到主实体。',
+  manualPrimary: '所选实体中有手动实体，请保留一个手动实体作为主实体。',
+  primary: '主实体',
+  choose: '设为主实体',
+  name: '合并后主实体名称',
+  impact: (internal: number, external: number) => `新增组内关系 ${internal} 条，变更外部关系 ${external} 条`,
+  internalNote: '新增组内关系的原始记录可在详情中查看。',
+  stale: '案件已有新版本，请核对最新合并影响后再次确认。',
+  refresh: '刷新合并影响',
+  selectionChanged: '所选实体已变化或无法合并，请重新选择。',
+  submitting: '合并中…',
+  failed: '合并失败，请核对案件后重试。',
+  unknownResult: '暂时无法确认合并结果，请核对最新案件。',
+  staleConflicts: (count: number) => `${count} 条待复核冲突会因端点重合而无法裁决`,
+  duplicateGroups: (count: number) => `${count} 组可能重复的关系`,
+} as const;

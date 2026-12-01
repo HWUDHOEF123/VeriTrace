@@ -1,0 +1,493 @@
+[
+  {
+    "name": "shortest",
+    "entities": [
+      "a",
+      "b",
+      "c"
+    ],
+    "relations": [
+      {
+        "id": "ac",
+        "from_entity": "a",
+        "to_entity": "c"
+      },
+      {
+        "id": "ab",
+        "from_entity": "a",
+        "to_entity": "b",
+        "verification_state": "verified"
+      },
+      {
+        "id": "bc",
+        "from_entity": "b",
+        "to_entity": "c",
+        "verification_state": "verified"
+      }
+    ],
+    "from": "a",
+    "to": "c",
+    "expected": {
+      "found": true,
+      "entity_ids": [
+        "a",
+        "c"
+      ],
+      "hops": [
+        [
+          "ac",
+          false,
+          0,
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "name": "bottleneck",
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "relations": [
+      {
+        "id": "ab",
+        "from_entity": "a",
+        "to_entity": "b",
+        "best_source_tier": 1
+      },
+      {
+        "id": "bd",
+        "from_entity": "b",
+        "to_entity": "d",
+        "best_source_tier": 3
+      },
+      {
+        "id": "ac",
+        "from_entity": "a",
+        "to_entity": "c",
+        "best_source_tier": 2
+      },
+      {
+        "id": "cd",
+        "from_entity": "c",
+        "to_entity": "d",
+        "best_source_tier": 2
+      }
+    ],
+    "from": "a",
+    "to": "d",
+    "expected": {
+      "found": true,
+      "entity_ids": [
+        "a",
+        "c",
+        "d"
+      ],
+      "hops": [
+        [
+          "ac",
+          false,
+          0,
+          false
+        ],
+        [
+          "cd",
+          false,
+          0,
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "name": "bottleneck-erases-suffix-advantage",
+    "entities": [
+      "a",
+      "x",
+      "b",
+      "c",
+      "d"
+    ],
+    "relations": [
+      {
+        "id": "ax",
+        "from_entity": "a",
+        "to_entity": "x",
+        "best_source_tier": 3,
+        "verification_state": "verified"
+      },
+      {
+        "id": "xb",
+        "from_entity": "x",
+        "to_entity": "b",
+        "best_source_tier": 1
+      },
+      {
+        "id": "bd",
+        "from_entity": "b",
+        "to_entity": "d",
+        "best_source_tier": 1
+      },
+      {
+        "id": "xc",
+        "from_entity": "x",
+        "to_entity": "c",
+        "best_source_tier": 2,
+        "verification_state": "verified"
+      },
+      {
+        "id": "cd",
+        "from_entity": "c",
+        "to_entity": "d",
+        "best_source_tier": 2,
+        "verification_state": "verified"
+      }
+    ],
+    "from": "a",
+    "to": "d",
+    "expected": {
+      "found": true,
+      "entity_ids": [
+        "a",
+        "x",
+        "c",
+        "d"
+      ],
+      "hops": [
+        [
+          "ax",
+          false,
+          0,
+          false
+        ],
+        [
+          "xc",
+          false,
+          0,
+          false
+        ],
+        [
+          "cd",
+          false,
+          0,
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "name": "stable-scoring",
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "relations": [
+      {
+        "id": "ab",
+        "from_entity": "a",
+        "to_entity": "b",
+        "has_synthetic_evidence": true
+      },
+      {
+        "id": "bd",
+        "from_entity": "b",
+        "to_entity": "d"
+      },
+      {
+        "id": "ac",
+        "from_entity": "a",
+        "to_entity": "c",
+        "verification_state": "verified"
+      },
+      {
+        "id": "cd",
+        "from_entity": "c",
+        "to_entity": "d",
+        "verification_state": "verified"
+      },
+      {
+        "id": "ae",
+        "from_entity": "a",
+        "to_entity": "e",
+        "verification_state": "verified"
+      },
+      {
+        "id": "ed",
+        "from_entity": "e",
+        "to_entity": "d",
+        "verification_state": "verified",
+        "invalid_at_ts": 500
+      },
+      {
+        "id": "af",
+        "from_entity": "a",
+        "to_entity": "f",
+        "verification_state": "verified"
+      },
+      {
+        "id": "fd",
+        "from_entity": "f",
+        "to_entity": "d",
+        "verification_state": "verified"
+      }
+    ],
+    "from": "a",
+    "to": "d",
+    "expected": {
+      "found": true,
+      "entity_ids": [
+        "a",
+        "c",
+        "d"
+      ],
+      "hops": [
+        [
+          "ac",
+          false,
+          0,
+          false
+        ],
+        [
+          "cd",
+          false,
+          0,
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "name": "parallel-reverse",
+    "entities": [
+      "a",
+      "b"
+    ],
+    "relations": [
+      {
+        "id": "weak",
+        "from_entity": "b",
+        "to_entity": "a",
+        "best_source_tier": 3
+      },
+      {
+        "id": "strong",
+        "from_entity": "b",
+        "to_entity": "a",
+        "best_source_tier": 1
+      }
+    ],
+    "from": "a",
+    "to": "b",
+    "expected": {
+      "found": true,
+      "entity_ids": [
+        "a",
+        "b"
+      ],
+      "hops": [
+        [
+          "strong",
+          true,
+          1,
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "name": "self-loop",
+    "entities": [
+      "a",
+      "b"
+    ],
+    "relations": [
+      {
+        "id": "loop",
+        "from_entity": "a",
+        "to_entity": "a"
+      }
+    ],
+    "from": "a",
+    "to": "b",
+    "expected": {
+      "found": false,
+      "entity_ids": [],
+      "hops": [],
+      "reason": "disconnected"
+    }
+  },
+  {
+    "name": "four-unlocks",
+    "entities": [
+      "a",
+      "b",
+      "c"
+    ],
+    "hidden_entities": [
+      "b"
+    ],
+    "relations": [
+      {
+        "id": "ab",
+        "from_entity": "a",
+        "to_entity": "b",
+        "invalid_at_ts": 500,
+        "is_unsourced_hypothesis": true,
+        "verification_state": "refuted"
+      },
+      {
+        "id": "bc",
+        "from_entity": "b",
+        "to_entity": "c"
+      }
+    ],
+    "from": "a",
+    "to": "c",
+    "options": {
+      "include_history": false
+    },
+    "expected": {
+      "found": false,
+      "entity_ids": [],
+      "hops": [],
+      "reason": "disconnected_under_filters",
+      "unlock_hint": {
+        "enable_history": true,
+        "enable_hypotheses": true,
+        "enable_refuted": true,
+        "enable_hidden": true,
+        "hop_count": 2
+      }
+    }
+  },
+  {
+    "name": "seven-hops",
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "relations": [
+      {
+        "id": "ab",
+        "from_entity": "a",
+        "to_entity": "b"
+      },
+      {
+        "id": "bc",
+        "from_entity": "b",
+        "to_entity": "c"
+      },
+      {
+        "id": "cd",
+        "from_entity": "c",
+        "to_entity": "d"
+      },
+      {
+        "id": "de",
+        "from_entity": "d",
+        "to_entity": "e"
+      },
+      {
+        "id": "ef",
+        "from_entity": "e",
+        "to_entity": "f"
+      },
+      {
+        "id": "fg",
+        "from_entity": "f",
+        "to_entity": "g"
+      },
+      {
+        "id": "gh",
+        "from_entity": "g",
+        "to_entity": "h"
+      }
+    ],
+    "from": "a",
+    "to": "h",
+    "expected": {
+      "found": false,
+      "entity_ids": [],
+      "hops": [],
+      "reason": "no_path_within_6_hops"
+    }
+  },
+  {
+    "name": "future-half-open",
+    "entities": [
+      "a",
+      "b",
+      "c"
+    ],
+    "relations": [
+      {
+        "id": "early",
+        "from_entity": "a",
+        "to_entity": "b",
+        "display_valid_at_ts": 1100,
+        "invalid_at_ts": 1200
+      },
+      {
+        "id": "later",
+        "from_entity": "b",
+        "to_entity": "c",
+        "display_valid_at_ts": 1200
+      },
+      {
+        "id": "renewal",
+        "from_entity": "a",
+        "to_entity": "b",
+        "display_valid_at_ts": 1300
+      }
+    ],
+    "from": "a",
+    "to": "c",
+    "options": {
+      "include_history": false
+    },
+    "expected": {
+      "found": false,
+      "entity_ids": [],
+      "hops": [],
+      "reason": "not_yet_connected",
+      "earliest_connected_ts": 1300
+    }
+  },
+  {
+    "name": "hidden-self",
+    "entities": [
+      "a"
+    ],
+    "hidden_entities": [
+      "a"
+    ],
+    "relations": [],
+    "from": "a",
+    "to": "a",
+    "expected": {
+      "found": false,
+      "entity_ids": [],
+      "hops": [],
+      "reason": "disconnected_under_filters",
+      "unlock_hint": {
+        "enable_history": false,
+        "enable_hypotheses": false,
+        "enable_hidden": true,
+        "hop_count": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,27 @@
+VeriTrace uses libavoid-js 0.4.5 and its Adaptagrams libavoid 1.0.4 build
+under the GNU Lesser General Public License v2.1 or later. See LICENSE
+in this directory. libavoid is copyright Monash University and the
+contributors identified in its source. The JavaScript port is by
+Vladyslav Hnatiuk and its contributors.
+
+Corresponding source and build tooling
+  https://github.com/Aksem/libavoid-js/tree/v0.4.5
+  https://github.com/Aksem/libavoid-js/archive/refs/tags/v0.4.5.tar.gz
+  https://github.com/Aksem/adaptagrams/tree/v1.0.4
+  https://github.com/Aksem/adaptagrams/archive/refs/tags/v1.0.4.tar.gz
+
+The upstream tools/generate.py uses Emscripten 3.1.36 and applies its
+forward-declaration patch to the pinned Adaptagrams source. Upstream's
+build.js packages the browser bindings and libavoid.wasm after generation.
+VeriTrace does not modify the upstream binaries. pnpm install --frozen-lockfile
+retrieves the integrity-pinned package and pnpm build emits both resources
+as separate assets. The SHA-256 values identify the original npm assets.
+  dist/index.js       59d4649c41ec2212d96298842caeceaf3162aabafe3fdf529afbbe0e68e0d801
+  dist/libavoid.wasm  d17aa83a84896e65b15f4453913dac00953f4f698c7c271d43c5e93ea9ac16ac
+
+To install a compatible modified build, replace the separate JavaScript
+bindings and WASM files referenced by the canvasRouting.worker chunk in
+dist/assets, keeping the filenames the worker requests. On a new build,
+these assets come from node_modules/libavoid-js/dist. The frontend allows
+modification of these components and reverse engineering for debugging
+modifications to them under the LGPL.

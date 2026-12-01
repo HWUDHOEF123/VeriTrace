@@ -1,0 +1,154 @@
+{
+  "case_id": "scenario-b-rainy-manor",
+  "name": "雨夜山庄",
+  "template": "murder_mystery_game",
+  "template_version": "1.0.0",
+  "timezone": "+08:00",
+  "time_mode": "story",
+  "story_anchor": "2026-01-01",
+  "sources": [
+    {
+      "id": "B0",
+      "kind": "document",
+      "title": "主持人规则书（第1天）",
+      "source_type": "host_rule",
+      "tier": 1,
+      "reference_time": "2026-01-01T20:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/b0_host_rules.txt",
+      "sha256": "12c7c64a35267f4ee1fd37f654a83418aee7b9d36be04a2a138f162c18861e6b",
+      "assertions": {
+        "B1": [
+          "Timeline uses minute ticks labelled 第1天 HH:mm; death interval [21:00, 21:30) in study."
+        ]
+      }
+    },
+    {
+      "id": "B1",
+      "kind": "document",
+      "title": "线索卡 01：厨房监控录像",
+      "source_type": "clue_card",
+      "tier": 2,
+      "reference_time": "2026-01-01T21:35:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/b1_clue_cctv.txt",
+      "sha256": "5275f19faf7fd52b790855d232bfaf56a2c2d704eb76f78b1a72d134f0db7b7d",
+      "assertions": {
+        "B2": [
+          "Nobody in the kitchen during [21:00, 21:30); conflicts with 李四 statement (B3)."
+        ]
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "document",
+      "title": "线索卡 02：书房现场勘查",
+      "source_type": "clue_card",
+      "tier": 2,
+      "reference_time": "2026-01-01T21:40:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/b2_clue_footprints.txt",
+      "sha256": "54fc1bcc726342219d19b7b810435ffd8d5114d188fb1c8f20d48b95d7261ccc",
+      "assertions": {
+        "B3": [
+          "Establishes 书房 muddy footprints and missing 银质拆信刀."
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "kind": "document",
+      "title": "人物陈述：李四",
+      "source_type": "character_statement",
+      "tier": 3,
+      "speaker": "李四",
+      "reference_time": "2026-01-01T22:00:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/b3_stmt_lisi.txt",
+      "sha256": "56971efdc8362ffb085914d6e141fbc8f99f5c4f47c8dd0f87ba32850173b36d",
+      "assertions": {
+        "B1": [
+          "Yields LOCATED_AT(李四, 厨房) for [21:10, 21:20)."
+        ],
+        "B2": [
+          "Conflicts with B1 (kitchen CCTV); suggested winner is B1 (T2 over T3); speaker 李四 is shown."
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "kind": "document",
+      "title": "人物陈述：张三",
+      "source_type": "character_statement",
+      "tier": 3,
+      "speaker": "张三",
+      "reference_time": "2026-01-01T22:05:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/b4_stmt_zhangsan.txt",
+      "sha256": "0a789197832ee2dcbe27ae58f34b68c96f1509ed6c353fe7c81d533f26c56755",
+      "assertions": {
+        "B1": [
+          "Yields LOCATED_AT(张三, 大厅) [20:50, 21:15) and LOCATED_AT(张三, 花园) [21:15, 21:40)."
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "kind": "document",
+      "title": "人物陈述：王五",
+      "source_type": "character_statement",
+      "tier": 3,
+      "speaker": "王五",
+      "reference_time": "2026-01-01T22:10:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/b5_stmt_wangwu.txt",
+      "sha256": "6fde649c2061455bf127be76cb07e2a52a8db87438505a045c0b993c1fd84a43",
+      "assertions": {
+        "B1": [
+          "Yields LOCATED_AT(王五, 客厅) [21:00, 21:30)."
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "kind": "document",
+      "title": "人物陈述：赵六",
+      "source_type": "character_statement",
+      "tier": 3,
+      "speaker": "赵六",
+      "reference_time": "2026-01-01T22:15:00+08:00",
+      "speculative": false,
+      "synthetic": false,
+      "file": "sources/b6_stmt_zhaoliu.txt",
+      "sha256": "024c1c7e8ab4e63bf5516b1ec1669d524ae616d245aaa77ac48d32440a7e75d6",
+      "assertions": {
+        "B1": [
+          "Yields LOCATED_AT(赵六, 客厅) [21:00, 21:30) and 20:45 study sighting of 拆信刀."
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "kind": "note",
+      "title": "分析员推测笔记：张三与拆信刀",
+      "source_type": "analyst_note",
+      "tier": 3,
+      "reference_time": "2026-01-01T22:30:00+08:00",
+      "speculative": true,
+      "synthetic": false,
+      "file": "sources/b7_note_speculative.txt",
+      "sha256": "99d58151f9805e4c358d8fdbb9ee41f482b7e646bd205ba04fe6a3d1c39fe21b",
+      "assertions": {
+        "B3": [
+          "Facts render as speculative; excluded from path 张三 → 拆信刀 by default, included when toggle enabled; never count toward corroboration."
+        ]
+      }
+    }
+  ]
+}

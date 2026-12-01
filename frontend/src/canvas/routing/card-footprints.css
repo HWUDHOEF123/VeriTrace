@@ -1,0 +1,16 @@
+.vt-routing-card-footprints {
+  --vt-entity-color: transparent;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+[data-routing-card-name]::before {
+  content: attr(data-routing-card-name);
+}

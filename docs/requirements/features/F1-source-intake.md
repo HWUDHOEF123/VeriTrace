@@ -1,79 +1,44 @@
 # F1 · Source Intake
 
+> **Version 2.1.11 · Current specification** · Chinese reading copy: [`../../requirements(cn).md`](<../../requirements(cn).md>) (keep in sync; these English files are canonical for identifiers)
+>
 > Index: [README](../README.md) · Depends on: [04](../04-sources-and-tiers.md), [06](../06-contradiction-policy.md), [08](../08-data-contract-api.md)
 
-## Requirements
+## Submission and source detail
 
-* **Create case.** Name, template and version, time zone, and story anchor (story mode only).
-* **Case brief.** Editable at any time via `PUT /cases/{id}/brief`. Each version is kept. Changes apply only to jobs started afterwards.
-* **Add a document or note.**
-  * Fields: title, `source_type` (sets the default tier), tier (can be overridden), `reference_time` (required), and optionally speaker, URL and notes. Notes also have the speculation checkbox.
-  * The client sends an `Idempotency-Key`. Repeating the same key returns the same source.
-  * If the case already holds identical normalized content, the request returns `409 duplicate_source` with the existing source's ID.
-* **Add images** through an image draft ([04](../04-sources-and-tiers.md)):
-  1. upload the sanitized copies;
-  2. transcribe;
-  3. review;
-  4. confirm, which creates the Source.
+* **Case and brief.** Create a case with a name, a time zone and an optional **案件指引** from the [create dialog](../09-ui-ux.md#layout) using the shared `general` extraction configuration. Case time is absolute. Save **案件指引** together with case name and alias rule edits via `PATCH /cases/{case_id}`. Pin the brief version, extraction config and thinking levels at submission.
+* **Unified entry.** **+ 添加 → 信源** accepts files, folders and text in one dialog. File and text submissions are independent. Clearing the file list preserves the manual draft. Before upload, remove files, apply common metadata or edit a single item. Manual notes require a title and body. Reference time uses a calendar and time picker in the case timezone. **确定** applies the value and Escape or outside click keeps the previous value. Speaker, URL and notes appear under **更多选项**. The tier control is labelled **信源等级** with **自动**, **T1 权威**, **T2 具名** and **T3 待考**. Each option's tooltip uses the [04](../04-sources-and-tiers.md#source-reliability-and-independent-origins) definition.
+* **Intake tray.** Preview and per-item decisions stay in the dialog. After submission, the dialog can close and uploads continue in the background. The top-bar [**导入托盘**](../09-ui-ux.md#intake-tray) shows upload and ingestion progress and the items that need action.
+* **Source reliability.** A submitted tier or completed attribution assessment sets `IG_Source.reliability_tier` before chunk 0. Show its basis and badge in `SourceDetailView`. The final tier is immutable after ingest. Relations compute their own confidence and verification using current observations ([06](../06-contradiction-policy.md)).
+* **Source display title.** An analyst can edit the title shown for a writable source. The edit stores a presentation override on that source. The original title, files and intake metadata stay pinned. Read-only cases show the source category and details.
+* **Idempotency.** Under the case lock, check `Idempotency-Key` and normalized content hash before atomically writing a source and its full set of chunk records. Same-key retry returns the original source. Duplicate content returns `409 duplicate_source` with `existing_source_id`. Upload and draft confirmations check same-case ownership.
+* **Folder and multi-file import.** The import receipt (`SourceImportFlow`) preserves relative paths and shows per-item status and retry. A file becomes one source. Analysts may explicitly group 2–10 pages as one image source. The durable manifest covers up to 100 files / 200 MiB. Documents are capped at 20 MiB and image groups at 10 files / 10 MiB with 1.5 MiB per sanitized image for batch uploads. Retrying uses completed item results, asks for missing bytes only and links duplicate files to their existing source. Accept `.txt`, `.md`, `.markdown`, `.pdf`, `.png`, `.jpg`, `.jpeg`, `.webp` in the picker. Backend MIME/magic checks also accept `image/gif`.
+* **Upload and image review.** Direct and batch uploads enforce payload caps plus 128 KiB multipart overhead while streaming. Offload PDF extraction from the event loop. Upload sanitized copies to a draft, transcribe, then confirm (default `review=false` for file imports) or open `SourceEditor` if `review=true`. Auto-confirm is audited and persists machine transcription provenance. Unreviewed machine material cannot qualify for auto-verification. The review text box is prefilled with the draft's `machine_text`, the full text the machine path would ingest. The editor submits the latest `review_version` as `expected_review_version` when saving or confirming. On drift, preserve the draft and ask for a fresh review. Identical confirmation returns the same source.
+* **Durable progress.** Standalone drafts appear **信源 → 图片** with **识别中**, **待复核**, **失败** or **已确认**. Expired drafts are hidden. Batch receipts show waiting, processing, completed, duplicate, partial and failed items and survive reload. Non-batch source details show a failed or partial source's error card with **继续摄入** as its primary action (`POST /sources/{source_id}/resume`). Batch items use the item retry endpoint from the same card or the receipt **重试**.
+* **Restart recovery.** At startup, sources interrupted during ingestion re-enter their case FIFO automatically, ahead of already queued sources and ordered by creation time. Persisted work is reused and receipt replay prevents duplicate writes. Unconfirmed, unexpired drafts in `transcribing`, including ones that never started, are re-queued for transcription. The reason `interrupted_by_restart` becomes visible only if the automatic resume also fails. **继续摄入** remains for sources that actually failed.
+* **Error reasons.** `Source.error`, `ImageDraftEntry.error` and `SourceImportItem.error` hold only a stable reason code from [08](../08-data-contract-api.md#intake-reason-codes). English details go to the server log. The client maps each reason to zh-CN copy and shows **处理失败，可重试** for an unknown reason.
+* **Cancel a queued source.** **取消排队** (`POST /cases/{case_id}/sources/{source_id}/cancel`) applies only to a `queued` source with no chunk claimed for publication. It reuses the Rule 2A deletion transaction, which has no graph data to reconcile, and discards any prefetched work. A source that has started returns `409 invalid_state` with `reason: "source_started"`.
+* **Reimport with corrected metadata.** Reference time and tier stay read-only after ingest. **以修正后的元数据重新导入** (`POST /cases/{case_id}/sources/{source_id}/reimport`) creates a new source from the stored original file or text, prefilled with the original metadata for the analyst to edit. This is a replacement, not an edit. After the new source is submitted, the client offers the old source's Rule 2A delete preview so the analyst chooses which relations to retain. Opening it after the new source commits keeps relations that the new source observes again.
 
-  The draft card shows `uploading → transcribing → awaiting_review` (or `failed`) and survives a page reload.
-* **Normalization and chunking.**
-  * Text is normalized: NFC Unicode, unified line breaks, trimmed whitespace.
-  * Maximum 200,000 characters per source.
-  * Chunks are about 1,500 tokens on paragraph boundaries. A paragraph that is too long is split at sentence boundaries.
-  * Each chunk stores its character offsets in the normalized text.
-* **Ingestion job.** The template version, the brief version and the extraction and classification thinking levels are pinned when the job starts. They are recorded for each chunk. The job runs one chunk at a time:
-  1. `add_episode(name="{source_id}:{chunk_index}", …)`. Inside it, the adapter persists the **staged** checkpoint *before* Graphiti writes: the episode UUID, the pinned versions and levels, the P1 capture (causal map, pre-chunk values, stated ends) and the support UUIDs ([06](../06-contradiction-policy.md) P1). Graphiti's episode write is one transaction, so a failure inside it rolls back completely.
-  2. P1–P4, using the staged capture
-  3. supports and excerpt location
-  4. the **complete** checkpoint, committed together with the policy's write-backs, decisions and supports where possible
-  5. publish a revision
+## Normalization, extraction and publication
 
-  Each chunk therefore makes the graph grow visibly.
-* **Progress.** The source status is `queued → parsing → extracting → applying_policy → committed`, with `partial` and `failed` as the other outcomes. `current_chunk`, `chunk_count` and `error` are stored durably and pushed as `source.progress`.
-* **Resume** (`POST /sources/{id}/resume`):
-  * Restarts from the first chunk that has no **complete** checkpoint. It looks up the episode by `(group_id, name)`:
-    * **No episode.** Graphiti never committed. Re-run `add_episode`; the new attempt replaces the orphaned staged checkpoint.
-    * **One episode whose UUID matches the staged checkpoint.** Graphiti committed, but the policy did not finish. `add_episode` is skipped and P2–P4 run again from the staged capture. The policy is idempotent per chunk: decisions and supports are keyed by stable chunk-and-effect IDs.
-    * **Several episodes, a missing staged checkpoint, or a UUID mismatch.** The source becomes `failed` with error `capture_mismatch` before any revision is published. Later chunks of the case wait behind it.
-  * Jobs interrupted by a server restart become `partial` or `failed`. They can be resumed.
-* **Retries.** One retry budget per chunk: 2 attempts, with exponential backoff.
-* **Latency.** One chunk takes several LLM calls, typically 10–60 s. The UI never blocks.
-* **Entrance animation.** New elements fade in. If a revision adds more than 30 elements, they animate as one batch of 400 ms. No animation under reduced motion.
+Decode text files by BOM sniffing, then UTF-8, then strict GB18030, and reject the file with `unsupported_encoding` only when all three fail. Reject a PDF with no text layer as `pdf_no_text_layer`, with zh-CN guidance to import its pages as images. A mixed PDF ingests its text pages and records the source warning `pdf_image_only_pages` with the page numbers. Normalize to NFC with consistent line breaks and trimmed whitespace. Limit normalized text to 200,000 characters per source. Split on paragraph, sentence, token or character boundaries to about 1,500 tokens with 150 tokens overlap, storing offsets in the normalized text. Each observation gets the source's stable `origin_key`. Same-origin reprints and overlapping chunks can add provenance, but count once toward independent corroboration. A source's tier and provenance stay pinned.
 
-## Ingestion flow
+Publish one chunk at a time per case, in FIFO order. The claim → publish two-transaction CAS below is unchanged.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor A as Analyst
-    participant FE as Frontend
-    participant API as FastAPI
-    participant V as Vision model
-    participant G as graph (Graphiti adapter)
-    participant P as policy
-    participant DB as Neo4j
+* **Prefetch.** Outside the case lock, the worker may prefetch up to `INTAKE_PREFETCH_DEPTH` (default 2) later chunks of the same source or the next queued source. Prefetch runs only `extract_raw`, which reads no case graph state: raw entity and claim extraction, the per-claim metadata pass and embeddings ([07](../07-architecture.md#graphextractor)). Prefetching a later source first runs its metadata assessment. Prefetch claims nothing and leaves the source `queued`. Results are stored in that chunk's `IG_Chunk` work area with their input fingerprints, and the chunk's claim adopts them when the fingerprints still match. `resolve` (scoped entity resolution, deduplication and `is_new`), matching, review generation and publication run when the chunk becomes current. Deleting or canceling the source discards its prefetched work. `INTAKE_PREFETCH_DEPTH=0` restores strict serial processing.
+* **Provider concurrency.** A process-wide `PROVIDER_CONCURRENCY_LIMIT` bounds concurrent intake model requests across cases ([07](../07-architecture.md#providers)).
 
-    opt image source
-        A->>FE: Select images
-        FE->>FE: Read EXIF time (suggestion), make sanitized copies
-        FE->>API: POST /cases/{id}/image-drafts
-        API->>V: images + transcription prompt
-        V-->>API: original_text, description_zh, detected_dates per image
-        A->>FE: Edit reviewed_text, confirm
-        FE->>API: POST /image-drafts/{id}/confirm
-    end
-    FE->>API: POST /cases/{id}/sources (Idempotency-Key)
-    API-->>FE: 202 {source_id}
-    loop each chunk (one at a time)
-        API->>G: add_episode(name=source_id:i, reference_time, template, brief, group_id)
-        G->>G: Extract and resolve; capture closures and stated ends
-        G->>DB: Persist staged capture before committing the Graphiti episode
-        G-->>P: Staged capture with episode UUID, causes and pre-chunk values
-        P->>P: P2 classify, P3 apply, P4 suggest
-        P->>G: write-back where overridden
-        P->>DB: supports, excerpts, conflicts, decisions, complete checkpoint
-        API-->>FE: SSE source.progress, graph.changed {version}
-        FE->>API: GET snapshot (latest), keep positions, animate new elements
-    end
-```
+1. **Claim in a short transaction.** Under the case lock, claim the scoped `:IG_Chunk` with a unique attempt token and record the case version, source inputs and pinned settings. The stable episode name is `"{source_id}:{chunk_index}"`.
+2. **Infer outside the lock.** `GraphExtractor` uses the five stock read-only primitives in [07](../07-architecture.md) in two stages, `extract_raw` and `resolve`, with explicit per-claim metadata and validated raw endpoint IDs. Locate excerpts by sentence embeddings with a whole-chunk fallback. `RelationMatcher` scopes recall and evaluates one claim against multiple candidates. Record the input fingerprints, candidates and per-pair labels in the chunk workspace. Persist reusable provider results. Blocking metadata diagnostics and unlocated excerpts cannot auto-verify. Advisory diagnostics leave eligibility unchanged. Evidence preserves original endpoint UUIDs, dates and source observation even when display overrides differ.
+3. **Publish in a short transaction.** Use `case_transaction`, case lock order and existence/version CAS. First return the durable completion receipt for a matching committed attempt. For a pending attempt, check that the token is current and the input/version still matches. A stale graph plan writes no publication or progress. Recompute the graph-dependent steps against the new baseline outside the lock. A superseded attempt stops.
+4. **Commit together.** Publish the episode, entities, relations, immutable evidence, review changes, chunk completion/receipt, field-level source progress and next case version atomically. Emit `graph.changed {version}` after commit. A snapshot build checks end-to-end read version and publishes a coherent projection.
+
+`source.progress` exposes the persisted status `queued → extracting → committed`, or `partial` and `failed`, with chunk counters and an error reason code. Finer progress lives in the runtime `stage`: `queued → assessing_metadata` while the source is still `queued`, then `extracting_graph → embedding → matching_conflicts → publishing` per chunk. Readers map the retired statuses `parsing` and `applying_policy` to `extracting`. Snapshot `sources` carry the same current status and `stage` and are authoritative, as defined in [08](../08-data-contract-api.md). Resume at the first uncommitted chunk, reusing valid persisted work. A saved resolution that references a since-deleted entity reruns `resolve` instead of failing the chunk permanently. A retry of a committed token returns the receipt for its original revision, even if the case has advanced. An interrupted uncommitted attempt leaves no partial domain graph. Retryable provider failures, including rate limits, timeouts, 5xx responses and connection errors, retry within the same job with backoff, up to two attempts per chunk. After that, the chunk fails with its reason code and the source becomes `partial` or `failed`. Show progress asynchronously. New elements fade in, or enter as one 400 ms group when more than 30 are added, with reduced motion respected.
+
+## Permanent source deletion (Rule 2A)
+
+1. **详情 → 删除信源** requests `POST /cases/{case_id}/sources/{source_id}/delete-preview`. The source is busy only while it is active (`queued` or `extracting`) or one of its own chunks is processing. Batch runs of other sources do not block it. Use **取消排队** for a queued source that has not started. Show the preview revision, counts and samples of deleted and retained objects, affected reviews/merges, and the manually verified extracted relations losing their last source.
+2. Every such relation defaults to cascade deletion. A user may explicitly select **保留为无来源人工记录** for an eligible ID. Each selection change re-requests the preview with the checked `retain_relation_ids`, so counts reflect the plan after retention. Send the approved revision as `expected_version` and the checked IDs as `retain_relation_ids` with `DELETE /cases/{case_id}/sources/{source_id}`. Reject a stale preview or invalid opt-in without partial changes, and ask for fresh confirmation on version drift. A chunk of another source that publishes concurrently sees the CAS drift and recomputes its stale plan.
+3. Remove the source, its chunks, episodes and evidence and reconcile affected reviews, lineage and merges in one scoped transaction. An included retained relation keeps its ID and analyst-authored fields, changes to `origin: 'manual'`, clears source-derived statement, tags and embedding, and sets `evidence_deleted=true`. Preserve a valid minimal identity and interval. With no source excerpts, automatic confidence is null. Native manual relations survive with their analyst record, manual fields and remaining excerpts. Recompute the derived **人工猜想** flag and open conflict materiality after deletion, as specified in [04](../04-sources-and-tiers.md)–[06](../06-contradiction-policy.md). Extracted relations with surviving evidence keep their IDs and recompute effective fields from it. Keep entities mentioned by a surviving episode or needed by a retained relation, as well as independent manual entities.
+4. Publish one revision and revoke old pins through `source_deletion_version`. File access ends at commit for content without a live owner. Durable cleanup retries filesystem removal. Submission tombstones prevent stale retries from restoring deleted material. A new submission can import it again.

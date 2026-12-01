@@ -1,0 +1,1422 @@
+{
+  "_comment": "F6 / 08。两份虚构材料对一次设备停机给出不同解释。时间为 UTC epoch 毫秒，案件时区为 Asia/Shanghai。",
+  "create_session_request": {"title":""},
+  "session": {
+    "id": "sess1",
+    "title": "",
+    "updated_at_ts": 1783994400500,
+    "mode": "review",
+    "turn_count": 0,
+    "created_at_ts": 1783994400500,
+    "last_leaf_id": null,
+    "prompt_version": "f6-4",
+    "nodes": [],
+    "path": []
+  },
+  "turn_1": {
+    "_comment": "两批并行读调用按工具调用数组的顺序回传，随后脚本 provider 输出正文和下一步。重开参数 leaf=a1。",
+    "request": {
+      "parent_id": null,
+      "text": "双方对停机原因的说法有何不同？",
+      "view": {
+        "selected_ids": [],
+        "as_of_ts": 1783994400000,
+        "window_start_ts": null,
+        "open_detail": null
+      },
+      "origin": "typed",
+      "thinking": "low"
+    },
+    "model_rounds": [
+      {
+        "finish_reason": "tool_calls",
+        "text": "先找出双方各自对停机原因的说法。",
+        "calls": [
+          {
+            "id": "c1",
+            "name": "search",
+            "arguments": {
+              "query": "停机",
+              "kinds": ["relation"],
+              "limit": 20,
+              "include_hidden": false
+            },
+            "result": {
+              "summary_zh": "找到 2 条涉及停机的陈述。",
+              "payload": {
+                "items": [
+                  {"kind":"relation","id":"r1","statement":"青岑运维组判断上游供电波动触发了停机。","tag":"R1"},
+                  {"kind":"relation","id":"r2","statement":"河湾检测组怀疑冷却流量联锁触发了停机。","tag":"R2"}
+                ]
+              },
+              "issued_tags": [
+                {"tag":"R1","relation_id":"r1","relation_version":3},
+                {"tag":"R2","relation_id":"r2","relation_version":2}
+              ],
+              "quotes": {},
+              "source_ids": [],
+              "version": 7,
+              "excluded_hidden_count": 0
+            }
+          },
+          {
+            "id": "c2",
+            "name": "list_relations",
+            "arguments": {
+              "entity_ids": ["e-stop"],
+              "other_entity_ids": [],
+              "source_ids": [],
+              "types": [],
+              "verification_states": [],
+              "modalities": [],
+              "has_open_review": "any",
+              "at_ts": "reference",
+              "window": "none",
+              "include_history": true,
+              "include_future": false,
+              "order": "time",
+              "cursor": "",
+              "limit": 40,
+              "include_hidden": false
+            },
+            "result": {
+              "summary_zh": "列出停机事件的 2 条关系，均涉及同一项开放复核。",
+              "payload": {
+                "total": 2,
+                "facets": {
+                  "verification_state": {"unverified":2,"verified":0,"refuted":0},
+                  "modality": {"stated":1,"suspected":1,"planned":0,"denied":0},
+                  "has_open_review": {"yes":2,"no":0}
+                },
+                "next_cursor": "",
+                "items": [
+                  {
+                    "id": "r1",
+                    "tag": "R1",
+                    "statement": "青岑运维组判断上游供电波动触发了停机。",
+                    "version": 3,
+                    "from_entity": "e-power",
+                    "to_entity": "e-stop",
+                    "relation_type": "CAUSED",
+                    "asserted_by": "青岑运维组",
+                    "verification_state": "unverified",
+                    "verification_origin": "auto",
+                    "modality": "stated",
+                    "temporal_status": "active",
+                    "display_valid_at_ts": 1783990800000,
+                    "display_valid_at": "2026-07-14 09:00",
+                    "invalid_at_ts": null,
+                    "invalid_at": null,
+                    "valid_at_inferred": false,
+                    "has_open_conflict": true,
+                    "has_open_timeline_proposal": false,
+                    "open_review_ids": ["rv1"],
+                    "best_source_tier": 2
+                  },
+                  {
+                    "id": "r2",
+                    "tag": "R2",
+                    "statement": "河湾检测组怀疑冷却流量联锁触发了停机。",
+                    "version": 2,
+                    "from_entity": "e-flow",
+                    "to_entity": "e-stop",
+                    "relation_type": "CAUSED",
+                    "asserted_by": "河湾检测组",
+                    "verification_state": "unverified",
+                    "verification_origin": "auto",
+                    "modality": "suspected",
+                    "temporal_status": "active",
+                    "display_valid_at_ts": 1783990800000,
+                    "display_valid_at": "2026-07-14 09:00",
+                    "invalid_at_ts": null,
+                    "invalid_at": null,
+                    "valid_at_inferred": false,
+                    "has_open_conflict": true,
+                    "has_open_timeline_proposal": false,
+                    "open_review_ids": ["rv1"],
+                    "best_source_tier": 2
+                  }
+                ]
+              },
+              "issued_tags": [
+                {"tag":"R1","relation_id":"r1","relation_version":3},
+                {"tag":"R2","relation_id":"r2","relation_version":2}
+              ],
+              "quotes": {},
+              "source_ids": [],
+              "version": 7,
+              "excluded_hidden_count": 0
+            }
+          }
+        ]
+      },
+      {
+        "finish_reason": "tool_calls",
+        "calls": [
+          {
+            "id": "c3",
+            "name": "read_evidence",
+            "arguments": {"relation_id":"r1","limit":5,"include_hidden":false},
+            "result": {
+              "summary_zh": "读取青岑运维组的 1 条原文摘录。",
+              "payload": {
+                "items": [
+                  {
+                    "tag": "S1",
+                    "source_id": "s1",
+                    "evidence_id": "ev1",
+                    "chunk_index": 0,
+                    "excerpt": "停机前记录到上游供电波动，我们判断波动触发了停机。",
+                    "reliability_tier": 2,
+                    "title": "运行异常简报",
+                    "speaker": "青岑运维组",
+                    "reference_time_ts": 1783991400000,
+                    "reference_time": "2026-07-14 09:10",
+                    "reference_time_origin": "manual",
+                    "located": "auto",
+                    "synthetic": false
+                  }
+                ],
+                "omitted_count": 0
+              },
+              "issued_tags": [
+                {
+                  "tag": "S1",
+                  "source_id": "s1",
+                  "evidence_id": "ev1",
+                  "chunk_index": 0,
+                  "char_range": [0,25],
+                  "read_version": 7
+                }
+              ],
+              "quotes": {"S1":"停机前记录到上游供电波动，我们判断波动触发了停机。"},
+              "source_ids": ["s1"],
+              "version": 7,
+              "excluded_hidden_count": 0
+            }
+          },
+          {
+            "id": "c4",
+            "name": "read_evidence",
+            "arguments": {"relation_id":"r2","limit":5,"include_hidden":false},
+            "result": {
+              "summary_zh": "读取河湾检测组的 1 条原文摘录。",
+              "payload": {
+                "items": [
+                  {
+                    "tag": "S2",
+                    "source_id": "s2",
+                    "evidence_id": "ev2",
+                    "chunk_index": 0,
+                    "excerpt": "供电记录未见异常，初步怀疑冷却流量联锁触发了停机。",
+                    "reliability_tier": 2,
+                    "title": "停机检测记录",
+                    "speaker": "河湾检测组",
+                    "reference_time_ts": 1783992000000,
+                    "reference_time": "2026-07-14 09:20",
+                    "reference_time_origin": "manual",
+                    "located": "auto",
+                    "synthetic": false
+                  }
+                ],
+                "omitted_count": 0
+              },
+              "issued_tags": [
+                {
+                  "tag": "S2",
+                  "source_id": "s2",
+                  "evidence_id": "ev2",
+                  "chunk_index": 0,
+                  "char_range": [0,25],
+                  "read_version": 7
+                }
+              ],
+              "quotes": {"S2":"供电记录未见异常，初步怀疑冷却流量联锁触发了停机。"},
+              "source_ids": ["s2"],
+              "version": 7,
+              "excluded_hidden_count": 0
+            }
+          }
+        ]
+      }
+    ],
+    "model_final": {
+      "finish_reason": "stop",
+      "text": "截至 2026 年 7 月 14 日 10:00，青岑运维组判断是上游供电波动，河湾检测组则怀疑冷却流量联锁触发。[R1][S1][R2][S2] 现有材料无法确认哪一种解释成立。\n\n- 青岑运维组把停机归因于上游供电波动。[R1][S1]（置信度：中）\n- 河湾检测组称供电记录未见异常，并初步怀疑冷却流量联锁动作。[R2][S2]（置信度：中）\n\n## 下一步\n- 能否找到停机前后的供电记录与流量联锁日志？\n- 两份记录的时间戳能否对齐到同一事件序列？"
+    },
+    "frames": [
+      {
+        "event": "turn",
+        "data": {"user_node_id":"u1"}
+      },
+      {
+        "event": "reasoning",
+        "data": {"text":"先对照双方各自的原始表述。"}
+      },
+      {
+        "event": "token",
+        "data": {"text":"先找出双方各自对"}
+      },
+      {
+        "event": "token",
+        "data": {"text":"停机原因的说法。"}
+      },
+      {
+        "event": "step",
+        "data": {
+          "node_id": "st1",
+          "batch": 1,
+          "intent": "先找出双方各自对停机原因的说法。",
+          "name": "search",
+          "summary_zh": "找到 2 条涉及停机的陈述。",
+          "status": "done",
+          "issued_tags": [
+            {"tag":"R1","relation_id":"r1","relation_version":3},
+            {"tag":"R2","relation_id":"r2","relation_version":2}
+          ]
+        }
+      },
+      {
+        "event": "step",
+        "data": {
+          "node_id": "st2",
+          "batch": 1,
+          "name": "list_relations",
+          "summary_zh": "列出停机事件的 2 条关系，均涉及同一项开放复核。",
+          "status": "done",
+          "issued_tags": [
+            {"tag":"R1","relation_id":"r1","relation_version":3},
+            {"tag":"R2","relation_id":"r2","relation_version":2}
+          ]
+        }
+      },
+      {
+        "event": "step",
+        "data": {
+          "node_id": "st3",
+          "batch": 2,
+          "name": "read_evidence",
+          "summary_zh": "读取青岑运维组的 1 条原文摘录。",
+          "status": "done",
+          "issued_tags": [
+            {
+              "tag": "S1",
+              "source_id": "s1",
+              "evidence_id": "ev1",
+              "chunk_index": 0,
+              "char_range": [0,25],
+              "read_version": 7
+            }
+          ]
+        }
+      },
+      {
+        "event": "step",
+        "data": {
+          "node_id": "st4",
+          "batch": 2,
+          "name": "read_evidence",
+          "summary_zh": "读取河湾检测组的 1 条原文摘录。",
+          "status": "done",
+          "issued_tags": [
+            {
+              "tag": "S2",
+              "source_id": "s2",
+              "evidence_id": "ev2",
+              "chunk_index": 0,
+              "char_range": [0,25],
+              "read_version": 7
+            }
+          ]
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "截至 2026 年 7 月 14 日 10:00，青岑运维组判断是上游供电波动，河湾检测组则怀疑冷却流量联锁触发。[R1][S1][R2][S2] 现有材料无法确认哪一种解释成立。\n\n- 青岑运维组把停机归因于上游供电波动。[R1][S1]（置信度：中）\n- 河湾检测组称供电记录未见异常，并初步怀疑冷却流量联锁动作。[R2][S2]（置信度：中）"
+        }
+      },
+      {
+        "event": "token",
+        "data": {"text":"\n\n## 下一步\n- 能否找到停机前后的供电记录与流量联锁日志？\n- 两份记录的时间戳能否对齐到同一事件序列？"}
+      },
+      {
+        "event": "citations",
+        "data": {
+          "items": [
+            {
+              "tag": "R1",
+              "relation_id": "r1",
+              "flags": []
+            },
+            {
+              "tag": "S1",
+              "source_id": "s1",
+              "chunk_index": 0,
+              "flags": []
+            },
+            {
+              "tag": "R2",
+              "relation_id": "r2",
+              "flags": []
+            },
+            {
+              "tag": "S2",
+              "source_id": "s2",
+              "chunk_index": 0,
+              "flags": []
+            }
+          ],
+          "judgments": []
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "assistant_node_id": "a1",
+          "next_steps": ["能否找到停机前后的供电记录与流量联锁日志？","两份记录的时间戳能否对齐到同一事件序列？"],
+          "steps": 4,
+          "elapsed_ms": 3000
+        }
+      }
+    ],
+    "stored_nodes": [
+      {
+        "id": "u1",
+        "session_id": "sess1",
+        "turn_id": "u1",
+        "parent_id": null,
+        "seq": 0,
+        "kind": "user",
+        "status": "done",
+        "case_version": 7,
+        "created_at_ts": 1783994401000,
+        "payload": {
+          "text": "双方对停机原因的说法有何不同？",
+          "view": {
+            "selected_ids": [],
+            "as_of_ts": 1783994400000,
+            "window_start_ts": null,
+            "open_detail": null
+          },
+          "mode": "review",
+          "origin": "typed"
+        },
+        "source_ids": []
+      },
+      {
+        "id": "st1",
+        "session_id": "sess1",
+        "turn_id": "u1",
+        "parent_id": "u1",
+        "seq": 1,
+        "kind": "step",
+        "status": "done",
+        "case_version": 7,
+        "created_at_ts": 1783994401500,
+        "payload": {
+          "batch": 1,
+          "intent": "先找出双方各自对停机原因的说法。",
+          "name": "search",
+          "args": {
+            "query": "停机",
+            "kinds": ["relation"],
+            "limit": 20,
+            "include_hidden": false
+          },
+          "summary_zh": "找到 2 条涉及停机的陈述。",
+          "issued_tags": [
+            {"tag":"R1","relation_id":"r1","relation_version":3},
+            {"tag":"R2","relation_id":"r2","relation_version":2}
+          ],
+          "result_json": {
+            "items": [
+              {"kind":"relation","id":"r1","statement":"青岑运维组判断上游供电波动触发了停机。","tag":"R1"},
+              {"kind":"relation","id":"r2","statement":"河湾检测组怀疑冷却流量联锁触发了停机。","tag":"R2"}
+            ]
+          },
+          "quotes": {}
+        },
+        "source_ids": []
+      },
+      {
+        "id": "st2",
+        "session_id": "sess1",
+        "turn_id": "u1",
+        "parent_id": "st1",
+        "seq": 2,
+        "kind": "step",
+        "status": "done",
+        "case_version": 7,
+        "created_at_ts": 1783994402000,
+        "payload": {
+          "batch": 1,
+          "name": "list_relations",
+          "args": {
+            "entity_ids": ["e-stop"],
+            "other_entity_ids": [],
+            "source_ids": [],
+            "types": [],
+            "verification_states": [],
+            "modalities": [],
+            "has_open_review": "any",
+            "at_ts": "reference",
+            "window": "none",
+            "include_history": true,
+            "include_future": false,
+            "order": "time",
+            "cursor": "",
+            "limit": 40,
+            "include_hidden": false
+          },
+          "summary_zh": "列出停机事件的 2 条关系，均涉及同一项开放复核。",
+          "issued_tags": [
+            {"tag":"R1","relation_id":"r1","relation_version":3},
+            {"tag":"R2","relation_id":"r2","relation_version":2}
+          ],
+          "result_json": {
+            "total": 2,
+            "facets": {
+              "verification_state": {"unverified":2,"verified":0,"refuted":0},
+              "modality": {"stated":1,"suspected":1,"planned":0,"denied":0},
+              "has_open_review": {"yes":2,"no":0}
+            },
+            "next_cursor": "",
+            "items": [
+              {
+                "id": "r1",
+                "tag": "R1",
+                "statement": "青岑运维组判断上游供电波动触发了停机。",
+                "version": 3,
+                "from_entity": "e-power",
+                "to_entity": "e-stop",
+                "relation_type": "CAUSED",
+                "asserted_by": "青岑运维组",
+                "verification_state": "unverified",
+                "verification_origin": "auto",
+                "modality": "stated",
+                "temporal_status": "active",
+                "display_valid_at_ts": 1783990800000,
+                "display_valid_at": "2026-07-14 09:00",
+                "invalid_at_ts": null,
+                "invalid_at": null,
+                "valid_at_inferred": false,
+                "has_open_conflict": true,
+                "has_open_timeline_proposal": false,
+                "open_review_ids": ["rv1"],
+                "best_source_tier": 2
+              },
+              {
+                "id": "r2",
+                "tag": "R2",
+                "statement": "河湾检测组怀疑冷却流量联锁触发了停机。",
+                "version": 2,
+                "from_entity": "e-flow",
+                "to_entity": "e-stop",
+                "relation_type": "CAUSED",
+                "asserted_by": "河湾检测组",
+                "verification_state": "unverified",
+                "verification_origin": "auto",
+                "modality": "suspected",
+                "temporal_status": "active",
+                "display_valid_at_ts": 1783990800000,
+                "display_valid_at": "2026-07-14 09:00",
+                "invalid_at_ts": null,
+                "invalid_at": null,
+                "valid_at_inferred": false,
+                "has_open_conflict": true,
+                "has_open_timeline_proposal": false,
+                "open_review_ids": ["rv1"],
+                "best_source_tier": 2
+              }
+            ]
+          },
+          "quotes": {}
+        },
+        "source_ids": []
+      },
+      {
+        "id": "st3",
+        "session_id": "sess1",
+        "turn_id": "u1",
+        "parent_id": "st2",
+        "seq": 3,
+        "kind": "step",
+        "status": "done",
+        "case_version": 7,
+        "created_at_ts": 1783994402500,
+        "payload": {
+          "batch": 2,
+          "name": "read_evidence",
+          "args": {"relation_id":"r1","limit":5,"include_hidden":false},
+          "summary_zh": "读取青岑运维组的 1 条原文摘录。",
+          "issued_tags": [
+            {
+              "tag": "S1",
+              "source_id": "s1",
+              "evidence_id": "ev1",
+              "chunk_index": 0,
+              "char_range": [0,25],
+              "read_version": 7
+            }
+          ],
+          "result_json": {
+            "items": [
+              {
+                "tag": "S1",
+                "source_id": "s1",
+                "evidence_id": "ev1",
+                "chunk_index": 0,
+                "excerpt": "停机前记录到上游供电波动，我们判断波动触发了停机。",
+                "reliability_tier": 2,
+                "title": "运行异常简报",
+                "speaker": "青岑运维组",
+                "reference_time_ts": 1783991400000,
+                "reference_time": "2026-07-14 09:10",
+                "reference_time_origin": "manual",
+                "located": "auto",
+                "synthetic": false
+              }
+            ],
+            "omitted_count": 0
+          },
+          "quotes": {"S1":"停机前记录到上游供电波动，我们判断波动触发了停机。"}
+        },
+        "source_ids": ["s1"]
+      },
+      {
+        "id": "st4",
+        "session_id": "sess1",
+        "turn_id": "u1",
+        "parent_id": "st3",
+        "seq": 4,
+        "kind": "step",
+        "status": "done",
+        "case_version": 7,
+        "created_at_ts": 1783994403000,
+        "payload": {
+          "batch": 2,
+          "name": "read_evidence",
+          "args": {"relation_id":"r2","limit":5,"include_hidden":false},
+          "summary_zh": "读取河湾检测组的 1 条原文摘录。",
+          "issued_tags": [
+            {
+              "tag": "S2",
+              "source_id": "s2",
+              "evidence_id": "ev2",
+              "chunk_index": 0,
+              "char_range": [0,25],
+              "read_version": 7
+            }
+          ],
+          "result_json": {
+            "items": [
+              {
+                "tag": "S2",
+                "source_id": "s2",
+                "evidence_id": "ev2",
+                "chunk_index": 0,
+                "excerpt": "供电记录未见异常，初步怀疑冷却流量联锁触发了停机。",
+                "reliability_tier": 2,
+                "title": "停机检测记录",
+                "speaker": "河湾检测组",
+                "reference_time_ts": 1783992000000,
+                "reference_time": "2026-07-14 09:20",
+                "reference_time_origin": "manual",
+                "located": "auto",
+                "synthetic": false
+              }
+            ],
+            "omitted_count": 0
+          },
+          "quotes": {"S2":"供电记录未见异常，初步怀疑冷却流量联锁触发了停机。"}
+        },
+        "source_ids": ["s2"]
+      },
+      {
+        "id": "a1",
+        "session_id": "sess1",
+        "turn_id": "u1",
+        "parent_id": "st4",
+        "seq": 5,
+        "kind": "assistant",
+        "status": "done",
+        "case_version": 7,
+        "created_at_ts": 1783994404000,
+        "payload": {
+          "text": "截至 2026 年 7 月 14 日 10:00，青岑运维组判断是上游供电波动，河湾检测组则怀疑冷却流量联锁触发。[R1][S1][R2][S2] 现有材料无法确认哪一种解释成立。\n\n- 青岑运维组把停机归因于上游供电波动。[R1][S1]（置信度：中）\n- 河湾检测组称供电记录未见异常，并初步怀疑冷却流量联锁动作。[R2][S2]（置信度：中）",
+          "citations": {
+            "items": [
+              {
+                "tag": "R1",
+                "relation_id": "r1",
+                "flags": []
+              },
+              {
+                "tag": "S1",
+                "source_id": "s1",
+                "chunk_index": 0,
+                "flags": []
+              },
+              {
+                "tag": "R2",
+                "relation_id": "r2",
+                "flags": []
+              },
+              {
+                "tag": "S2",
+                "source_id": "s2",
+                "chunk_index": 0,
+                "flags": []
+              }
+            ],
+            "judgments": []
+          },
+          "next_steps": ["能否找到停机前后的供电记录与流量联锁日志？","两份记录的时间戳能否对齐到同一事件序列？"],
+          "model": "scripted-model",
+          "thinking": "low"
+        },
+        "source_ids": ["s1","s2"]
+      }
+    ],
+    "reopened": {
+      "id": "sess1",
+      "title": "双方对停机原因的说法有何不同？",
+      "updated_at_ts": 1783994404000,
+      "mode": "review",
+      "turn_count": 1,
+      "created_at_ts": 1783994400500,
+      "last_leaf_id": "a1",
+      "prompt_version": "f6-4",
+      "nodes": [
+        {"id":"u1","parent_id":null,"kind":"user","status":"done","question_text":"双方对停机原因的说法有何不同？"},
+        {"id":"st1","parent_id":"u1","kind":"step","status":"done"},
+        {"id":"st2","parent_id":"st1","kind":"step","status":"done"},
+        {"id":"st3","parent_id":"st2","kind":"step","status":"done"},
+        {"id":"st4","parent_id":"st3","kind":"step","status":"done"},
+        {"id":"a1","parent_id":"st4","kind":"assistant","status":"done","answer_preview":"截至 2026 年 7 月 14 日 10:00，青岑运维组判断是上游供电波动，河湾检测组则怀疑冷却流量联锁触发。[R1][S1][R2][S2] 现有材料无法"}
+      ],
+      "path": [
+        {
+          "id": "u1",
+          "kind": "user",
+          "created_at_ts": 1783994401000,
+          "payload": {
+            "text": "双方对停机原因的说法有何不同？",
+            "view": {
+              "selected_ids": [],
+              "as_of_ts": 1783994400000,
+              "window_start_ts": null,
+              "open_detail": null
+            },
+            "mode": "review",
+            "origin": "typed"
+          }
+        },
+        {
+          "id": "st1",
+          "kind": "step",
+          "created_at_ts": 1783994401500,
+          "payload": {
+            "batch": 1,
+            "intent": "先找出双方各自对停机原因的说法。",
+            "name": "search",
+            "args": {
+              "query": "停机",
+              "kinds": ["relation"],
+              "limit": 20,
+              "include_hidden": false
+            },
+            "summary_zh": "找到 2 条涉及停机的陈述。",
+            "issued_tags": [
+              {"tag":"R1","relation_id":"r1","relation_version":3},
+              {"tag":"R2","relation_id":"r2","relation_version":2}
+            ]
+          }
+        },
+        {
+          "id": "st2",
+          "kind": "step",
+          "created_at_ts": 1783994402000,
+          "payload": {
+            "batch": 1,
+            "name": "list_relations",
+            "args": {
+              "entity_ids": ["e-stop"],
+              "other_entity_ids": [],
+              "source_ids": [],
+              "types": [],
+              "verification_states": [],
+              "modalities": [],
+              "has_open_review": "any",
+              "at_ts": "reference",
+              "window": "none",
+              "include_history": true,
+              "include_future": false,
+              "order": "time",
+              "cursor": "",
+              "limit": 40,
+              "include_hidden": false
+            },
+            "summary_zh": "列出停机事件的 2 条关系，均涉及同一项开放复核。",
+            "issued_tags": [
+              {"tag":"R1","relation_id":"r1","relation_version":3},
+              {"tag":"R2","relation_id":"r2","relation_version":2}
+            ]
+          }
+        },
+        {
+          "id": "st3",
+          "kind": "step",
+          "created_at_ts": 1783994402500,
+          "payload": {
+            "batch": 2,
+            "name": "read_evidence",
+            "args": {"relation_id":"r1","limit":5,"include_hidden":false},
+            "summary_zh": "读取青岑运维组的 1 条原文摘录。",
+            "issued_tags": [
+              {
+                "tag": "S1",
+                "source_id": "s1",
+                "evidence_id": "ev1",
+                "chunk_index": 0,
+                "char_range": [0,25],
+                "read_version": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "st4",
+          "kind": "step",
+          "created_at_ts": 1783994403000,
+          "payload": {
+            "batch": 2,
+            "name": "read_evidence",
+            "args": {"relation_id":"r2","limit":5,"include_hidden":false},
+            "summary_zh": "读取河湾检测组的 1 条原文摘录。",
+            "issued_tags": [
+              {
+                "tag": "S2",
+                "source_id": "s2",
+                "evidence_id": "ev2",
+                "chunk_index": 0,
+                "char_range": [0,25],
+                "read_version": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "a1",
+          "kind": "assistant",
+          "created_at_ts": 1783994404000,
+          "payload": {
+            "text": "截至 2026 年 7 月 14 日 10:00，青岑运维组判断是上游供电波动，河湾检测组则怀疑冷却流量联锁触发。[R1][S1][R2][S2] 现有材料无法确认哪一种解释成立。\n\n- 青岑运维组把停机归因于上游供电波动。[R1][S1]（置信度：中）\n- 河湾检测组称供电记录未见异常，并初步怀疑冷却流量联锁动作。[R2][S2]（置信度：中）",
+            "citations": {
+              "items": [
+                {
+                  "tag": "R1",
+                  "relation_id": "r1",
+                  "flags": []
+                },
+                {
+                  "tag": "S1",
+                  "source_id": "s1",
+                  "chunk_index": 0,
+                  "flags": []
+                },
+                {
+                  "tag": "R2",
+                  "relation_id": "r2",
+                  "flags": []
+                },
+                {
+                  "tag": "S2",
+                  "source_id": "s2",
+                  "chunk_index": 0,
+                  "flags": []
+                }
+              ],
+              "judgments": []
+            },
+            "next_steps": ["能否找到停机前后的供电记录与流量联锁日志？","两份记录的时间戳能否对齐到同一事件序列？"],
+            "model": "scripted-model",
+            "thinking": "low"
+          }
+        }
+      ]
+    }
+  },
+  "turn_2": {
+    "_comment": "继续 a1。分析师在发起本回合前将会话切换至自动整理，u2 冻结 auto_organize。创建猜想即时执行，复核裁决仍须确认。重开参数 leaf=a2。",
+    "request": {
+      "parent_id": "a1",
+      "text": "把这个推测记为一个待核实的假设。再提出一条建议，在取得原始记录前把冲突复核保持为待定，等我确认。",
+      "view": {
+        "selected_ids": [],
+        "as_of_ts": 1783994400000,
+        "window_start_ts": null,
+        "open_detail": null
+      },
+      "origin": "typed",
+      "thinking": "off"
+    },
+    "digest": "## 已完成回合\n问题：双方对停机原因的说法有何不同？\n回答：\n截至 2026 年 7 月 14 日 10:00，青岑运维组判断是上游供电波动，河湾检测组则怀疑冷却流量联锁触发。[R1][S1][R2][S2] 现有材料无法确认哪一种解释成立。\n\n- 青岑运维组把停机归因于上游供电波动。[R1][S1]（置信度：中）\n- 河湾检测组称供电记录未见异常，并初步怀疑冷却流量联锁动作。[R2][S2]（置信度：中）\n\n## 可核对的标签\n- [R1] 关系 r1（版本 3）\n- [R2] 关系 r2（版本 2）\n- [S1] 信源 s1，第 0 块，摘录 ev1（读取版本 7）\n- [S2] 信源 s2，第 0 块，摘录 ev2（读取版本 7）\n\n## 动作与提议\n（无）",
+    "model_rounds": [
+      {
+        "finish_reason": "tool_calls",
+        "calls": [
+          {
+            "id": "c5",
+            "name": "act",
+            "arguments": {
+              "kind": "create_hypothesis",
+              "args": {
+                "from_entity": "e-flow",
+                "to_entity": "e-stop",
+                "relation_type": "CAUSED",
+                "predicate": "触发",
+                "statement": "冷却流量联锁可能触发了停机。",
+                "modality": "suspected",
+                "valid_at_ts": 1783990800000,
+                "invalid_at_ts": "open",
+                "tags": ["待核实"]
+              },
+              "reason": "按分析师指示保留待核实的解释。"
+            },
+            "result": {
+              "applied": true,
+              "status": "applied",
+              "node_id": "ac1",
+              "summary_zh": "已记录 1 条待核实假设。",
+              "result": {"relation_id":"r3"}
+            }
+          },
+          {
+            "id": "c6",
+            "name": "act",
+            "arguments": {
+              "kind": "resolve_review",
+              "args": {"review_id":"rv1","action":"hold","note":"等待供电记录和冷却流量联锁日志。"},
+              "reason": "先补齐可区分两种解释的原始记录。"
+            },
+            "result": {"applied":false,"status":"proposed","node_id":"p1"}
+          }
+        ]
+      }
+    ],
+    "model_final": {"finish_reason":"stop","text":"已将“冷却流量联锁可能触发停机”记为待核实的人工猜想。已建议将冲突复核保留为待定并补充说明，等待你确认。"},
+    "frames": [
+      {
+        "event": "turn",
+        "data": {"user_node_id":"u2"}
+      },
+      {
+        "event": "action",
+        "data": {"node_id":"ac1","kind":"create_hypothesis","summary_zh":"已记录 1 条待核实假设。","undo_available":true}
+      },
+      {
+        "event": "proposal",
+        "data": {
+          "node_id": "p1",
+          "kind": "resolve_review",
+          "preview": {
+            "title": "将停机原因冲突保留为待定",
+            "summary_zh": "保留开放复核并添加补证说明。",
+            "changes": [
+              {"label":"复核状态","before":"开放","after":"开放"},
+              {"label":"复核说明","before":"无","after":"等待供电记录和冷却流量联锁日志。"}
+            ],
+            "warnings": []
+          }
+        }
+      },
+      {
+        "event": "token",
+        "data": {"text":"已将“冷却流量联锁可能触发停机”记为待核实的人工猜想。已建议将冲突复核保留为待定并补充说明，等待你确认。"}
+      },
+      {
+        "event": "citations",
+        "data": {
+          "items": [],
+          "judgments": []
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "assistant_node_id": "a2",
+          "next_steps": [],
+          "steps": 2,
+          "elapsed_ms": 1500
+        }
+      }
+    ],
+    "stored_nodes": [
+      {
+        "id": "u2",
+        "session_id": "sess1",
+        "turn_id": "u2",
+        "parent_id": "a1",
+        "seq": 0,
+        "kind": "user",
+        "status": "done",
+        "case_version": 7,
+        "created_at_ts": 1783994405000,
+        "payload": {
+          "text": "把这个推测记为一个待核实的假设。再提出一条建议，在取得原始记录前把冲突复核保持为待定，等我确认。",
+          "view": {
+            "selected_ids": [],
+            "as_of_ts": 1783994400000,
+            "window_start_ts": null,
+            "open_detail": null
+          },
+          "mode": "auto_organize",
+          "origin": "typed"
+        },
+        "source_ids": []
+      },
+      {
+        "id": "ac1",
+        "session_id": "sess1",
+        "turn_id": "u2",
+        "parent_id": "u2",
+        "seq": 1,
+        "kind": "action",
+        "status": "applied",
+        "case_version": 8,
+        "created_at_ts": 1783994405500,
+        "payload": {
+          "kind": "create_hypothesis",
+          "args": {
+            "from_entity": "e-flow",
+            "to_entity": "e-stop",
+            "relation_type": "CAUSED",
+            "predicate": "触发",
+            "statement": "冷却流量联锁可能触发了停机。",
+            "modality": "suspected",
+            "valid_at_ts": 1783990800000,
+            "invalid_at_ts": "open",
+            "tags": ["待核实"]
+          },
+          "reason": "按分析师指示保留待核实的解释。",
+          "result": {"relation_id":"r3"},
+          "inverse": {"relation_id":"r3","expected_relation_version":1}
+        },
+        "source_ids": []
+      },
+      {
+        "id": "p1",
+        "session_id": "sess1",
+        "turn_id": "u2",
+        "parent_id": "ac1",
+        "seq": 2,
+        "kind": "proposal",
+        "status": "pending",
+        "case_version": 8,
+        "created_at_ts": 1783994406000,
+        "payload": {
+          "kind": "resolve_review",
+          "args": {"review_id":"rv1","action":"hold","note":"等待供电记录和冷却流量联锁日志。"},
+          "reason": "先补齐可区分两种解释的原始记录。",
+          "preview": {
+            "title": "将停机原因冲突保留为待定",
+            "summary_zh": "保留开放复核并添加补证说明。",
+            "changes": [
+              {"label":"复核状态","before":"开放","after":"开放"},
+              {"label":"复核说明","before":"无","after":"等待供电记录和冷却流量联锁日志。"}
+            ],
+            "warnings": []
+          },
+          "expected_versions": {
+            "relations": {"r1":3,"r2":2},
+            "entities": {},
+            "reviews": {"rv1":2}
+          }
+        },
+        "source_ids": []
+      },
+      {
+        "id": "a2",
+        "session_id": "sess1",
+        "turn_id": "u2",
+        "parent_id": "p1",
+        "seq": 3,
+        "kind": "assistant",
+        "status": "done",
+        "case_version": 8,
+        "created_at_ts": 1783994406500,
+        "payload": {
+          "text": "已将“冷却流量联锁可能触发停机”记为待核实的人工猜想。已建议将冲突复核保留为待定并补充说明，等待你确认。",
+          "citations": {
+            "items": [],
+            "judgments": []
+          },
+          "next_steps": [],
+          "model": "scripted-model",
+          "thinking": "off"
+        },
+        "source_ids": []
+      }
+    ],
+    "reopened": {
+      "id": "sess1",
+      "title": "双方对停机原因的说法有何不同？",
+      "updated_at_ts": 1783994406500,
+      "mode": "auto_organize",
+      "turn_count": 2,
+      "created_at_ts": 1783994400500,
+      "last_leaf_id": "a2",
+      "prompt_version": "f6-4",
+      "nodes": [
+        {"id":"u1","parent_id":null,"kind":"user","status":"done","question_text":"双方对停机原因的说法有何不同？"},
+        {"id":"st1","parent_id":"u1","kind":"step","status":"done"},
+        {"id":"st2","parent_id":"st1","kind":"step","status":"done"},
+        {"id":"st3","parent_id":"st2","kind":"step","status":"done"},
+        {"id":"st4","parent_id":"st3","kind":"step","status":"done"},
+        {"id":"a1","parent_id":"st4","kind":"assistant","status":"done","answer_preview":"截至 2026 年 7 月 14 日 10:00，青岑运维组判断是上游供电波动，河湾检测组则怀疑冷却流量联锁触发。[R1][S1][R2][S2] 现有材料无法"},
+        {
+          "id": "u2",
+          "parent_id": "a1",
+          "kind": "user",
+          "status": "done",
+          "question_text": "把这个推测记为一个待核实的假设。再提出一条建议，在取得原始记录前把冲突复核保持为待定，等我确认。"
+        },
+        {"id":"ac1","parent_id":"u2","kind":"action","status":"applied"},
+        {"id":"p1","parent_id":"ac1","kind":"proposal","status":"pending"},
+        {"id":"a2","parent_id":"p1","kind":"assistant","status":"done","answer_preview":"已将“冷却流量联锁可能触发停机”记为待核实的人工猜想。已建议将冲突复核保留为待定并补充说明，等待你确认。"}
+      ],
+      "path": [
+        {
+          "id": "u1",
+          "kind": "user",
+          "created_at_ts": 1783994401000,
+          "payload": {
+            "text": "双方对停机原因的说法有何不同？",
+            "view": {
+              "selected_ids": [],
+              "as_of_ts": 1783994400000,
+              "window_start_ts": null,
+              "open_detail": null
+            },
+            "mode": "review",
+            "origin": "typed"
+          }
+        },
+        {
+          "id": "st1",
+          "kind": "step",
+          "created_at_ts": 1783994401500,
+          "payload": {
+            "batch": 1,
+            "intent": "先找出双方各自对停机原因的说法。",
+            "name": "search",
+            "args": {
+              "query": "停机",
+              "kinds": ["relation"],
+              "limit": 20,
+              "include_hidden": false
+            },
+            "summary_zh": "找到 2 条涉及停机的陈述。",
+            "issued_tags": [
+              {"tag":"R1","relation_id":"r1","relation_version":3},
+              {"tag":"R2","relation_id":"r2","relation_version":2}
+            ]
+          }
+        },
+        {
+          "id": "st2",
+          "kind": "step",
+          "created_at_ts": 1783994402000,
+          "payload": {
+            "batch": 1,
+            "name": "list_relations",
+            "args": {
+              "entity_ids": ["e-stop"],
+              "other_entity_ids": [],
+              "source_ids": [],
+              "types": [],
+              "verification_states": [],
+              "modalities": [],
+              "has_open_review": "any",
+              "at_ts": "reference",
+              "window": "none",
+              "include_history": true,
+              "include_future": false,
+              "order": "time",
+              "cursor": "",
+              "limit": 40,
+              "include_hidden": false
+            },
+            "summary_zh": "列出停机事件的 2 条关系，均涉及同一项开放复核。",
+            "issued_tags": [
+              {"tag":"R1","relation_id":"r1","relation_version":3},
+              {"tag":"R2","relation_id":"r2","relation_version":2}
+            ]
+          }
+        },
+        {
+          "id": "st3",
+          "kind": "step",
+          "created_at_ts": 1783994402500,
+          "payload": {
+            "batch": 2,
+            "name": "read_evidence",
+            "args": {"relation_id":"r1","limit":5,"include_hidden":false},
+            "summary_zh": "读取青岑运维组的 1 条原文摘录。",
+            "issued_tags": [
+              {
+                "tag": "S1",
+                "source_id": "s1",
+                "evidence_id": "ev1",
+                "chunk_index": 0,
+                "char_range": [0,25],
+                "read_version": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "st4",
+          "kind": "step",
+          "created_at_ts": 1783994403000,
+          "payload": {
+            "batch": 2,
+            "name": "read_evidence",
+            "args": {"relation_id":"r2","limit":5,"include_hidden":false},
+            "summary_zh": "读取河湾检测组的 1 条原文摘录。",
+            "issued_tags": [
+              {
+                "tag": "S2",
+                "source_id": "s2",
+                "evidence_id": "ev2",
+                "chunk_index": 0,
+                "char_range": [0,25],
+                "read_version": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "a1",
+          "kind": "assistant",
+          "created_at_ts": 1783994404000,
+          "payload": {
+            "text": "截至 2026 年 7 月 14 日 10:00，青岑运维组判断是上游供电波动，河湾检测组则怀疑冷却流量联锁触发。[R1][S1][R2][S2] 现有材料无法确认哪一种解释成立。\n\n- 青岑运维组把停机归因于上游供电波动。[R1][S1]（置信度：中）\n- 河湾检测组称供电记录未见异常，并初步怀疑冷却流量联锁动作。[R2][S2]（置信度：中）",
+            "citations": {
+              "items": [
+                {
+                  "tag": "R1",
+                  "relation_id": "r1",
+                  "flags": []
+                },
+                {
+                  "tag": "S1",
+                  "source_id": "s1",
+                  "chunk_index": 0,
+                  "flags": []
+                },
+                {
+                  "tag": "R2",
+                  "relation_id": "r2",
+                  "flags": []
+                },
+                {
+                  "tag": "S2",
+                  "source_id": "s2",
+                  "chunk_index": 0,
+                  "flags": []
+                }
+              ],
+              "judgments": []
+            },
+            "next_steps": ["能否找到停机前后的供电记录与流量联锁日志？","两份记录的时间戳能否对齐到同一事件序列？"],
+            "model": "scripted-model",
+            "thinking": "low"
+          }
+        },
+        {
+          "id": "u2",
+          "kind": "user",
+          "created_at_ts": 1783994405000,
+          "payload": {
+            "text": "把这个推测记为一个待核实的假设。再提出一条建议，在取得原始记录前把冲突复核保持为待定，等我确认。",
+            "view": {
+              "selected_ids": [],
+              "as_of_ts": 1783994400000,
+              "window_start_ts": null,
+              "open_detail": null
+            },
+            "mode": "auto_organize",
+            "origin": "typed"
+          }
+        },
+        {
+          "id": "ac1",
+          "kind": "action",
+          "created_at_ts": 1783994405500,
+          "payload": {
+            "kind": "create_hypothesis",
+            "args": {
+              "from_entity": "e-flow",
+              "to_entity": "e-stop",
+              "relation_type": "CAUSED",
+              "predicate": "触发",
+              "statement": "冷却流量联锁可能触发了停机。",
+              "modality": "suspected",
+              "valid_at_ts": 1783990800000,
+              "invalid_at_ts": "open",
+              "tags": ["待核实"]
+            },
+            "reason": "按分析师指示保留待核实的解释。",
+            "result": {"relation_id":"r3"},
+            "undo_available": true
+          }
+        },
+        {
+          "id": "p1",
+          "kind": "proposal",
+          "created_at_ts": 1783994406000,
+          "payload": {
+            "kind": "resolve_review",
+            "args": {"review_id":"rv1","action":"hold","note":"等待供电记录和冷却流量联锁日志。"},
+            "reason": "先补齐可区分两种解释的原始记录。",
+            "preview": {
+              "title": "将停机原因冲突保留为待定",
+              "summary_zh": "保留开放复核并添加补证说明。",
+              "changes": [
+                {"label":"复核状态","before":"开放","after":"开放"},
+                {"label":"复核说明","before":"无","after":"等待供电记录和冷却流量联锁日志。"}
+              ],
+              "warnings": []
+            }
+          }
+        },
+        {
+          "id": "a2",
+          "kind": "assistant",
+          "created_at_ts": 1783994406500,
+          "payload": {
+            "text": "已将“冷却流量联锁可能触发停机”记为待核实的人工猜想。已建议将冲突复核保留为待定并补充说明，等待你确认。",
+            "citations": {
+              "items": [],
+              "judgments": []
+            },
+            "next_steps": [],
+            "model": "scripted-model",
+            "thinking": "off"
+          }
+        }
+      ]
+    }
+  },
+  "review_hypothesis": {
+    "_comment": "独立向量。需审核模式下，同一项创建猜想请求产生待确认提议。",
+    "mode": "review",
+    "frame": {
+      "event": "proposal",
+      "data": {
+        "node_id": "p2",
+        "kind": "create_hypothesis",
+        "preview": {"title":"创建人工猜想","summary_zh":"建议记录这条待核实的解释。","changes":[],"warnings":[]}
+      }
+    },
+    "result": {"applied":false,"status":"proposed","node_id":"p2"}
+  },
+  "patch_session_request": {"last_leaf_id":"a2"},
+  "quote": {
+    "_comment": "带 S1 发号绑定的步骤，以及独立原话路由的响应。",
+    "node_id": "st3",
+    "tag": "S1",
+    "response": {"text":"停机前记录到上游供电波动，我们判断波动触发了停机。"}
+  },
+  "confirmation": {
+    "_comment": "确认 p1，随后重试。重新读取的提议节点带相同决策 ID，骨架状态为 applied。",
+    "node_id": "p1",
+    "receipt": {"decision_id":"d1","version":9},
+    "retry_receipt": {"decision_id":"d1","version":9},
+    "stored_node": {
+      "id": "p1",
+      "session_id": "sess1",
+      "turn_id": "u2",
+      "parent_id": "ac1",
+      "seq": 2,
+      "kind": "proposal",
+      "status": "applied",
+      "case_version": 9,
+      "created_at_ts": 1783994406000,
+      "payload": {
+        "kind": "resolve_review",
+        "args": {"review_id":"rv1","action":"hold","note":"等待供电记录和冷却流量联锁日志。"},
+        "reason": "先补齐可区分两种解释的原始记录。",
+        "preview": {
+          "title": "将停机原因冲突保留为待定",
+          "summary_zh": "保留开放复核并添加补证说明。",
+          "changes": [
+            {"label":"复核状态","before":"开放","after":"开放"},
+            {"label":"复核说明","before":"无","after":"等待供电记录和冷却流量联锁日志。"}
+          ],
+          "warnings": []
+        },
+        "expected_versions": {
+          "relations": {"r1":3,"r2":2},
+          "entities": {},
+          "reviews": {"rv1":2}
+        },
+        "decision_id": "d1"
+      },
+      "source_ids": []
+    },
+    "reopened_skeleton": {"id":"p1","parent_id":"ac1","kind":"proposal","status":"applied"},
+    "reopened_node": {
+      "id": "p1",
+      "kind": "proposal",
+      "created_at_ts": 1783994406000,
+      "payload": {
+        "kind": "resolve_review",
+        "args": {"review_id":"rv1","action":"hold","note":"等待供电记录和冷却流量联锁日志。"},
+        "reason": "先补齐可区分两种解释的原始记录。",
+        "preview": {
+          "title": "将停机原因冲突保留为待定",
+          "summary_zh": "保留开放复核并添加补证说明。",
+          "changes": [
+            {"label":"复核状态","before":"开放","after":"开放"},
+            {"label":"复核说明","before":"无","after":"等待供电记录和冷却流量联锁日志。"}
+          ],
+          "warnings": []
+        },
+        "decision_id": "d1"
+      }
+    }
+  },
+  "citation_validation": {
+    "_comment": "独立引用校验向量。R1 发号时为版本 3，当前已到 4。R99 从未发放。",
+    "text": "- 运维记录提供了一个有待核对的解释。[R1][S1][R99]（置信度：低）",
+    "current_relation_versions": {"r1":4,"r2":2},
+    "citations": {
+      "items": [
+        {
+          "tag": "R1",
+          "relation_id": "r1",
+          "flags": ["changed"]
+        },
+        {
+          "tag": "S1",
+          "source_id": "s1",
+          "chunk_index": 0,
+          "flags": []
+        },
+        {
+          "tag": "R99",
+          "flags": ["invalid"]
+        }
+      ],
+      "judgments": []
+    }
+  },
+  "error_frame": {
+    "event": "error",
+    "data": {"code":"canceled","message":"The turn was canceled."}
+  }
+}

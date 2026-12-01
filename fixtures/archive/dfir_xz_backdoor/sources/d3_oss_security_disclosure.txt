@@ -1,0 +1,12 @@
+oss-security 邮件列表紧急安全披露：XZ Utils 5.6.0 / 5.6.1 供应链后门技术分析
+发布时间：2024-03-29T15:30:00Z
+作者：Andres Freund（安德烈斯·弗罗因德）
+来源类别：威胁情报与逆向技术复盘报告（T2）
+
+一、供应链投毒确认
+经过对 Debian Sid 中 XZ Utils 5.6.0 与 5.6.1 官方发布 tarball 与上游 Git 仓库源码的逐字节比对与逆向分析，Andres Freund 证实：联合维护者 Jia Tan（JiaT75）发布的 XZ Utils 5.6.0 和 5.6.1 源码发布包被植入了高度隐蔽的多阶段供应链后门（直接推翻了 Jia Tan 关于测试文件仅用于单元测试、不含运行时代码的否认声明）。
+
+二、多阶段后门触发链（IFUNC 劫持至 sshd 远程代码执行）
+1. 注入器隐藏：仅存在于 Jia Tan 签名发布的 release tarball（未出现在公开 Git 源码树中）的 `m4/build-to-host.m4` 构建宏脚本在编译阶段被触发。
+2. 载荷提取：构建脚本从 Git 仓库内伪装成损坏压缩测试文件的 `tests/files/bad-3-corrupt_lzma2.xz` 与 `tests/files/good-large_compressed.lzma` 中解密并提取出第二阶段混淆 Shell 脚本与预编译二进制后门目标文件，将其静态注入编译生成的 `liblzma.so` 中。
+3. `sshd` 劫持：当 `sshd`（OpenSSH 服务端）通过 `libsystemd` 加载受感染的 `liblzma.so` 时，后门利用 GNU `IFUNC`（间接函数）解析机制，在动态链接器层面将 OpenSSL 的 `RSA_public_decrypt` 函数重定向至恶意代码。持有特定 Ed448 私钥的攻击者可在 SSH 认证前在目标服务器上执行任意远程代码（Pre-auth RCE）。

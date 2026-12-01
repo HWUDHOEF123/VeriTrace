@@ -1,0 +1,1347 @@
+{
+  "007e84757e3049628fa7a5b4b1cf9713": {
+    "relation_id": "007e84757e3049628fa7a5b4b1cf9713",
+    "evidences": []
+  },
+  "0097effb-8efe-5b3a-9249-b5f4e24ceef9": {
+    "relation_id": "0097effb-8efe-5b3a-9249-b5f4e24ceef9",
+    "evidences": [
+      {
+        "id": "1cc61a55-36c6-5eeb-b6c2-fa69863127ad",
+        "record_kind": "source_excerpt",
+        "source_id": "S6",
+        "origin_key": "unknown",
+        "episode_id": "52c57237-bcb1-5b50-9ae8-98471ea0428a",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1702641600000,
+        "title": "分析员笔记：LK-99 复现风波后的材料研究观察",
+        "excerpt": "这次就把 LK-99 的室温常压超导传闻归档吧，现有复现结果已经把这个说法推翻了。另有一个问题我想以后再看：铜掺杂磷灰石的平带结构或许还能给后续理论研究一些启发，值得找可信的计算和直接测量对照。\n\n下次再看类似消息，我会分开记录未经同行评审的预印本、转发量很高的视频，以及独立团队可复核的原始测量。前两种线索可以带来问题，真正判断材料性质还是得回到可重复的测量。",
+        "located": "none",
+        "synthetic": true,
+        "raw_from_entity": "f9df5c38-214d-4f0a-81c2-fa9311101acf",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "未经同行评审的预印本与转发量很高的视频一样，只能带来问题，不能作为判断 LK-99 等材料性质的依据。",
+        "modality": "denied",
+        "asserted_by": null,
+        "auto_tags": [
+          "未经同行评审",
+          "预印本",
+          "材料性质判断"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 181
+        }
+      }
+    ]
+  },
+  "04786314-8e27-509f-a485-19875cd5c2c7": {
+    "relation_id": "04786314-8e27-509f-a485-19875cd5c2c7",
+    "evidences": [
+      {
+        "id": "5e0d744a-4eb2-5f7c-bce1-8600e2460562",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "unknown",
+        "episode_id": "7dbee12d-1b5a-5b47-ad10-5828df2122fd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1692180000000,
+        "title": "实验通报：马普固态研究所证实纯单晶 LK-99 为绝缘体",
+        "excerpt": "德国马克斯·普朗克固态研究所（Max Planck Institute for Solid State Research）的电学测量确认，LK-99 纯单晶是透明绝缘体。透光的 LK-99 纯单晶电阻很高，在所测温区内没有发生超导相变。\n\n研究人员用浮区法长出 LK-99 纯单晶。这个样品不含硫化亚铜（Cu2S）杂质，因此可以直接测量 LK-99 材料本身的电学性质。",
+        "located": "none",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "f58661b4-ca9a-41e3-93f8-455f32ef6099",
+        "statement": "LK-99 纯单晶样品不含硫化亚铜（Cu2S）杂质。",
+        "modality": "denied",
+        "asserted_by": null,
+        "auto_tags": [
+          "杂质",
+          "样品纯度"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 185
+        }
+      }
+    ]
+  },
+  "077c0c76-3c29-55c3-87d3-d449f4a946d4": {
+    "relation_id": "077c0c76-3c29-55c3-87d3-d449f4a946d4",
+    "evidences": [
+      {
+        "id": "94bc5bde-2425-5531-8272-03500221e859",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:26e028f78bc0697f553cfbc8390ad820ba5f6b636f2c35eb5f44a76ee96640e5",
+        "episode_id": "0427e2ec-0670-56a7-8d71-f6afe4f8191d",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1702450800000,
+        "title": "学会公告：韩国超导低温学会白皮书正式终结 LK-99 核查",
+        "excerpt": "白皮书确认，截至 2023 年 12 月 13 日，没有独立实验提供支持 LK-99 室温常压超导的证据。各组的复现样品没有同时呈现零电阻和迈斯纳效应，委员会也未获得原团队的样品用于交叉测量。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "1c6e1c25-9bd2-40e5-a445-534d9d99215b",
+        "statement": "白皮书指出，各组的复现样品没有同时呈现零电阻和迈斯纳效应。",
+        "modality": "denied",
+        "asserted_by": "LK-99 验证委员会",
+        "auto_tags": [
+          "零电阻",
+          "复现样品",
+          "迈斯纳效应"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 201
+        }
+      }
+    ]
+  },
+  "0889804a-08a1-53b3-8b75-6531c88decfd": {
+    "relation_id": "0889804a-08a1-53b3-8b75-6531c88decfd",
+    "evidences": [
+      {
+        "id": "5ef28e67-bd13-596e-bdfb-e37493b4628f",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "c356bdfa-8b2e-5b32-8ed9-6872072f3969",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1691456400000,
+        "title": "实验通报：中科院物理所与北大证实硫化亚铜相变致电阻骤降",
+        "excerpt": "中国科学院物理研究所（IOP CAS）比较了不同硫化亚铜含量的 LK-99 样品。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "efb60bdd-7c41-4596-9224-96a7b1bda3d6",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "中国科学院物理研究所（IOP CAS）对LK-99样品进行复现实验，比较了不同硫化亚铜含量的LK-99样品的电阻。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "复现实验",
+          "电阻测量"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 283
+        }
+      }
+    ]
+  },
+  "1129b393-6806-5ae5-9d48-c5751e656d2e": {
+    "relation_id": "1129b393-6806-5ae5-9d48-c5751e656d2e",
+    "evidences": [
+      {
+        "id": "6b0f1e38-4015-5c70-b3d7-35a6fa64a588",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:6eadea521cf2dbdc09b9f5fc3b5581ec45f7203b31f67734172aee5d18478fcd",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "7 月 22 日，韩国量子能源研究中心（QERC）的 Sukbae Lee（李硕裴）与 Ji-Hoon Kim（金智勋）等人在 arXiv 上传了编号为 2307.12008 的预印本。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "c8fc7498-5c7c-461a-979c-799a55e8350a",
+        "raw_to_entity": "98e54a8a-8082-4540-a8d4-46c8f62f9644",
+        "statement": "编号为 2307.12008 的预印本于 2023 年 7 月 22 日上传至 arXiv。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "预印本上传",
+          "2023年7月"
+        ],
+        "valid_at_ts": 1689955200000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "1552d96f-ea69-52fd-919f-73a4497303d8": {
+    "relation_id": "1552d96f-ea69-52fd-919f-73a4497303d8",
+    "evidences": [
+      {
+        "id": "017578f5-948b-5203-90d1-10626187f3b4",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:1549a695e05a32b715413b990da344bd5ebf668bedfbf533d78c830f21ab17f3",
+        "episode_id": "5c5b8ac8-82a1-5a09-a230-9b6cb3695aa8",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1690856400000,
+        "title": "社交平台热帖截图：网传实验室成功复现 LK-99 悬浮",
+        "excerpt": "实验室已复现 LK-99 的抗磁悬浮！",
+        "located": "auto",
+        "image_id": "draft-0a2c6f337eb5-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "e719fee3-f679-4063-ab35-df32329df10b",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "超导前线观察于2023-08-01 10:20发帖声称其实验室已复现 LK-99 的抗磁悬浮现象。",
+        "modality": "stated",
+        "asserted_by": "超导前线观察",
+        "auto_tags": [
+          "抗磁悬浮",
+          "复现"
+        ],
+        "valid_at_ts": 1690856400000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 382
+        }
+      }
+    ]
+  },
+  "1a35881b-1d10-56b6-b153-199c9eac190f": {
+    "relation_id": "1a35881b-1d10-56b6-b153-199c9eac190f",
+    "evidences": [
+      {
+        "id": "9fb22457-2bef-5bc9-b856-e08a313a07b8",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "unknown",
+        "episode_id": "7dbee12d-1b5a-5b47-ad10-5828df2122fd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1692180000000,
+        "title": "实验通报：马普固态研究所证实纯单晶 LK-99 为绝缘体",
+        "excerpt": "研究人员用浮区法长出 LK-99 纯单晶。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "1596e666-7a2f-42d0-a109-c55dfe9863a8",
+        "raw_to_entity": "1326abe5-139d-413d-a6c0-8ea28f0b7f79",
+        "statement": "德国马克斯·普朗克固态研究所的研究人员用浮区法长出 LK-99 纯单晶。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "浮区法",
+          "晶体生长"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 185
+        }
+      }
+    ]
+  },
+  "1f3d0024-d505-5be4-9f5b-c81ec1b8967d": {
+    "relation_id": "1f3d0024-d505-5be4-9f5b-c81ec1b8967d",
+    "evidences": [
+      {
+        "id": "17b8b3f2-48ca-5bc1-900d-11d8db0e6a38",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:7c6e11341f5a0618dc22995844afbfecb35fa826a818409e1ef82dd1c29c48f3",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "作者称，LK-99 在普通大气压下、低于约 127°C（400 K）时可以超导，室温也在这个范围内。他们把测得的电阻降至零和样品的抗磁悬浮解释为超导的表现，称后者体现了迈斯纳效应。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "e122ac7f-0c5a-4c6e-a921-2b893c94ecae",
+        "statement": "预印本作者将 LK-99 样品的抗磁悬浮解释为超导表现，称其体现了迈斯纳效应。",
+        "modality": "stated",
+        "asserted_by": "预印本作者",
+        "auto_tags": [
+          "迈斯纳效应",
+          "抗磁悬浮"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "3e092eda-12cc-5a26-9130-549323760ebe": {
+    "relation_id": "3e092eda-12cc-5a26-9130-549323760ebe",
+    "evidences": [
+      {
+        "id": "a6bcf0f1-b6fa-5a1a-bd26-1d9456f06718",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "unknown",
+        "episode_id": "0427e2ec-0670-56a7-8d71-f6afe4f8191d",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1702450800000,
+        "title": "学会公告：韩国超导低温学会白皮书正式终结 LK-99 核查",
+        "excerpt": "12 月 13 日，韩国超导低温学会（KSSC）的 LK-99 验证委员会发布最终白皮书，当天结束了对韩国量子能源研究中心（QERC）室温常压超导声明的核查。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "3796462f-eed9-441a-8e2f-f24c5a0e9e43",
+        "statement": "LK-99 验证委员会是韩国超导低温学会（KSSC）下设的验证委员会。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "超导验证",
+          "学会隶属"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 201
+        }
+      }
+    ]
+  },
+  "469d0866-78e4-57f7-b96f-87a7d258b04d": {
+    "relation_id": "469d0866-78e4-57f7-b96f-87a7d258b04d",
+    "evidences": [
+      {
+        "id": "016e3094-872a-5170-85fb-b316178b7f03",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:6eadea521cf2dbdc09b9f5fc3b5581ec45f7203b31f67734172aee5d18478fcd",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "7 月 22 日，韩国量子能源研究中心（QERC）的 Sukbae Lee（李硕裴）与 Ji-Hoon Kim（金智勋）等人在 arXiv 上传了编号为 2307.12008 的预印本。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "3240d54e-3e8d-4fcb-b4ca-a7118e166234",
+        "raw_to_entity": "1e76937e-d555-4b95-aa10-b1406f7095bc",
+        "statement": "Sukbae Lee（李硕裴）是韩国量子能源研究中心（QERC）的研究人员。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "研究人员",
+          "量子能源研究中心",
+          "机构隶属"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "4cf25af6-1e55-5fce-8d83-6f7c868dd7e5": {
+    "relation_id": "4cf25af6-1e55-5fce-8d83-6f7c868dd7e5",
+    "evidences": [
+      {
+        "id": "20ad9bda-9a86-579d-acd8-7c8f5a10d777",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:7c6e11341f5a0618dc22995844afbfecb35fa826a818409e1ef82dd1c29c48f3",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "作者称，LK-99 在普通大气压下、低于约 127°C（400 K）时可以超导，室温也在这个范围内。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "413c0026-1414-4c23-81e6-cb6c69f93305",
+        "statement": "预印本作者声称 LK-99 在普通大气压下、低于约 127°C（400 K）时可超导，室温也在该范围内。",
+        "modality": "stated",
+        "asserted_by": "预印本作者",
+        "auto_tags": [
+          "室温超导",
+          "预印本"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "52901e35-9f24-5367-b0fc-ae3df6ae521b": {
+    "relation_id": "52901e35-9f24-5367-b0fc-ae3df6ae521b",
+    "evidences": [
+      {
+        "id": "02770400-774c-55b9-9b76-0fe3a83f3c29",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:6eadea521cf2dbdc09b9f5fc3b5581ec45f7203b31f67734172aee5d18478fcd",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "7 月 22 日，韩国量子能源研究中心（QERC）的 Sukbae Lee（李硕裴）与 Ji-Hoon Kim（金智勋）等人在 arXiv 上传了编号为 2307.12008 的预印本。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "88b88f14-63b2-4266-9932-ad725cfa5931",
+        "raw_to_entity": "1e76937e-d555-4b95-aa10-b1406f7095bc",
+        "statement": "Ji-Hoon Kim（金智勋）是韩国量子能源研究中心（QERC）的研究人员。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "研究人员",
+          "量子能源研究中心",
+          "机构隶属"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "6562de60-0630-569c-a52f-78c28f0e623f": {
+    "relation_id": "6562de60-0630-569c-a52f-78c28f0e623f",
+    "evidences": [
+      {
+        "id": "802d1579-536b-5b25-83b9-6f61ea5d8d4a",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "unknown",
+        "episode_id": "0427e2ec-0670-56a7-8d71-f6afe4f8191d",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1702450800000,
+        "title": "学会公告：韩国超导低温学会白皮书正式终结 LK-99 核查",
+        "excerpt": "12 月 13 日，韩国超导低温学会（KSSC）的 LK-99 验证委员会发布最终白皮书，当天结束了对韩国量子能源研究中心（QERC）室温常压超导声明的核查。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "67457a54-f8c8-40f3-8784-150b783081d4",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "韩国量子能源研究中心的室温常压超导声明针对的材料是 LK-99。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "超导声明",
+          "材料"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 201
+        }
+      }
+    ]
+  },
+  "67147551-edeb-5dbb-8d28-54a504f54795": {
+    "relation_id": "67147551-edeb-5dbb-8d28-54a504f54795",
+    "evidences": [
+      {
+        "id": "a9011850-ce41-5045-99e7-a64942e8bd69",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:1549a695e05a32b715413b990da344bd5ebf668bedfbf533d78c830f21ab17f3",
+        "episode_id": "5c5b8ac8-82a1-5a09-a230-9b6cb3695aa8",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1690856400000,
+        "title": "社交平台热帖截图：网传实验室成功复现 LK-99 悬浮",
+        "excerpt": "我们确认，LK-99 就是室温超导体。",
+        "located": "auto",
+        "image_id": "draft-0a2c6f337eb5-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "e719fee3-f679-4063-ab35-df32329df10b",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "超导前线观察声称确认 LK-99 就是室温超导体（stated，转述者 asserted_by：超导前线观察）。",
+        "modality": "stated",
+        "asserted_by": "超导前线观察",
+        "auto_tags": [
+          "室温超导体"
+        ],
+        "valid_at_ts": 1690856400000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 382
+        }
+      }
+    ]
+  },
+  "71f30905-3aa3-54a2-aaa9-5d010a2ec471": {
+    "relation_id": "71f30905-3aa3-54a2-aaa9-5d010a2ec471",
+    "evidences": [
+      {
+        "id": "8519bae8-2ca2-5c5a-9e96-c8c4efb7e955",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "unknown",
+        "episode_id": "7dbee12d-1b5a-5b47-ad10-5828df2122fd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1692180000000,
+        "title": "实验通报：马普固态研究所证实纯单晶 LK-99 为绝缘体",
+        "excerpt": "研究人员用浮区法长出 LK-99 纯单晶。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "1326abe5-139d-413d-a6c0-8ea28f0b7f79",
+        "statement": "LK-99 纯单晶是通过浮区法生长出来的。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "浮区法",
+          "晶体生长",
+          "纯单晶"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 185
+        }
+      }
+    ]
+  },
+  "75fda65c-3a87-5a5d-addb-fc2b93c1e09f": {
+    "relation_id": "75fda65c-3a87-5a5d-addb-fc2b93c1e09f",
+    "evidences": [
+      {
+        "id": "57d01466-955e-5cc9-be82-7bb8f0573ec8",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:7011259657db9fd3c10ba476b49d1e3d81423ad328f733cc7ee11b6b3fc81da9",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "作者称，LK-99 在普通大气压下、低于约 127°C（400 K）时可以超导，室温也在这个范围内。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "c8fc7498-5c7c-461a-979c-799a55e8350a",
+        "raw_to_entity": "413c0026-1414-4c23-81e6-cb6c69f93305",
+        "statement": "arXiv 预印本 2307.12008 报告称 LK-99 在普通大气压、约 127°C（400 K）以下可超导，相关结论仍待独立复现。",
+        "modality": "stated",
+        "asserted_by": "arXiv 2307.12008",
+        "auto_tags": [
+          "室温超导",
+          "待复现"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "79e1453e-d914-5ce0-9571-30f802610932": {
+    "relation_id": "79e1453e-d914-5ce0-9571-30f802610932",
+    "evidences": [
+      {
+        "id": "47676975-e572-524e-814c-5d7d4d56e683",
+        "record_kind": "source_excerpt",
+        "source_id": "S6",
+        "origin_key": "unknown",
+        "episode_id": "52c57237-bcb1-5b50-9ae8-98471ea0428a",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1702641600000,
+        "title": "分析员笔记：LK-99 复现风波后的材料研究观察",
+        "excerpt": "这次就把 LK-99 的室温常压超导传闻归档吧，现有复现结果已经把这个说法推翻了。另有一个问题我想以后再看：铜掺杂磷灰石的平带结构或许还能给后续理论研究一些启发，值得找可信的计算和直接测量对照。\n\n下次再看类似消息，我会分开记录未经同行评审的预印本、转发量很高的视频，以及独立团队可复核的原始测量。前两种线索可以带来问题，真正判断材料性质还是得回到可重复的测量。",
+        "located": "none",
+        "synthetic": true,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "413c0026-1414-4c23-81e6-cb6c69f93305",
+        "statement": "LK-99 的室温常压超导说法已被现有复现结果推翻，该传闻被归档。",
+        "modality": "denied",
+        "asserted_by": null,
+        "auto_tags": [
+          "室温常压超导",
+          "复现结果",
+          "传闻归档"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 181
+        }
+      }
+    ]
+  },
+  "7d16539e-3d2f-57f0-b2e8-dfb06a668721": {
+    "relation_id": "7d16539e-3d2f-57f0-b2e8-dfb06a668721",
+    "evidences": [
+      {
+        "id": "a7caf24a-d431-57da-a46a-8eee2d84d1cf",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "c356bdfa-8b2e-5b32-8ed9-6872072f3969",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1691456400000,
+        "title": "实验通报：中科院物理所与北大证实硫化亚铜相变致电阻骤降",
+        "excerpt": "结果显示，LK-99 样品的电阻率骤降由残留硫化亚铜（Cu2S）的一级结构相变引起。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f58661b4-ca9a-41e3-93f8-455f32ef6099",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "中国科学院物理研究所的复现结果显示，LK-99样品的电阻率骤降由残留硫化亚铜（Cu2S）的一级结构相变引起。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "硫化亚铜",
+          "电阻率骤降",
+          "结构相变"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 283
+        }
+      },
+      {
+        "id": "aec3380d-55e7-55ec-9339-b0b636f8e506",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "c356bdfa-8b2e-5b32-8ed9-6872072f3969",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1691456400000,
+        "title": "实验通报：中科院物理所与北大证实硫化亚铜相变致电阻骤降",
+        "excerpt": "结果显示，LK-99 样品的电阻率骤降由残留硫化亚铜（Cu2S）的一级结构相变引起。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "f58661b4-ca9a-41e3-93f8-455f32ef6099",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "硫化亚铜本身可在约104°C（377 K）发生一级结构相变，含杂质的LK-99复现样品也出现类似的电阻变化，且升温和降温的曲线有明显迟滞。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "一级相变",
+          "电阻迟滞",
+          "硫化亚铜"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 283
+        }
+      }
+    ]
+  },
+  "7e7b0244-54da-59b4-97d4-126482a1d7f7": {
+    "relation_id": "7e7b0244-54da-59b4-97d4-126482a1d7f7",
+    "evidences": [
+      {
+        "id": "d2c0e1ca-585b-5655-afc9-9b6b9e0bdc30",
+        "record_kind": "source_excerpt",
+        "source_id": "S2",
+        "origin_key": "unknown",
+        "episode_id": "bd13ab7f-775a-5596-ac97-39ad6d97e824",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1691056800000,
+        "title": "科技快讯：全球多所高校启动复现，学界质疑超导证据",
+        "excerpt": "韩国团队发布 LK-99 预印本后，多国实验室开始照着配方做样品。印度国家物理实验室（NPL）公布了早期制样结果，北京航空航天大学也报告了独立的制样和测量。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "27e31d2d-b55a-4e60-90eb-931cf87b2632",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "北京航空航天大学报告了对 LK-99 的独立制样和测量，但在公开的早期复现中未报告测得零电阻。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "独立复现",
+          "零电阻"
+        ],
+        "valid_at_ts": 1690992000000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 204
+        }
+      }
+    ]
+  },
+  "8d959b82-eca6-5abe-ba40-e31381539f90": {
+    "relation_id": "8d959b82-eca6-5abe-ba40-e31381539f90",
+    "evidences": [
+      {
+        "id": "c9e2a693-817e-5fa0-bd51-10d5d7cd79e6",
+        "record_kind": "source_excerpt",
+        "source_id": "S6",
+        "origin_key": "unknown",
+        "episode_id": "52c57237-bcb1-5b50-9ae8-98471ea0428a",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1702641600000,
+        "title": "分析员笔记：LK-99 复现风波后的材料研究观察",
+        "excerpt": "另有一个问题我想以后再看：铜掺杂磷灰石的平带结构或许还能给后续理论研究一些启发，值得找可信的计算和直接测量对照。",
+        "located": "auto",
+        "synthetic": true,
+        "raw_from_entity": "5ee34a7e-414a-487e-a044-5ba21f4bcd66",
+        "raw_to_entity": "0522e6c8-3838-4b3f-b696-dbf3f14dfb89",
+        "statement": "铜掺杂磷灰石的平带结构被认为或许还能给后续理论研究一些启发，值得寻找可信的计算与直接测量进行对照。",
+        "modality": "suspected",
+        "asserted_by": null,
+        "auto_tags": [
+          "平带结构",
+          "理论研究",
+          "计算与测量"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 181
+        }
+      }
+    ]
+  },
+  "9110956a-a3ad-5172-85be-1c5a39255f54": {
+    "relation_id": "9110956a-a3ad-5172-85be-1c5a39255f54",
+    "evidences": [
+      {
+        "id": "596e8066-a0d8-5b56-baab-60d6bca568b2",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:26e028f78bc0697f553cfbc8390ad820ba5f6b636f2c35eb5f44a76ee96640e5",
+        "episode_id": "0427e2ec-0670-56a7-8d71-f6afe4f8191d",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1702450800000,
+        "title": "学会公告：韩国超导低温学会白皮书正式终结 LK-99 核查",
+        "excerpt": "白皮书确认，截至 2023 年 12 月 13 日，没有独立实验提供支持 LK-99 室温常压超导的证据。各组的复现样品没有同时呈现零电阻和迈斯纳效应，委员会也未获得原团队的样品用于交叉测量。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "e122ac7f-0c5a-4c6e-a921-2b893c94ecae",
+        "statement": "白皮书指出，各组的复现样品没有同时呈现零电阻和迈斯纳效应。",
+        "modality": "denied",
+        "asserted_by": "LK-99 验证委员会",
+        "auto_tags": [
+          "迈斯纳效应",
+          "复现样品",
+          "超导特征"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 201
+        }
+      },
+      {
+        "id": "70b777ec-37d4-5a32-a989-857445f11323",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "c356bdfa-8b2e-5b32-8ed9-6872072f3969",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1691456400000,
+        "title": "实验通报：中科院物理所与北大证实硫化亚铜相变致电阻骤降",
+        "excerpt": "测量表明，软铁磁性足以解释 LK-99 样品的半悬浮。复现团队在所测温区内没有测到零电阻，也没有观察到超导体排斥磁场的迈斯纳效应。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "e122ac7f-0c5a-4c6e-a921-2b893c94ecae",
+        "statement": "北京大学与中科院合作者的复现团队在所测温区内未在LK-99样品上观察到超导体排斥磁场的迈斯纳效应。",
+        "modality": "denied",
+        "asserted_by": null,
+        "auto_tags": [
+          "迈斯纳效应",
+          "复现实验"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 283
+        }
+      }
+    ]
+  },
+  "918de20b-2a0a-5ea6-a51a-a439a7c2758d": {
+    "relation_id": "918de20b-2a0a-5ea6-a51a-a439a7c2758d",
+    "evidences": [
+      {
+        "id": "c5eac32d-5917-5e61-89b1-2e19870e1e31",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:1549a695e05a32b715413b990da344bd5ebf668bedfbf533d78c830f21ab17f3",
+        "episode_id": "5c5b8ac8-82a1-5a09-a230-9b6cb3695aa8",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1690856400000,
+        "title": "社交平台热帖截图：网传实验室成功复现 LK-99 悬浮",
+        "excerpt": "正文以简体中文陈述实验室复现 LK-99 的抗磁悬浮现象，并声称确认 LK-99 为室温超导体，同时否认 104°C 附近电阻骤降由 Cu2S（硫化亚铜）杂质相变引起。",
+        "located": "auto",
+        "image_id": "draft-0a2c6f337eb5-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "f58661b4-ca9a-41e3-93f8-455f32ef6099",
+        "statement": "超导前线观察否认 LK-99 在104°C附近的电阻骤降与 Cu2S（硫化亚铜）杂质相变存在因果关系。",
+        "modality": "denied",
+        "asserted_by": "超导前线观察",
+        "auto_tags": [
+          "因果关系"
+        ],
+        "valid_at_ts": 1690856400000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 382
+        }
+      }
+    ]
+  },
+  "9ca553ee-99e0-56ab-8efb-f671f5ef8fa4": {
+    "relation_id": "9ca553ee-99e0-56ab-8efb-f671f5ef8fa4",
+    "evidences": [
+      {
+        "id": "81a731d9-ea90-5378-bc8b-13f8803a3188",
+        "record_kind": "source_excerpt",
+        "source_id": "S2",
+        "origin_key": "unknown",
+        "episode_id": "bd13ab7f-775a-5596-ac97-39ad6d97e824",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1691056800000,
+        "title": "科技快讯：全球多所高校启动复现，学界质疑超导证据",
+        "excerpt": "韩国团队发布 LK-99 预印本后，多国实验室开始照着配方做样品。印度国家物理实验室（NPL）公布了早期制样结果，北京航空航天大学也报告了独立的制样和测量。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "ab75eba0-988a-4659-86ef-ada6078f4525",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "印度国家物理实验室（NPL）公布了针对 LK-99 的早期制样结果，但在公开的早期复现中未报告测得零电阻。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "复现实验",
+          "零电阻"
+        ],
+        "valid_at_ts": 1690992000000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 204
+        }
+      }
+    ]
+  },
+  "abf55303-2096-5a17-b956-f5856f592c7d": {
+    "relation_id": "abf55303-2096-5a17-b956-f5856f592c7d",
+    "evidences": [
+      {
+        "id": "a471669c-d853-5188-86ca-af177373c5a7",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:6eadea521cf2dbdc09b9f5fc3b5581ec45f7203b31f67734172aee5d18478fcd",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "他们把测试材料叫作 LK-99，材料是在铅磷灰石里掺入少量铜得到的。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "9df273cb-7369-4afc-a17a-52457cbdaa24",
+        "statement": "LK-99 是在铅磷灰石中掺入少量铜得到的材料。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "材料组成",
+          "铅磷灰石",
+          "铜掺杂"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "adf97a25-415c-5604-ab6a-b73c3add8699": {
+    "relation_id": "adf97a25-415c-5604-ab6a-b73c3add8699",
+    "evidences": [
+      {
+        "id": "f27e10fc-d38e-52a0-8525-063b5937725b",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "c356bdfa-8b2e-5b32-8ed9-6872072f3969",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1691456400000,
+        "title": "实验通报：中科院物理所与北大证实硫化亚铜相变致电阻骤降",
+        "excerpt": "北京大学（Peking University）与中科院合作者测了会在磁铁旁翘起的样品。测量表明，软铁磁性足以解释 LK-99 样品的半悬浮。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "e3eb0ac5-1b60-4db5-8e34-cd8dc9719533",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "北京大学与中科院合作者测量了会在磁铁旁翘起的LK-99样品，测量表明软铁磁性足以解释LK-99样品的半悬浮。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "软铁磁性",
+          "半悬浮",
+          "复现实验"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 283
+        }
+      }
+    ]
+  },
+  "b5e8973f-f607-5d38-8a79-4188e7ccd2f0": {
+    "relation_id": "b5e8973f-f607-5d38-8a79-4188e7ccd2f0",
+    "evidences": [
+      {
+        "id": "46f36502-679b-50de-a301-9fe2390ee410",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "unknown",
+        "episode_id": "5c5b8ac8-82a1-5a09-a230-9b6cb3695aa8",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1690856400000,
+        "title": "社交平台热帖截图：网传实验室成功复现 LK-99 悬浮",
+        "excerpt": "右侧显示账号名“超导前线观察”和用户名“@SupercondWatch”，以及发布时间“2023-08-01 10:20”。",
+        "located": "auto",
+        "image_id": "draft-0a2c6f337eb5-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "e719fee3-f679-4063-ab35-df32329df10b",
+        "raw_to_entity": "0d72e612-8ba2-44ef-8708-daf7534ea7c9",
+        "statement": "社交媒体账号“超导前线观察”的用户名为 @SupercondWatch。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "社交媒体账号",
+          "用户名"
+        ],
+        "valid_at_ts": 1690856400000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 382
+        }
+      }
+    ]
+  },
+  "b6d57d6e-88c6-5d41-bed5-892d8d6491d4": {
+    "relation_id": "b6d57d6e-88c6-5d41-bed5-892d8d6491d4",
+    "evidences": [
+      {
+        "id": "ad1da818-d2d5-53ff-a3de-7d23b2467ca4",
+        "record_kind": "source_excerpt",
+        "source_id": "S3",
+        "origin_key": "unknown",
+        "episode_id": "c356bdfa-8b2e-5b32-8ed9-6872072f3969",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1691456400000,
+        "title": "实验通报：中科院物理所与北大证实硫化亚铜相变致电阻骤降",
+        "excerpt": "复现团队在所测温区内没有测到零电阻，也没有观察到超导体排斥磁场的迈斯纳效应。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "e3eb0ac5-1b60-4db5-8e34-cd8dc9719533",
+        "raw_to_entity": "e122ac7f-0c5a-4c6e-a921-2b893c94ecae",
+        "statement": "北京大学与中科院合作者的复现团队在所测温区内没有测到零电阻，也没有观察到超导体排斥磁场的迈斯纳效应。",
+        "modality": "denied",
+        "asserted_by": null,
+        "auto_tags": [
+          "零电阻",
+          "迈斯纳效应",
+          "复现实验"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 283
+        }
+      }
+    ]
+  },
+  "b8d15a40-4f96-5dab-9a79-3b9e0bbed1c3": {
+    "relation_id": "b8d15a40-4f96-5dab-9a79-3b9e0bbed1c3",
+    "evidences": [
+      {
+        "id": "4111bd7c-0637-51a3-ba8d-05c1935f4725",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:6eadea521cf2dbdc09b9f5fc3b5581ec45f7203b31f67734172aee5d18478fcd",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "他们把测试材料叫作 LK-99，材料是在铅磷灰石里掺入少量铜得到的。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "c8fc7498-5c7c-461a-979c-799a55e8350a",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "arXiv 预印本 2307.12008 将所测试的材料命名为 LK-99。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "材料命名",
+          "预印本"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "c1a04928-bf09-541e-85d1-d0620e3527c2": {
+    "relation_id": "c1a04928-bf09-541e-85d1-d0620e3527c2",
+    "evidences": [
+      {
+        "id": "e255e754-24fe-55eb-bfa6-1beacfb14746",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:6eadea521cf2dbdc09b9f5fc3b5581ec45f7203b31f67734172aee5d18478fcd",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "他们把测试材料叫作 LK-99，材料是在铅磷灰石里掺入少量铜得到的。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "086e9248-ca96-4faa-8301-2bda88b90627",
+        "statement": "LK-99 是在铅磷灰石中掺入少量铜得到的材料。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "材料组成",
+          "铜掺杂",
+          "铅磷灰石"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "cd469da6-ba18-5196-9aa4-56246fd9708e": {
+    "relation_id": "cd469da6-ba18-5196-9aa4-56246fd9708e",
+    "evidences": [
+      {
+        "id": "608977d1-769b-510d-ac15-cd20a7720310",
+        "record_kind": "source_excerpt",
+        "source_id": "S4",
+        "origin_key": "origin:7bef14e80f1e3aaece2d8825f107a55f21fd1e28f27730d3134b26c5cb7b1170",
+        "episode_id": "7dbee12d-1b5a-5b47-ad10-5828df2122fd",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1692180000000,
+        "title": "实验通报：马普固态研究所证实纯单晶 LK-99 为绝缘体",
+        "excerpt": "德国马克斯·普朗克固态研究所（Max Planck Institute for Solid State Research）的电学测量确认，LK-99 纯单晶是透明绝缘体。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "1596e666-7a2f-42d0-a109-c55dfe9863a8",
+        "raw_to_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "statement": "德国马克斯·普朗克固态研究所通过电学测量确认，LK-99 纯单晶是透明绝缘体。",
+        "modality": "stated",
+        "asserted_by": "德国马克斯·普朗克固态研究所",
+        "auto_tags": [
+          "电学测量",
+          "透明绝缘体"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 185
+        }
+      }
+    ]
+  },
+  "cfd2d42b-160e-5434-8c22-be72612169d9": {
+    "relation_id": "cfd2d42b-160e-5434-8c22-be72612169d9",
+    "evidences": [
+      {
+        "id": "5189f7b8-d105-56e5-81be-6642099fcd66",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "origin:26e028f78bc0697f553cfbc8390ad820ba5f6b636f2c35eb5f44a76ee96640e5",
+        "episode_id": "0427e2ec-0670-56a7-8d71-f6afe4f8191d",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1702450800000,
+        "title": "学会公告：韩国超导低温学会白皮书正式终结 LK-99 核查",
+        "excerpt": "白皮书确认，截至 2023 年 12 月 13 日，没有独立实验提供支持 LK-99 室温常压超导的证据。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "1e76937e-d555-4b95-aa10-b1406f7095bc",
+        "statement": "LK-99 验证委员会未能从韩国量子能源研究中心获得原始 LK-99 样品用于交叉测量。",
+        "modality": "denied",
+        "asserted_by": "LK-99 验证委员会",
+        "auto_tags": [
+          "韩国量子能源研究中心",
+          "样品获取"
+        ],
+        "valid_at_ts": 1702396800000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 201
+        }
+      }
+    ]
+  },
+  "d519dc96-1956-5e3a-a0db-b8f2c10cea2e": {
+    "relation_id": "d519dc96-1956-5e3a-a0db-b8f2c10cea2e",
+    "evidences": [
+      {
+        "id": "4126dc81-b66f-5f87-acc2-e2c44e9b71fb",
+        "record_kind": "source_excerpt",
+        "source_id": "S1",
+        "origin_key": "origin:1549a695e05a32b715413b990da344bd5ebf668bedfbf533d78c830f21ab17f3",
+        "episode_id": "5c5b8ac8-82a1-5a09-a230-9b6cb3695aa8",
+        "chunk_index": 0,
+        "reliability_tier": 3,
+        "reference_time_ts": 1690856400000,
+        "title": "社交平台热帖截图：网传实验室成功复现 LK-99 悬浮",
+        "excerpt": "右侧显示账号名“超导前线观察”和用户名“@SupercondWatch”，以及发布时间“2023-08-01 10:20”。正文以简体中文陈述实验室复现 LK-99 的抗磁悬浮现象，并声称确认 LK-99 为室温超导体，同时否认 104°C 附近电阻骤降由 Cu2S（硫化亚铜）杂质相变引起。",
+        "located": "auto",
+        "image_id": "draft-0a2c6f337eb5-img-0",
+        "transcription_origin": "reviewed",
+        "synthetic": true,
+        "raw_from_entity": "e719fee3-f679-4063-ab35-df32329df10b",
+        "raw_to_entity": "f58661b4-ca9a-41e3-93f8-455f32ef6099",
+        "statement": "超导前线观察否认 LK-99 在104°C附近的电阻骤降是由 Cu2S（硫化亚铜）杂质相变引起的（denied，转述者 asserted_by：超导前线观察）。",
+        "modality": "denied",
+        "asserted_by": "超导前线观察",
+        "auto_tags": [
+          "电阻骤降"
+        ],
+        "valid_at_ts": 1690856400000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 382
+        }
+      }
+    ]
+  },
+  "db0ec8c8-bb78-5e35-8ba1-af77b45c534e": {
+    "relation_id": "db0ec8c8-bb78-5e35-8ba1-af77b45c534e",
+    "evidences": [
+      {
+        "id": "46ed9491-3055-5e41-b22d-bb8ef4f7af8a",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "unknown",
+        "episode_id": "0427e2ec-0670-56a7-8d71-f6afe4f8191d",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1702450800000,
+        "title": "学会公告：韩国超导低温学会白皮书正式终结 LK-99 核查",
+        "excerpt": "12 月 13 日，韩国超导低温学会（KSSC）的 LK-99 验证委员会发布最终白皮书，当天结束了对韩国量子能源研究中心（QERC）室温常压超导声明的核查。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "67457a54-f8c8-40f3-8784-150b783081d4",
+        "raw_to_entity": "1e76937e-d555-4b95-aa10-b1406f7095bc",
+        "statement": "该室温常压超导声明由韩国量子能源研究中心（QERC）提出。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "室温超导",
+          "声明来源"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 201
+        }
+      }
+    ]
+  },
+  "e01aa432-380b-533e-a4fa-ea89c2382d0d": {
+    "relation_id": "e01aa432-380b-533e-a4fa-ea89c2382d0d",
+    "evidences": [
+      {
+        "id": "48ad0439-b5a2-5a0b-84d2-4ecc35ae415a",
+        "record_kind": "source_excerpt",
+        "source_id": "S5",
+        "origin_key": "unknown",
+        "episode_id": "0427e2ec-0670-56a7-8d71-f6afe4f8191d",
+        "chunk_index": 0,
+        "reliability_tier": 1,
+        "reference_time_ts": 1702450800000,
+        "title": "学会公告：韩国超导低温学会白皮书正式终结 LK-99 核查",
+        "excerpt": "12 月 13 日，韩国超导低温学会（KSSC）的 LK-99 验证委员会发布最终白皮书，当天结束了对韩国量子能源研究中心（QERC）室温常压超导声明的核查。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "bb8131e8-00f9-488c-a4d6-4dff0c1a5ed3",
+        "raw_to_entity": "67457a54-f8c8-40f3-8784-150b783081d4",
+        "statement": "LK-99 验证委员会于 2023 年 12 月 13 日结束对韩国量子能源研究中心室温常压超导声明的核查。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "核查结束",
+          "室温超导"
+        ],
+        "valid_at_ts": 1702396800000,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 201
+        }
+      }
+    ]
+  },
+  "e8e46432-5e85-5c92-9912-0e6819b61614": {
+    "relation_id": "e8e46432-5e85-5c92-9912-0e6819b61614",
+    "evidences": [
+      {
+        "id": "396a0604-f38e-5469-ad96-b764813b1173",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:6eadea521cf2dbdc09b9f5fc3b5581ec45f7203b31f67734172aee5d18478fcd",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "7 月 22 日，韩国量子能源研究中心（QERC）的 Sukbae Lee（李硕裴）与 Ji-Hoon Kim（金智勋）等人在 arXiv 上传了编号为 2307.12008 的预印本。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "3240d54e-3e8d-4fcb-b4ca-a7118e166234",
+        "raw_to_entity": "c8fc7498-5c7c-461a-979c-799a55e8350a",
+        "statement": "Sukbae Lee（李硕裴）是 arXiv 预印本 2307.12008 的作者之一。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "预印本作者",
+          "学术论文"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  },
+  "f15f9689-d079-5100-baa1-632d21e5c81c": {
+    "relation_id": "f15f9689-d079-5100-baa1-632d21e5c81c",
+    "evidences": [
+      {
+        "id": "f5a88d9a-93a8-5458-9885-388028d18d93",
+        "record_kind": "source_excerpt",
+        "source_id": "S0",
+        "origin_key": "origin:6eadea521cf2dbdc09b9f5fc3b5581ec45f7203b31f67734172aee5d18478fcd",
+        "episode_id": "356c26f9-3f35-501b-9f30-9991d3cc68a5",
+        "chunk_index": 0,
+        "reliability_tier": 2,
+        "reference_time_ts": 1690005600000,
+        "title": "arXiv 预印本摘要：韩国团队宣称发现室温常压超导体 LK-99",
+        "excerpt": "7 月 22 日，韩国量子能源研究中心（QERC）的 Sukbae Lee（李硕裴）与 Ji-Hoon Kim（金智勋）等人在 arXiv 上传了编号为 2307.12008 的预印本。",
+        "located": "auto",
+        "synthetic": false,
+        "raw_from_entity": "88b88f14-63b2-4266-9932-ad725cfa5931",
+        "raw_to_entity": "c8fc7498-5c7c-461a-979c-799a55e8350a",
+        "statement": "Ji-Hoon Kim（金智勋）是 arXiv 预印本 2307.12008 的作者之一。",
+        "modality": "stated",
+        "asserted_by": null,
+        "auto_tags": [
+          "预印本作者",
+          "学术论文"
+        ],
+        "valid_at_ts": null,
+        "invalid_at_ts": null,
+        "chunk": {
+          "index": 0,
+          "start": 0,
+          "end": 241
+        }
+      }
+    ]
+  }
+}

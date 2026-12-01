@@ -1,0 +1,11 @@
+安全排查工单：Debian Sid 环境下 sshd 登录 CPU 性能异常告警
+记录时间：2024-03-28T18:00:00Z
+报告人：安全研究员兼 PostgreSQL 核心开发者 Andres Freund（安德烈斯·弗罗因德）
+来源类别：主机性能监控与异常排查工单（T2）
+
+一、告警现象
+在运行 Debian Sid（Unstable）的微基准测试主机上，Andres Freund 观察到系统后台的 `sshd`（OpenSSH 服务端进程）在处理失败的 SSH 密钥及密码登录连接时，占用了异常偏高的 CPU 资源。经 `perf` 采样测量，单次 `sshd` 握手失败比正常基准多消耗了约 500 毫秒（500ms）的 CPU 执行时间。
+
+二、初步调用栈追踪
+1. 尽管 OpenSSH 本身并不直接调用 `liblzma`，但 Debian 与 Fedora 等发行版为了支持 `systemd` 服务就绪通知（sd_notify），在构建 `sshd` 时链接了 `libsystemd`，而 `libsystemd` 又依赖了 XZ Utils 提供的 `liblzma.so` 动态库。
+2. `perf` 调用栈分析确认，这 500ms 的异常 CPU 开销发生在 `liblzma.so.5`（对应近期升级的 XZ Utils 5.6.1 版本）的动态链接符号解析阶段，触发了针对 `sshd` 进程空间的异常钩子调用。

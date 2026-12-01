@@ -1,0 +1,50 @@
+{
+  "request": {
+    "text": "请建立甲组可能联络乙组的人工猜想。"
+  },
+  "model_rounds": [
+    {
+      "finish_reason": "tool_calls",
+      "calls": [
+        {
+          "id": "call_lookup",
+          "name": "lookup",
+          "arguments": {
+            "query": "甲组 乙组",
+            "kinds": [
+              "entity"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "finish_reason": "tool_calls",
+      "calls": [
+        {
+          "id": "call_act",
+          "name": "act",
+          "arguments": {
+            "kind": "create_hypothesis",
+            "reason": "分析师要求记录猜想",
+            "args": {
+              "from_entity": "@entity/1",
+              "to_entity": "@entity/2",
+              "relation_type": "RELATED_TO",
+              "predicate": "联络",
+              "statement": "甲组可能联络乙组。",
+              "modality": "suspected",
+              "valid_at_ts": 1000,
+              "invalid_at_ts": "open",
+              "tags": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "model_final": {
+    "text": "猜想已提议，等待确认。",
+    "finish_reason": "stop"
+  }
+}

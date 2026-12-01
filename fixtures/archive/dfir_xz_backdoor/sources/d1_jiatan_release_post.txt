@@ -1,0 +1,8 @@
+xz-devel 邮件列表与发行版打包催促说明
+发送时间：2024-02-26T10:00:00Z
+发言人：Jia Tan（JiaT75）
+来源类别：邮件列表发布说明与社区沟通记录（T3）
+
+在发布 XZ Utils 5.6.0（2024-02-24）及随后修复构建问题的 XZ Utils 5.6.1（2024-03-09）正式版源码发布包（tarball）时，联合维护者 Jia Tan 向 xz-devel 邮件列表及 Debian、Fedora、Ubuntu 等 Linux 发行版打包维护者发送说明：
+1. 针对部分开发者关于 `tests/files/` 目录下新增及更新的二进制损坏压缩测试文件（包括 `bad-3-corrupt_lzma2.xz` 与 `good-large_compressed.lzma`）的疑问，Jia Tan 明确声明上述二进制文件仅用于扩充 `liblzma` 解压边界的单元测试覆盖，坚决否认发布包或测试文件中包含任何非预期的可执行载荷或运行时修改代码。
+2. Jia Tan 同时表示新版本包含了重要的 CMake 与 Autotools `m4` 宏构建修复，强烈建议并催促 Debian Unstable（Sid）与 Fedora Rawhide 尽快将 XZ Utils 5.6.0 / 5.6.1 合入系统默认软件包仓库。
