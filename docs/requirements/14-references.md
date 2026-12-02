@@ -16,5 +16,7 @@
 5. **Server-sent events**: [HTML standard](https://html.spec.whatwg.org/multipage/server-sent-events.html) · [Fetch standard](https://fetch.spec.whatwg.org/)
 6. **Background frameworks**:
    - The POLE data model (Person–Object–Location–Event), as used in policing, underlies the ontology in [03](03-domain-model.md).
-   - The NATO Admiralty code and ICD 203 informed the reliability and confidence wording ([04](04-sources-and-tiers.md), [F6](features/F6-grounded-qa.md)). Neither is adopted as product terminology.
+   - The NATO Admiralty code and ICD 203 informed the reliability and confidence wording ([04](04-sources-and-tiers.md), [F6](features/F6-investigation-agent.md)). Neither is adopted as product terminology.
 7. **Microsoft GraphRAG** (related work; see Exploration): [github.com/microsoft/graphrag](https://github.com/microsoft/graphrag)
+8. **Alibaba Bailian / DashScope (OpenAI-compatible embeddings)**: [OpenAI compatibility docs](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope) (serves `qwen3.7-text-embedding` via `/compatible-mode/v1`)
+9. **PDF text extraction**: a permissively licensed PDF library, chosen at implementation, extracts PDF text off the event loop in `app/intake/text.py` ([13](13-setup.md#requirements))
