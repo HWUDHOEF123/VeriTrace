@@ -19,3 +19,6 @@ frontend/dist/
 backend/data/
 .pytest_cache/
 .ruff_cache/
+
+# Local promo video production assets
+docs/intro/
