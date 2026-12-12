@@ -65,3 +65,139 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.vt-auth-landing {
+  grid-template-columns: minmax(0, 672px) clamp(380px, 35vw, 424px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(48px, 5vw, 64px);
+  padding: clamp(24px, 4vw, 48px);
+  background-image: radial-gradient(color-mix(in srgb, var(--vt-skin-temporal-grid) 55%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.vt-auth-landing .vt-auth-card {
+  width: 100%;
+  padding: var(--vt-space-8);
+  box-shadow: var(--vt-shadow-2);
+}
+.vt-auth-intro .vt-auth-brand {
+  flex-wrap: wrap;
+  gap: var(--vt-space-2);
+}
+.vt-auth-intro .vt-auth-brand > span:last-child {
+  border-inline-start: 1px solid var(--vt-border-strong);
+  padding-inline-start: var(--vt-space-3);
+  margin-inline-start: var(--vt-space-1);
+  color: var(--vt-fg-secondary);
+  font-size: var(--vt-text-md);
+  font-weight: var(--vt-weight-medium);
+}
+.vt-auth-headline {
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.35;
+  font-weight: var(--vt-weight-semibold);
+}
+.vt-auth-description {
+  max-width: 24em;
+  margin-block: var(--vt-space-2) var(--vt-space-4);
+  color: var(--vt-fg-secondary);
+  font-size: var(--vt-text-lg);
+  line-height: 1.65;
+}
+.vt-auth-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  align-items: end;
+  border-radius: var(--vt-radius-lg);
+  cursor: pointer;
+  text-align: start;
+  font-size: var(--vt-text-md);
+  font-weight: var(--vt-weight-semibold);
+}
+.vt-auth-demo picture {
+  grid-area: 1 / 1;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--vt-slate-canvas);
+  box-shadow: var(--vt-shadow-2);
+}
+.vt-auth-demo img { width: 100%; height: 100%; object-fit: cover; }
+.vt-auth-watch, .vt-auth-duration {
+  grid-area: 1 / 1;
+  margin: var(--vt-space-4);
+}
+.vt-auth-watch {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--vt-space-2);
+  padding: var(--vt-space-2) var(--vt-space-4);
+  border-radius: var(--vt-radius-full);
+  color: var(--vt-slate-canvas);
+  background: var(--vt-slate-paper);
+  box-shadow: var(--vt-shadow-1);
+}
+.vt-auth-demo:hover .vt-auth-watch { box-shadow: var(--vt-shadow-3); }
+.vt-auth-duration {
+  justify-self: end;
+  padding: var(--vt-space-1) var(--vt-space-2);
+  border-radius: var(--vt-radius-sm);
+  color: var(--vt-slate-paper);
+  background: rgb(0 0 0 / 80%);
+  font: var(--vt-weight-medium) var(--vt-text-sm) var(--vt-font-mono);
+}
+.vt-auth-caption {
+  margin-top: var(--vt-space-3);
+  font-weight: var(--vt-weight-normal);
+  color: var(--vt-fg-secondary);
+}
+@media (width < 960px) {
+  .vt-auth-landing {
+    grid-template-columns: minmax(0, 424px);
+    align-content: safe center;
+    gap: var(--vt-space-4);
+    padding: var(--vt-space-4);
+  }
+  .vt-auth-landing .vt-auth-card { padding: clamp(20px, 6vw, 32px); }
+  .vt-auth-intro .vt-auth-brand { margin-bottom: var(--vt-space-3); }
+  .vt-auth-headline, .vt-auth-description { display: none; }
+  .vt-auth-demo {
+    grid-template-columns: 36% 1fr auto;
+    align-items: center;
+    gap: var(--vt-space-1) var(--vt-space-2);
+    padding: var(--vt-space-2);
+    border: 1px solid var(--vt-border);
+    background: var(--vt-bg-raised);
+  }
+  .vt-auth-demo:hover { border-color: var(--vt-border-strong); }
+  .vt-auth-demo picture, .vt-auth-watch svg { grid-area: 1 / 1 / 3; }
+  .vt-auth-demo picture { border-radius: var(--vt-radius-md); box-shadow: none; }
+  .vt-auth-watch { display: contents; }
+  .vt-auth-watch svg {
+    justify-self: center;
+    width: 32px;
+    height: 32px;
+    padding: var(--vt-space-2);
+    background: var(--vt-slate-paper);
+    border-radius: var(--vt-radius-full);
+  }
+  .vt-auth-watch span { align-self: end; color: var(--vt-fg); }
+  .vt-auth-duration {
+    grid-area: 1 / 3;
+    align-self: end;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--vt-fg-secondary);
+    line-height: var(--vt-text-md-leading);
+  }
+  .vt-auth-caption {
+    grid-column: 2 / -1;
+    align-self: start;
+    margin: 0;
+    font-size: var(--vt-text-sm);
+  }
+}

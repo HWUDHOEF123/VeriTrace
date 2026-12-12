@@ -79,10 +79,15 @@ for (const theme of ['light', 'dark'] as const) {
     }, { key: UI_STORAGE_KEY, theme });
     await page.goto('/');
     const response = await page.request.get('/api/v1/cases');
-    const [sample]: CaseSummary[] = await response.json();
+    const cases: CaseSummary[] = await response.json();
+    const samples = cases.filter(entry => entry.is_sample);
     const group = page.getByTestId('sample-cases-section');
     await expect(group.getByRole('heading', { name: workspace.officialSamples })).toBeVisible();
-    await expect(group.getByRole('link')).toContainText(workspace.directoryActivity(sample.source_count, sample.open_review_count));
+    await expect(group.getByRole('link')).toHaveCount(samples.length);
+    for (const sample of samples) {
+      const link = group.locator(`a[href="/cases/${encodeURIComponent(sample.id)}"]`);
+      await expect(link).toContainText(workspace.directoryActivity(sample.source_count, sample.open_review_count));
+    }
     await expect(page.locator('html')).toHaveAttribute('data-workbench-theme', theme);
     await page.screenshot({ path: testInfo.outputPath(`directory-${theme}.png`) });
   });
