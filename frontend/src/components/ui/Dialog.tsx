@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, type KeyboardEventHandler, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, type KeyboardEventHandler, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 
 interface DialogProps {
@@ -9,12 +9,21 @@ interface DialogProps {
   className?: string;
   describedBy?: string;
   onKeyDown?: KeyboardEventHandler<HTMLDialogElement>;
+  onBackdropClick?: () => void;
 }
 
-export function Dialog({ title, open, onClose, children, className, describedBy, onKeyDown }: DialogProps) {
+function isBackdrop(event: MouseEvent<HTMLDialogElement>) {
+  if (event.target !== event.currentTarget) return false;
+  const rect = event.currentTarget.getBoundingClientRect();
+  return event.clientX < rect.left || event.clientX > rect.right ||
+    event.clientY < rect.top || event.clientY > rect.bottom;
+}
+
+export function Dialog({ title, open, onClose, children, className, describedBy, onKeyDown, onBackdropClick }: DialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const activeModal = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement>(null);
+  const pressedBackdrop = useRef(false);
   const titleId = useId();
 
   useLayoutEffect(() => {
@@ -43,6 +52,11 @@ export function Dialog({ title, open, onClose, children, className, describedBy,
   return <dialog ref={dialog} className={className ? `vt-ui-dialog ${className}` : 'vt-ui-dialog'}
     aria-labelledby={titleId} aria-modal="true"
     aria-describedby={describedBy} onKeyDown={onKeyDown}
+    onPointerDown={onBackdropClick && (event => { pressedBackdrop.current = isBackdrop(event); })}
+    onClick={onBackdropClick && (event => {
+      if (pressedBackdrop.current && isBackdrop(event)) onBackdropClick();
+      pressedBackdrop.current = false;
+    })}
     onCancel={event => {
       if (event.target !== event.currentTarget) return;
       event.preventDefault();

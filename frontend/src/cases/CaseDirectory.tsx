@@ -1,12 +1,14 @@
 import { useId, useRef, useState, type MouseEvent } from 'react';
-import { ArrowUpRight, FolderOpen, Plus, Search, Trash2 } from 'lucide-react';
+import { ArrowUpRight, CirclePlay, FolderOpen, Plus, Search, Trash2 } from 'lucide-react';
 import type { CaseSummary } from '../api/types';
 import type { AuthAccount } from '../auth/AuthGate';
 import { BrandMark } from '../components/BrandMark';
 import { Badge, Button, EmptyState, IconButton } from '../components/ui';
 import { formatTimestamp } from '../engine/time/format';
 import { zhCN } from '../i18n/zh-CN';
+import { introText } from '../i18n/zh-CN/intro';
 import { workspace } from '../i18n/zh-CN/workspace';
+import { IntroVideoDialog } from '../intro/IntroVideoDialog';
 import { modeLabels } from '../shell/ModeBadge';
 import { useWorkbenchStore } from '../store/workbenchStore';
 import { CaseCreate } from './CaseCreate';
@@ -46,6 +48,7 @@ export function CaseDirectory({ navigate, account }: { navigate: (path: string) 
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('updated');
   const [createOpen, setCreateOpen] = useState(false);
+  const [introOpen, setIntroOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{ entry: CaseSummary; button: HTMLButtonElement } | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const directoryTitle = account?.user ? workspace.privateDirectory : workspace.directory;
@@ -172,7 +175,13 @@ export function CaseDirectory({ navigate, account }: { navigate: (path: string) 
         )}
         {sampleCases.length > 0 && (
           <section aria-label={workspace.officialSamples} data-testid="sample-cases-section" className="mt-6 space-y-2">
-            <h2 className="text-sm font-semibold text-[var(--vt-text-secondary)]">{workspace.officialSamples}</h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-[var(--vt-text-secondary)]">{workspace.officialSamples}</h2>
+              <Button aria-haspopup="dialog" onClick={() => setIntroOpen(true)}>
+                <CirclePlay size={15} aria-hidden="true" />
+                {introText.directoryAction}
+              </Button>
+            </div>
             <ul className="vt-case-list" aria-label={workspace.officialSamples}>
               {sampleCases.map(renderCaseRow)}
             </ul>
@@ -185,6 +194,7 @@ export function CaseDirectory({ navigate, account }: { navigate: (path: string) 
           <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </footer>
+      <IntroVideoDialog open={introOpen} onClose={() => setIntroOpen(false)} />
       {createOpen && (
         <CaseCreate
           onClose={() => setCreateOpen(false)}

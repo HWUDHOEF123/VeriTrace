@@ -1,0 +1,57 @@
+.vt-ui-dialog.vt-intro-dialog {
+  color-scheme: dark;
+  width: min(1280px, 100dvw - 24px, (100dvh - 92px) * 16 / 9 + 24px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0 var(--vt-space-3) var(--vt-space-3);
+  border: 0;
+  background: var(--vt-bg-document);
+  color: var(--vt-slate-paper);
+  font-family: var(--vt-font-sans);
+}
+.vt-intro-dialog[open] {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: 56px auto;
+  align-items: center;
+  column-gap: var(--vt-space-3);
+}
+.vt-ui-dialog.vt-intro-dialog::backdrop { background: rgb(0 0 0 / 78%); }
+.vt-ui-dialog.vt-intro-dialog > h2 { margin: 0; }
+.vt-intro-detail {
+  font-size: var(--vt-text-md);
+  color: var(--vt-slate-document-ink);
+}
+.vt-intro-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vt-space-1);
+  min-height: 36px;
+  padding-inline: var(--vt-space-3);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: var(--vt-radius-md);
+  font-size: var(--vt-text-md);
+  cursor: pointer;
+}
+.vt-intro-dialog button:hover { background: rgb(255 255 255 / 12%); }
+.vt-intro-dialog :focus-visible { outline-color: currentColor; }
+.vt-intro-dialog video, .vt-intro-error {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--vt-radius-md);
+  background: black;
+}
+.vt-intro-error {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--vt-space-3);
+  font-size: var(--vt-text-md);
+}
+.vt-intro-error [role="alert"] { color: inherit; }
+@media (max-width: 540px), (max-height: 380px) {
+  .vt-intro-detail { display: none; }
+  .vt-intro-dialog > button { grid-column: 3; }
+}
